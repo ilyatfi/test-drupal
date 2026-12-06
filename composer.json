@@ -20,6 +20,7 @@
         "drupal/core-project-message": "^11.4",
         "drupal/core-recipe-unpack": "^11.4",
         "drupal/core-recommended": "^11.4",
+        "drupal/pathauto": "^1.16",
         "drush/drush": "^13"
     },
     "conflict": {
@@ -100,5 +101,8 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "drupal/core-dev": "^11.4"
     }
 }
