@@ -1,5 +1,5 @@
 uuid: 193e4e1a-d271-445d-ae0b-312a2988a8bd
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -13,7 +13,7 @@ id: block_content.basic.body
 field_name: body
 entity_type: block_content
 bundle: basic
-label: Body
+label: Saturs
 description: ''
 required: false
 translatable: true

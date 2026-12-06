@@ -1,5 +1,5 @@
 uuid: bf2b0e01-b29a-469b-9223-27c984ac274c
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ base_field: uid
 display:
   default:
     id: default
-    display_title: Default
+    display_title: Noklusējuma
     display_plugin: default
     position: 0
     display_options:
@@ -64,13 +64,13 @@ display:
       exposed_form:
         type: basic
         options:
-          submit_button: Apply
+          submit_button: Apstiprināt
           reset_button: false
-          reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
+          reset_button_label: Attīrīt
+          exposed_sorts_label: 'Kārtot pēc'
           expose_sort_order: true
           sort_asc_label: Asc
-          sort_desc_label: Desc
+          sort_desc_label: Dilst.
       access:
         type: perm
         options:
@@ -142,7 +142,7 @@ display:
           exposed: false
           expose:
             operator_id: access_op
-            label: 'Last access'
+            label: 'Piedējās piekļuves laiks'
             description: 'A user is considered online for this long after they have last viewed a page.'
             use_operator: false
             operator: access_op

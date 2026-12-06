@@ -1,5 +1,5 @@
 uuid: 406e9e70-b498-448b-b858-c0408d2ee6a8
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ provider: null
 plugin: system_main_block
 settings:
   id: system_main_block
-  label: 'Main page content'
+  label: 'Galvenās lapas saturs'
   label_display: '0'
   provider: system
 visibility: {  }

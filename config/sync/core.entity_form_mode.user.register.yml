@@ -1,5 +1,5 @@
 uuid: 9803ceb2-ef75-41ef-99cd-4568b590bec3
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: 1TFiplNN7Wmj_DtVLLLP-NLPYpZJdAswKY-vTrYgFyo
 id: user.register
-label: Register
+label: Reģistrēt
 description: null
 targetEntityType: user
 cache: true

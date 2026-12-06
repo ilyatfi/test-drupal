@@ -1,5 +1,5 @@
 uuid: be100d58-ea07-43fb-82c4-b8335d767c2c
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -13,7 +13,7 @@ id: user.user.user_picture
 field_name: user_picture
 entity_type: user
 bundle: user
-label: Picture
+label: Attēls
 description: 'Your virtual face or picture.'
 required: false
 translatable: true

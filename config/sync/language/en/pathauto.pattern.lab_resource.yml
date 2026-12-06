@@ -1,0 +1,2 @@
+label: Resource
+pattern: 'resursi/[lab_resource:name]'

@@ -1,10 +1,10 @@
 uuid: 3c2a0114-7222-46a5-a4e8-09ed17294d2d
-langcode: en
+langcode: lv
 status: true
 dependencies: {  }
 _core:
   default_config_hash: 5B4_r5Vd0_9UaJwtAC5yFCm9-k8NNvp1xiQNhFFkknU
 id: long
-label: 'Default long date'
+label: 'Noklusējuma pilnais datums'
 locked: false
 pattern: 'l, j F Y - H:i'

@@ -1,0 +1,20 @@
+uuid: 88166e48-04aa-42ec-a3f4-cd4888dd8217
+langcode: lv
+status: true
+dependencies:
+  enforced:
+    module:
+      - lab_core
+_core:
+  default_config_hash: KYsn8NqhwXIqfWvAOer-0pMZOhlzDRWgAXoiuv2ucyE
+name: lab_photo
+label: 'LabRes foto (960 plats)'
+effects:
+  0b7f6c52-8e2d-4f43-a3c9-5d1e9b2f4c61:
+    uuid: 0b7f6c52-8e2d-4f43-a3c9-5d1e9b2f4c61
+    id: image_scale
+    weight: 1
+    data:
+      width: 960
+      height: null
+      upscale: false

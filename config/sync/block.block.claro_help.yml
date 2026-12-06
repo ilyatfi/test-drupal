@@ -1,5 +1,5 @@
 uuid: 24c86ee5-d3ed-466c-aab0-3c7ae1a3aad5
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ provider: null
 plugin: help_block
 settings:
   id: help_block
-  label: Help
+  label: Palīdzība
   label_display: '0'
   provider: help
 visibility: {  }

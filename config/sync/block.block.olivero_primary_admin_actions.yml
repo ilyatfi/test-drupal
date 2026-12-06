@@ -1,5 +1,5 @@
 uuid: 8a24e69a-bfa0-4c20-bb4f-1d8a8f18495a
-langcode: en
+langcode: lv
 status: true
 dependencies:
   theme:
@@ -14,7 +14,7 @@ provider: null
 plugin: local_actions_block
 settings:
   id: local_actions_block
-  label: 'Primary admin actions'
+  label: 'Primārās administratora darbības'
   label_display: '0'
   provider: core
 visibility: {  }

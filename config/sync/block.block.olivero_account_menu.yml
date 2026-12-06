@@ -1,5 +1,5 @@
 uuid: 530f259e-8b5f-4cb3-8175-9f50a18bd729
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -18,7 +18,7 @@ provider: null
 plugin: 'system_menu_block:account'
 settings:
   id: 'system_menu_block:account'
-  label: 'User account menu'
+  label: 'Lietotāja konta izvēlne'
   label_display: '0'
   provider: system
   level: 1

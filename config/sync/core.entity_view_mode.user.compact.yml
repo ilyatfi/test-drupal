@@ -1,5 +1,5 @@
 uuid: 51693bbc-339e-47ea-848c-850b64a43c5f
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: TtD7OuGskOsQfoGyxXkrdtllBpR37J19d5BMQDZWJgA
 id: user.compact
-label: Compact
+label: Kompakts
 description: ''
 targetEntityType: user
 cache: true

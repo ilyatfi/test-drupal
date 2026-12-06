@@ -1,5 +1,5 @@
 uuid: 423b380d-226c-498b-ad35-106bb22780cc
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: nvrL9bFilzBvm2bjO9rQnFDpBA7dBBUjShSSt6NS-DU
 id: user_cancel_user_action
-label: 'Cancel the selected user account(s)'
+label: 'Atcelt atzīmēto(-os) lietotāja(-u) kontu(-us)'
 type: user
 plugin: user_cancel_user_action
 configuration: {  }

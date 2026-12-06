@@ -1,11 +1,11 @@
 uuid: 21615be9-69e6-4e91-9229-bd42790e8d13
-langcode: en
+langcode: lv
 status: true
 dependencies: {  }
 _core:
   default_config_hash: lBXDpdDPXQtrfTJQhr6MjRJJEEyYSoRJ0acdvHLsWeA
 id: en
-label: English
+label: Angļu
 direction: ltr
 weight: 0
 locked: false

@@ -1,5 +1,5 @@
 uuid: 3fa82112-e381-475d-87bf-d7db8b1a20d3
-langcode: en
+langcode: lv
 status: true
 dependencies:
   theme:
@@ -14,7 +14,7 @@ provider: null
 plugin: page_title_block
 settings:
   id: page_title_block
-  label: 'Page title'
+  label: 'Lapas nosaukums'
   label_display: '0'
   provider: core
 visibility: {  }

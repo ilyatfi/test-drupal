@@ -1,10 +1,10 @@
 uuid: c9951641-b696-4a42-9b1f-37ee713f64de
-langcode: en
+langcode: lv
 status: true
 dependencies: {  }
 _core:
   default_config_hash: JLMwODO0epnA_H-jFlH9ezVfa5YBJniRv3MmLqYNl_Q
-name: 'Plain text'
+name: 'Vienkāršs teksts'
 format: plain_text
 weight: 10
 filters:

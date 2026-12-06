@@ -1,0 +1,14 @@
+uuid: 2c23d74a-063e-4250-9921-c971b2b3e3ff
+langcode: lv
+status: true
+dependencies:
+  enforced:
+    module:
+      - lab_core
+_core:
+  default_config_hash: Xek5cnCx0xqgPnQ137Euu3iMYPSoSH2vvlLMTcCi2rs
+name: 'Telpu aprīkojums'
+vid: lab_room_feature
+description: 'Telpu aprīkojums un īpašības, piemēram, projektors vai velkmes skapis.'
+weight: 0
+new_revision: false

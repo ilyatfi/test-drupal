@@ -1,5 +1,5 @@
 uuid: 772d5cf9-e7b6-48ae-af00-b671fbf9472f
-langcode: en
+langcode: lv
 status: false
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: Q7yUUYeRLByl-MCGveKKF_KhAtNICLCMJuKWfugCvso
 id: block_content.full
-label: Full
+label: Pilns
 description: ''
 targetEntityType: block_content
 cache: true

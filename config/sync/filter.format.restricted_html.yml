@@ -1,10 +1,10 @@
 uuid: 1c0ba2cb-4947-49c8-a3c1-9e4fb03e4255
-langcode: en
+langcode: lv
 status: true
 dependencies: {  }
 _core:
   default_config_hash: QiKqQS_YGAT3Qr4vaAgZICJknm-MGCzt_xBAMqg-tRM
-name: 'Restricted HTML'
+name: 'Ierobežots HTML'
 format: restricted_html
 weight: 1
 filters:

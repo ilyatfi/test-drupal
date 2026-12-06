@@ -1,5 +1,5 @@
 uuid: 6342002f-4b2f-4ab6-abff-18de611030d6
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -38,7 +38,7 @@ settings:
     ckeditor5_codeBlock:
       languages:
         -
-          label: 'Plain text'
+          label: 'Vienkāršs teksts'
           language: plaintext
         -
           label: C
@@ -53,7 +53,7 @@ settings:
           label: CSS
           language: css
         -
-          label: Diff
+          label: Izmaiņas
           language: diff
         -
           label: HTML
@@ -62,7 +62,7 @@ settings:
           label: Java
           language: java
         -
-          label: JavaScript
+          label: JavaScripts
           language: javascript
         -
           label: PHP

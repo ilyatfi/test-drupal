@@ -1,0 +1,8 @@
+uuid: 6dd077bd-c84e-4965-b105-bb1bd62dbaa5
+langcode: lv
+status: true
+dependencies: {  }
+id: oscilloscope
+label: Osciloskops
+description: 'Digitālie osciloskopi elektronikas praktikumiem.'
+requires_certification: false

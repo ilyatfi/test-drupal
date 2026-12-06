@@ -1,18 +1,20 @@
 uuid: 7064d645-768b-469c-8d95-82048e940e5a
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
     - filter.format.restricted_html
   module:
     - filter
+    - lab_core
     - system
 _core:
   default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
 id: anonymous
-label: 'Anonymous user'
+label: 'Anonīms lietotājs'
 weight: 0
 is_admin: false
 permissions:
   - 'access content'
   - 'use text format restricted_html'
+  - 'view lab resources'

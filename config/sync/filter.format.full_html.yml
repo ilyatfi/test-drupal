@@ -1,12 +1,12 @@
 uuid: 2ff83096-bec5-4f5d-8dbf-9b4ef8ccae0b
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
     - editor
 _core:
   default_config_hash: vpZysv3RHJjhYzq7O_q5q8mVlHdrSzKELmXyiX6RtV0
-name: 'Full HTML'
+name: 'Pilns HTML'
 format: full_html
 weight: 2
 filters:

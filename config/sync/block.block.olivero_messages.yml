@@ -1,5 +1,5 @@
 uuid: be5fe983-cf65-4d60-9cc2-aded423ee46f
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ provider: null
 plugin: system_messages_block
 settings:
   id: system_messages_block
-  label: 'Status messages'
+  label: 'Statusa ziņas'
   label_display: '0'
   provider: system
 visibility: {  }

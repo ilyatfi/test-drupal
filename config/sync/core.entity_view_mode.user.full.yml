@@ -1,5 +1,5 @@
 uuid: 8306ffaa-31a8-485d-bd61-57c9e5e01250
-langcode: en
+langcode: lv
 status: false
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: ZbXunWS_xAvMZXFfinyvClDAb_RCVLt7gAzE3v16E-Q
 id: user.full
-label: 'User account'
+label: 'Lietotāja konts'
 description: ''
 targetEntityType: user
 cache: true

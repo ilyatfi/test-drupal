@@ -1,0 +1,24 @@
+_core:
+  default_config_hash: eO764wWeWUhPdqL-7AKozx7vxGgqHeHMAuwAIIeCc7Q
+opening_hours:
+  -
+    open: '08:00'
+    close: '20:00'
+  -
+    open: '08:00'
+    close: '20:00'
+  -
+    open: '08:00'
+    close: '20:00'
+  -
+    open: '08:00'
+    close: '20:00'
+  -
+    open: '08:00'
+    close: '18:00'
+  -
+    open: '10:00'
+    close: '16:00'
+  -
+    open: ''
+    close: ''

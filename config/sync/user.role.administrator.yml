@@ -1,11 +1,11 @@
 uuid: daeacac6-bbbc-4608-9f41-d6c845005afd
-langcode: en
+langcode: lv
 status: true
 dependencies: {  }
 _core:
   default_config_hash: OeKGIkmZA_c-t6QLH81WNQx8gDCc1MRmxaTuQgxBByU
 id: administrator
-label: Administrator
+label: Administrators
 weight: 6
 is_admin: true
 permissions: {  }

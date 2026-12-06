@@ -1,0 +1,19 @@
+uuid: 0056c11e-41e4-481b-b802-14139f222dc0
+langcode: lv
+status: true
+dependencies:
+  module:
+    - lab_core
+  enforced:
+    module:
+      - lab_core
+_core:
+  default_config_hash: pwXWHrThab8PcUkHg2PuZs3Lv9LrWBUP08_ZcrXtZpU
+id: lab_resource
+label: Resurss
+type: 'canonical_entities:lab_resource'
+pattern: '/resursi/[lab_resource:name]'
+selection_criteria: {  }
+selection_logic: and
+weight: -5
+relationships: {  }

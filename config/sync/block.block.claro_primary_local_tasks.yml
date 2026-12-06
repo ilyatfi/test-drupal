@@ -1,5 +1,5 @@
 uuid: 9cade58d-2b34-4c48-833b-da9b3d67a68d
-langcode: en
+langcode: lv
 status: true
 dependencies:
   theme:
@@ -14,7 +14,7 @@ provider: null
 plugin: local_tasks_block
 settings:
   id: local_tasks_block
-  label: 'Primary tabs'
+  label: 'Primārās cilnes'
   label_display: '0'
   provider: core
   primary: true

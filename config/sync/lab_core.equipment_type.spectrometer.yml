@@ -1,0 +1,8 @@
+uuid: 10c78306-1b1c-402e-b8a5-5950d360b040
+langcode: lv
+status: true
+dependencies: {  }
+id: spectrometer
+label: Spektrometrs
+description: 'UV-VIS un IR spektrometri ķīmiskai analīzei.'
+requires_certification: true

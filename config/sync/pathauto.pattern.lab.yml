@@ -1,0 +1,19 @@
+uuid: 3e4f5ea5-f2b7-481b-a09b-e5430e9c1ee5
+langcode: lv
+status: true
+dependencies:
+  module:
+    - lab_core
+  enforced:
+    module:
+      - lab_core
+_core:
+  default_config_hash: NFsqybtGBYHTJ6aUtnAwFBiaYzJNC_-J5a7iLYFCEzg
+id: lab
+label: Laboratorija
+type: 'canonical_entities:lab'
+pattern: '/laboratorijas/[lab:code]'
+selection_criteria: {  }
+selection_logic: and
+weight: -5
+relationships: {  }

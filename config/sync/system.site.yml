@@ -1,6 +1,6 @@
 _core:
   default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
-langcode: en
+langcode: lv
 uuid: 7591a87e-4503-4126-9271-6e3eab15890e
 name: LabRes
 mail: admin@example.com
@@ -8,7 +8,7 @@ slogan: 'Laboratoriju iekārtu un telpu rezervēšana'
 page:
   403: ''
   404: ''
-  front: /node
+  front: /resources
 admin_compact_mode: false
 weight_select_max: 100
 default_langcode: lv

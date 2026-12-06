@@ -1,12 +1,12 @@
 uuid: 5a6f615a-52f7-4a40-ba5c-847f5f185fef
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
     - editor
 _core:
   default_config_hash: mclCbTlJwWJORez4Y1eX2MqA0aGjSMAoJb3TaBABcK8
-name: 'Basic HTML'
+name: 'Pamata HTML'
 format: basic_html
 weight: 0
 filters:

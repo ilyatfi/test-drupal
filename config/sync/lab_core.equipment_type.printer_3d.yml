@@ -1,0 +1,8 @@
+uuid: 0af0eab8-6663-4173-9955-fcaaa4751646
+langcode: lv
+status: true
+dependencies: {  }
+id: printer_3d
+label: '3D printeris'
+description: 'FDM un SLA 3D printeri prototipēšanai.'
+requires_certification: true

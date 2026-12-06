@@ -1,5 +1,5 @@
 uuid: 3f358f76-6b81-4c45-b4ad-ff32b0c4f2ca
-langcode: en
+langcode: lv
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: KgGJDZFpMaz_8bTv6fN1bXS3Qi5LWmRJI9R53kEGsNQ
 id: node.teaser
-label: Teaser
+label: Ievadteksts
 description: ''
 targetEntityType: node
 cache: true
