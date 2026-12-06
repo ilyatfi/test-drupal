@@ -1,0 +1,5 @@
+name: 'LabRes Core'
+type: module
+description: 'Core of the laboratory equipment and room reservation system: resources, permissions and shared services.'
+package: LabRes
+core_version_requirement: ^11

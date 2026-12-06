@@ -1,0 +1,8 @@
+administer lab resources:
+  title: 'Administer lab resources'
+  description: 'Create, edit and delete labs, rooms and equipment.'
+  restrict access: true
+
+view lab resources:
+  title: 'View lab resources'
+  description: 'Browse the catalogue of labs, rooms and equipment.'

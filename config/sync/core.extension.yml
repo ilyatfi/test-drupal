@@ -20,6 +20,7 @@ module:
   filter: 0
   help: 0
   image: 0
+  lab_core: 0
   layout_builder: 0
   layout_discovery: 0
   link: 0
