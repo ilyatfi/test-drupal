@@ -1,0 +1,11 @@
+uuid: 3c12b9a3-eda6-40e1-8fa2-185c79df9380
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_link_content
+id: menu_link_content.token
+label: Token
+description: null
+targetEntityType: menu_link_content
+cache: true

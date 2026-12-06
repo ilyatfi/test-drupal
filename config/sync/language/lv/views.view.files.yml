@@ -1,0 +1,78 @@
+label: Faili
+display:
+  default:
+    display_title: Noklusējuma
+    display_options:
+      title: Faili
+      fields:
+        filename:
+          label: Nosaukums
+          separator: ', '
+        filemime:
+          label: 'MIME tips'
+        filesize:
+          label: Izmērs
+        status:
+          label: Statuss
+          settings:
+            format_custom_false: Pagaidu
+            format_custom_true: Pastāvīgs
+        changed:
+          label: 'Izmaiņu datums'
+        count:
+          label: 'Izmantots iekš'
+        operations:
+          label: Darbības
+      pager:
+        options:
+          tags:
+            next: 'Nākamais ›'
+            previous: '‹ Iepriekšējais'
+          expose:
+            items_per_page_label: 'Vienumi vienā lapā'
+            items_per_page_options_all_label: '- Visi -'
+            offset_label: Atkāpe
+      exposed_form:
+        options:
+          submit_button: Filtrēt
+          reset_button_label: Attīrīt
+          exposed_sorts_label: 'Kārtot pēc'
+          sort_desc_label: Dilst.
+      filters:
+        filename:
+          expose:
+            label: 'Faila nosaukums'
+        filemime:
+          expose:
+            label: 'MIME tips'
+        status:
+          expose:
+            label: Statuss
+  page_1:
+    display_options:
+      menu:
+        title: Faili
+  page_2:
+    display_title: 'Failu lietojums'
+    display_options:
+      title: 'Failu lietojums'
+      fields:
+        entity_label:
+          label: Entītija
+        type:
+          label: 'Entītijas veids'
+        count:
+          label: 'Lietojumu skaits'
+      pager:
+        options:
+          tags:
+            next: 'Nākamais ›'
+            previous: '‹ Iepriekšējais'
+          expose:
+            items_per_page_label: 'Vienumi vienā lapā'
+            items_per_page_options_all_label: '- Visi -'
+            offset_label: Atkāpe
+      arguments:
+        fid:
+          exception:
+            title: Visi

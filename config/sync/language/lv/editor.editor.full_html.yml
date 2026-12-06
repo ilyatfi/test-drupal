@@ -1,0 +1,22 @@
+settings:
+  plugins:
+    ckeditor5_codeBlock:
+      languages:
+        0:
+          label: 'Vienkāršs teksts'
+        4:
+          label: CSS
+        5:
+          label: Izmaiņas
+        6:
+          label: HTML
+        8:
+          label: JavaScripts
+        9:
+          label: PHP
+        10:
+          label: Python
+        11:
+          label: Ruby
+        13:
+          label: XML

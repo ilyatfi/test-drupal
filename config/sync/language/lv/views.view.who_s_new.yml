@@ -1,0 +1,13 @@
+display:
+  default:
+    display_title: Noklusējuma
+    display_options:
+      exposed_form:
+        options:
+          submit_button: Apstiprināt
+          reset_button_label: Attīrīt
+          exposed_sorts_label: 'Kārtot pēc'
+          sort_desc_label: Dilst.
+  block_1:
+    display_options:
+      block_category: Lietotājs
