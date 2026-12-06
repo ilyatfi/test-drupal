@@ -1,0 +1,20 @@
+uuid: 6fb21e55-ecdf-4df3-86f2-bbd205dabf87
+langcode: en
+status: true
+dependencies:
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: labres_theme_page_title
+theme: labres_theme
+region: content_above
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Lapas nosaukums'
+  label_display: '0'
+  provider: core
+visibility: {  }

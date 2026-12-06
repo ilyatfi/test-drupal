@@ -1,0 +1,20 @@
+/**
+ * @file
+ * Shared colours and base tweaks on top of Olivero.
+ *
+ * The primary colour comes from the base_primary_color theme setting,
+ * which Olivero turns into inline CSS variables on the html element.
+ */
+
+:root {
+  --labres-accent: #e8a33d;
+  --labres-ok: #2f855a;
+  --labres-warn: #b7791f;
+  --labres-danger: #c53030;
+  --labres-radius: 0.5rem;
+}
+
+.site-branding__logo img {
+  width: 3rem;
+  height: auto;
+}

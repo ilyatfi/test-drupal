@@ -1,0 +1,15 @@
+# Schema for the configuration files of the LabRes theme.
+
+labres_theme.settings:
+  type: theme_settings
+  label: 'LabRes theme settings'
+  mapping:
+    mobile_menu_all_widths:
+      type: integer
+      label: 'Mobile menu all widths'
+    site_branding_bg_color:
+      type: string
+      label: 'Site branding background color'
+    base_primary_color:
+      type: color_hex
+      label: 'Base primary color'

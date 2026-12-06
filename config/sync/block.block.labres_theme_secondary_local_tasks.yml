@@ -1,0 +1,22 @@
+uuid: dfd56ef1-047f-4a7f-a6a0-fbb0386885a9
+langcode: en
+status: true
+dependencies:
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: ydSxdq7R66I8UMC460rOzlfzvlUL4VRbdwc6z9DWaUI
+id: labres_theme_secondary_local_tasks
+theme: labres_theme
+region: highlighted
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Sekundārās cilnes'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

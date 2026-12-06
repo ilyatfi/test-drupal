@@ -1,0 +1,22 @@
+uuid: ada91bf4-f1b5-421b-8025-14382670cbe4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: labres_theme_powered
+theme: labres_theme
+region: footer_bottom
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Balstīts uz Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,22 @@
+uuid: 6b9ed037-923b-459c-a9e1-2a036f63d172
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
+id: labres_theme_breadcrumbs
+theme: labres_theme
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

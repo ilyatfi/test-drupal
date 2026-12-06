@@ -1,0 +1,22 @@
+uuid: 142688ae-c0b2-4b60-ba68-feb5d33afe31
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: labres_theme_content
+theme: labres_theme
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Galvenās lapas saturs'
+  label_display: '0'
+  provider: system
+visibility: {  }

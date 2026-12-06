@@ -1,0 +1,22 @@
+uuid: e52c3fcc-786d-4640-9965-53ab513cfb8f
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - labres_theme
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: labres_theme_help
+theme: labres_theme
+region: content_above
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Palīdzība
+  label_display: '0'
+  provider: help
+visibility: {  }
