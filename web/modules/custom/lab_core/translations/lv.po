@@ -1,0 +1,493 @@
+# Latvian translation of LabRes Core.
+msgid ""
+msgstr ""
+"Project-Id-Version: lab_core\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n%10==1 && n%100!=11) ? 0 : ((n != 0) ? 1 : 2));\n"
+
+# Module, menu, permissions
+msgid "Core of the laboratory equipment and room reservation system: laboratories, resources, access rules and the catalogue."
+msgstr "Laboratoriju iekārtu un telpu rezervēšanas sistēmas pamats: laboratorijas, resursi, piekļuves noteikumi un katalogs."
+
+msgid "Laboratories, resources, certifications and reservation settings."
+msgstr "Laboratorijas, resursi, sertifikāti un rezervēšanas iestatījumi."
+
+msgid "Laboratories, their managers and contacts."
+msgstr "Laboratorijas, to vadītāji un kontakti."
+
+msgid "Bookable rooms and equipment."
+msgstr "Rezervējamās telpas un iekārtas."
+
+msgid "Periods when a laboratory or resource cannot be booked."
+msgstr "Periodi, kad laboratoriju vai resursu nevar rezervēt."
+
+msgid "Users allowed to book equipment that needs training."
+msgstr "Lietotāji, kuriem atļauts rezervēt apmācību prasošas iekārtas."
+
+msgid "Categories of equipment and their certification rules."
+msgstr "Iekārtu kategorijas un to sertificēšanas noteikumi."
+
+msgid "Reservation settings"
+msgstr "Rezervēšanas iestatījumi"
+
+msgid "Opening hours of the faculty."
+msgstr "Fakultātes darba laiks."
+
+msgid "Management"
+msgstr "Pārvaldība"
+
+msgid "Add laboratory"
+msgstr "Pievienot laboratoriju"
+
+msgid "Add resource"
+msgstr "Pievienot resursu"
+
+msgid "Add blackout period"
+msgstr "Pievienot slēgšanas periodu"
+
+msgid "Grant certification"
+msgstr "Piešķirt sertifikātu"
+
+msgid "Add equipment type"
+msgstr "Pievienot iekārtas tipu"
+
+msgid "Administer lab resources"
+msgstr "Administrēt laboratoriju resursus"
+
+msgid "Manage all laboratories, resources, equipment types and the reservation settings."
+msgstr "Pārvaldīt visas laboratorijas, resursus, iekārtu tipus un rezervēšanas iestatījumus."
+
+msgid "Manage own laboratories"
+msgstr "Pārvaldīt savas laboratorijas"
+
+msgid "Edit the laboratories the user is a manager of, with their resources and blackout periods."
+msgstr "Labot laboratorijas, kuru vadītājs ir lietotājs, kā arī to resursus un slēgšanas periodus."
+
+msgid "Manage certifications"
+msgstr "Pārvaldīt sertifikātus"
+
+msgid "Grant and revoke equipment certifications of users."
+msgstr "Piešķirt un atsaukt lietotāju iekārtu sertifikātus."
+
+msgid "View lab resources"
+msgstr "Skatīt laboratoriju resursus"
+
+msgid "Browse the catalogue of laboratories and resources."
+msgstr "Pārlūkot laboratoriju un resursu katalogu."
+
+# Entity types
+msgid "Laboratory"
+msgstr "Laboratorija"
+
+msgid "Laboratories"
+msgstr "Laboratorijas"
+
+msgid "laboratory"
+msgstr "laboratorija"
+
+msgid "laboratories"
+msgstr "laboratorijas"
+
+msgid "@count laboratory"
+msgid_plural "@count laboratories"
+msgstr[0] "@count laboratorija"
+msgstr[1] "@count laboratorijas"
+msgstr[2] "@count laboratoriju"
+
+msgid "Equipment type"
+msgstr "Iekārtas tips"
+
+msgid "Equipment types"
+msgstr "Iekārtu tipi"
+
+msgid "equipment type"
+msgstr "iekārtas tips"
+
+msgid "equipment types"
+msgstr "iekārtu tipi"
+
+msgid "@count equipment type"
+msgid_plural "@count equipment types"
+msgstr[0] "@count iekārtas tips"
+msgstr[1] "@count iekārtu tipi"
+msgstr[2] "@count iekārtu tipu"
+
+msgid "Resource"
+msgstr "Resurss"
+
+msgid "Resources"
+msgstr "Resursi"
+
+msgid "resource"
+msgstr "resurss"
+
+msgid "resources"
+msgstr "resursi"
+
+msgid "@count resource"
+msgid_plural "@count resources"
+msgstr[0] "@count resurss"
+msgstr[1] "@count resursi"
+msgstr[2] "@count resursu"
+
+msgid "Resource kind"
+msgstr "Resursa veids"
+
+msgid "Room"
+msgstr "Telpa"
+
+msgid "Equipment"
+msgstr "Iekārta"
+
+msgid "Blackout period"
+msgstr "Slēgšanas periods"
+
+msgid "Blackout periods"
+msgstr "Slēgšanas periodi"
+
+msgid "blackout period"
+msgstr "slēgšanas periods"
+
+msgid "blackout periods"
+msgstr "slēgšanas periodi"
+
+msgid "@count blackout period"
+msgid_plural "@count blackout periods"
+msgstr[0] "@count slēgšanas periods"
+msgstr[1] "@count slēgšanas periodi"
+msgstr[2] "@count slēgšanas periodu"
+
+msgid "Certification"
+msgstr "Sertifikāts"
+
+msgid "Certifications"
+msgstr "Sertifikāti"
+
+msgid "certification"
+msgstr "sertifikāts"
+
+msgid "certifications"
+msgstr "sertifikāti"
+
+msgid "@count certification"
+msgid_plural "@count certifications"
+msgstr[0] "@count sertifikāts"
+msgstr[1] "@count sertifikāti"
+msgstr[2] "@count sertifikātu"
+
+# Fields
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Code"
+msgstr "Kods"
+
+msgid "Short unique code, for example CHEM-1."
+msgstr "Īss unikāls kods, piemēram, KIM-1."
+
+msgid "Building and floor"
+msgstr "Ēka un stāvs"
+
+msgid "Contact e-mail"
+msgstr "Kontakta e-pasts"
+
+msgid "Managers"
+msgstr "Vadītāji"
+
+msgid "Lab managers who approve reservations and maintain the resources of this laboratory."
+msgstr "Laboratorijas vadītāji, kas apstiprina rezervācijas un uztur šīs laboratorijas resursus."
+
+msgid "Photo"
+msgstr "Fotoattēls"
+
+msgctxt "Laboratory"
+msgid "Active"
+msgstr "Aktīva"
+
+msgctxt "Laboratory"
+msgid "Inactive"
+msgstr "Neaktīva"
+
+msgid "Inactive laboratories are hidden from the catalogue."
+msgstr "Neaktīvas laboratorijas katalogā netiek rādītas."
+
+msgid "Kind"
+msgstr "Veids"
+
+msgid "Location"
+msgstr "Atrašanās vieta"
+
+msgid "Room number or place where the equipment is kept."
+msgstr "Telpas numurs vai vieta, kur glabājas iekārta."
+
+msgid "Seats"
+msgstr "Vietas"
+
+msgid "How many people the room holds."
+msgstr "Cik cilvēku telpā var atrasties."
+
+msgid "Units"
+msgstr "Vienības"
+
+msgid "Number of identical units that can be booked at the same time (a pool)."
+msgstr "Vienādu vienību skaits, ko var rezervēt vienlaikus (iekārtu kopa)."
+
+msgid "Features"
+msgstr "Aprīkojums"
+
+msgid "Inventory number"
+msgstr "Inventāra numurs"
+
+msgid "Manufacturer"
+msgstr "Ražotājs"
+
+msgid "Model"
+msgstr "Modelis"
+
+msgid "Service status"
+msgstr "Tehniskais stāvoklis"
+
+msgid "Available"
+msgstr "Pieejams"
+
+msgid "In maintenance"
+msgstr "Apkopē"
+
+msgid "Out of order"
+msgstr "Bojāts"
+
+msgid "Retired"
+msgstr "Norakstīts"
+
+msgid "Requires approval"
+msgstr "Nepieciešams apstiprinājums"
+
+msgid "Reservations wait for a lab manager to approve them."
+msgstr "Rezervācijas gaida laboratorijas vadītāja apstiprinājumu."
+
+msgid "Shortest reservation"
+msgstr "Īsākā rezervācija"
+
+msgid "Longest reservation"
+msgstr "Garākā rezervācija"
+
+msgid "Buffer after a reservation"
+msgstr "Pauze pēc rezervācijas"
+
+msgid "Time kept free after each reservation for cleaning or setup."
+msgstr "Laiks, kas pēc katras rezervācijas paliek brīvs uzkopšanai vai sagatavošanai."
+
+msgid "Reason"
+msgstr "Iemesls"
+
+msgid "For example: holidays, renovation, open day."
+msgstr "Piemēram: brīvdienas, remonts, atvērto durvju diena."
+
+msgid "Leave empty to close the whole laboratory."
+msgstr "Atstājiet tukšu, lai slēgtu visu laboratoriju."
+
+msgid "Created by"
+msgstr "Izveidoja"
+
+msgid "Valid until"
+msgstr "Derīgs līdz"
+
+msgid "Leave empty if the certification does not expire."
+msgstr "Atstājiet tukšu, ja sertifikātam nav derīguma termiņa."
+
+msgid "Note"
+msgstr "Piezīme"
+
+msgid "For example the training course or instructor."
+msgstr "Piemēram, apmācību kurss vai instruktors."
+
+msgid "Granted by"
+msgstr "Piešķīra"
+
+msgid "Granted on"
+msgstr "Piešķirts"
+
+# Validation
+msgid "The end must be later than the start."
+msgstr "Beigām jābūt vēlākām par sākumu."
+
+msgid "The resource %resource does not belong to the laboratory %lab."
+msgstr "Resurss %resource nepieder laboratorijai %lab."
+
+msgid "The longest reservation must not be shorter than the shortest one."
+msgstr "Garākā rezervācija nedrīkst būt īsāka par īsāko."
+
+msgid "Choose the equipment type."
+msgstr "Izvēlieties iekārtas tipu."
+
+# Lists and forms
+msgid "Whole laboratory"
+msgstr "Visa laboratorija"
+
+msgid "No expiry"
+msgstr "Bez termiņa"
+
+msgid "Requires certification"
+msgstr "Nepieciešams sertifikāts"
+
+msgid "Certification needed"
+msgstr "Nepieciešams sertifikāts"
+
+msgid "Saved %label."
+msgstr "Saglabāts: %label."
+
+msgid "Booking rules"
+msgstr "Rezervēšanas noteikumi"
+
+msgid "Only users with a valid certification for this type can book it."
+msgstr "Šī tipa iekārtas var rezervēt tikai lietotāji ar derīgu sertifikātu."
+
+msgid "Opening hours of the faculty. Reservations must fit inside them. Leave both times empty on closed days."
+msgstr "Fakultātes darba laiks. Rezervācijām jāiekļaujas tajā. Slēgtajās dienās atstājiet abus laukus tukšus."
+
+msgid "Day"
+msgstr "Diena"
+
+msgid "Opens"
+msgstr "Atveras"
+
+msgid "Closes"
+msgstr "Aizveras"
+
+msgid "Opens on @day"
+msgstr "Atveras (@day)"
+
+msgid "Closes on @day"
+msgstr "Aizveras (@day)"
+
+msgid "Set both times or none for @day."
+msgstr "Dienai „@day” norādiet abus laikus vai nevienu."
+
+msgid "On @day the closing time must be later than the opening time."
+msgstr "Dienā „@day” slēgšanas laikam jābūt vēlākam par atvēršanas laiku."
+
+msgid "Closed"
+msgstr "Slēgts"
+
+# Catalogue
+msgid "Resource catalogue"
+msgstr "Resursu katalogs"
+
+msgid "Find a laboratory room or a piece of equipment, check when it is free and book it."
+msgstr "Atrodiet laboratorijas telpu vai iekārtu, pārbaudiet, kad tā ir brīva, un rezervējiet to."
+
+msgid "e.g. spectrometer"
+msgstr "piem., spektrometrs"
+
+msgid "All laboratories"
+msgstr "Visas laboratorijas"
+
+msgid "Rooms and equipment"
+msgstr "Telpas un iekārtas"
+
+msgid "Any type"
+msgstr "Jebkurš tips"
+
+msgid "Room feature"
+msgstr "Telpas aprīkojums"
+
+msgid "Any feature"
+msgstr "Jebkāds aprīkojums"
+
+msgid "Seats at least"
+msgstr "Vismaz vietu"
+
+msgid "Found 1 resource."
+msgid_plural "Found @count resources."
+msgstr[0] "Atrasts @count resurss."
+msgstr[1] "Atrasti @count resursi."
+msgstr[2] "Atrasti @count resursu."
+
+msgid "No resources match the filters."
+msgstr "Atlasei neatbilst neviens resurss."
+
+msgid "1 seat"
+msgid_plural "@count seats"
+msgstr[0] "@count vieta"
+msgstr[1] "@count vietas"
+msgstr[2] "@count vietu"
+
+msgid "1 unit"
+msgid_plural "@count units"
+msgstr[0] "@count vienība"
+msgstr[1] "@count vienības"
+msgstr[2] "@count vienību"
+
+msgid "1 room"
+msgid_plural "@count rooms"
+msgstr[0] "@count telpa"
+msgstr[1] "@count telpas"
+msgstr[2] "@count telpu"
+
+msgid "1 equipment item"
+msgid_plural "@count equipment items"
+msgstr[0] "@count iekārta"
+msgstr[1] "@count iekārtas"
+msgstr[2] "@count iekārtu"
+
+# Shipped configuration
+msgid "Room features"
+msgstr "Telpu aprīkojums"
+
+msgid "Equipment and properties of rooms, for example a projector or a fume hood."
+msgstr "Telpu aprīkojums un īpašības, piemēram, projektors vai velkmes skapis."
+
+msgid "LabRes card (640×400)"
+msgstr "LabRes kartīte (640×400)"
+
+msgid "LabRes photo (960 wide)"
+msgstr "LabRes foto (960 plats)"
+
+# Core role labels missing from the community translation
+msgid "Anonymous user"
+msgstr "Anonīms lietotājs"
+
+msgid "Authenticated user"
+msgstr "Autentificēts lietotājs"
+
+msgid "Administrator"
+msgstr "Administrators"
+
+msgid "Add room"
+msgstr "Pievienot telpu"
+
+msgid "Add equipment"
+msgstr "Pievienot iekārtu"
+
+msgid "Full name"
+msgstr "Vārds, uzvārds"
+
+msgid "Shown to other users instead of the user name."
+msgstr "Citiem lietotājiem tiek rādīts lietotājvārda vietā."
+
+# Core and contrib strings missing from the community translation
+msgid "Close message"
+msgstr "Aizvērt paziņojumu"
+
+msgid "You have used a one-time login link. You can set your new password now."
+msgstr "Jūs izmantojāt vienreizējo pieteikšanās saiti. Tagad varat iestatīt jaunu paroli."
+
+msgid "One file only."
+msgid_plural "Maximum @count files."
+msgstr[0] "Ne vairāk kā @count datne."
+msgstr[1] "Ne vairāk kā @count datnes."
+msgstr[2] "Ne vairāk kā @count datņu."
+
+msgid "@size limit."
+msgstr "Lielākais izmērs: @size."
+
+msgid "Allowed types: @extensions."
+msgstr "Atļautie tipi: @extensions."
+
+msgid "Generate automatic URL alias"
+msgstr "Veidot URL aizstājvārdu automātiski"
+
+msgid "Uncheck this to create a custom alias below. <a href=\"@admin_link\">Configure URL alias patterns.</a>"
+msgstr "Noņemiet atzīmi, lai zemāk ievadītu savu aizstājvārdu. <a href=\"@admin_link\">Konfigurēt URL aizstājvārdu šablonus.</a>"
