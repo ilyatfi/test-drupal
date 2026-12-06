@@ -14,6 +14,13 @@
   --labres-radius: 0.5rem;
 }
 
+/* lists and cards need more room than Olivero's reading width */
+@media (min-width: 62.5rem) {
+  .layout--pass--content-medium > * {
+    grid-column: 2 / 14;
+  }
+}
+
 .site-branding__logo img {
   width: 3rem;
   height: auto;
