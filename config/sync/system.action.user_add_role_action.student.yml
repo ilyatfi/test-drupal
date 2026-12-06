@@ -1,0 +1,14 @@
+uuid: f4241b44-d075-4ca3-a6dd-7a6f01fe62aa
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.student
+  module:
+    - user
+id: user_add_role_action.student
+label: 'Pievienot Students lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: student

@@ -1,0 +1,14 @@
+uuid: afa33697-2e76-4592-8978-2e89a1d57a33
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.lab_manager
+  module:
+    - user
+id: user_remove_role_action.lab_manager
+label: 'Noņemt Laboratorijas vadītājs lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: lab_manager

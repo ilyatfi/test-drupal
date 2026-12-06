@@ -1,0 +1,14 @@
+uuid: 57b9ee47-1e41-4c61-8d1d-2ab3a207e685
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.lab_manager
+  module:
+    - user
+id: user_add_role_action.lab_manager
+label: 'Pievienot Laboratorijas vadītājs lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: lab_manager

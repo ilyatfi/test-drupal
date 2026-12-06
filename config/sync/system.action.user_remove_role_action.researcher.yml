@@ -1,0 +1,14 @@
+uuid: 11ff807b-f44a-4af4-810f-81ca925c4410
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.researcher
+  module:
+    - user
+id: user_remove_role_action.researcher
+label: 'Noņemt Pētnieks lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: researcher

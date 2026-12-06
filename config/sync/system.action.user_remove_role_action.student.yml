@@ -1,0 +1,14 @@
+uuid: 1eec7626-6db5-46e9-a9b5-44e7511dabd5
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.student
+  module:
+    - user
+id: user_remove_role_action.student
+label: 'Noņemt Students lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: student

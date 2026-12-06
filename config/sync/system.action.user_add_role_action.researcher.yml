@@ -1,0 +1,14 @@
+uuid: 5ce07044-d6f2-42fb-9cfd-25cbbadc5faf
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.researcher
+  module:
+    - user
+id: user_add_role_action.researcher
+label: 'Pievienot Pētnieks lomu atzīmētajam(-iem) lietotājam(-iem)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: researcher

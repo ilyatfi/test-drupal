@@ -1,0 +1,9 @@
+uuid: b7541254-fbef-4b5c-93c4-aa0ca4d2597b
+langcode: lv
+status: true
+dependencies: {  }
+id: lab_manager
+label: 'Laboratorijas vadītājs'
+weight: 5
+is_admin: false
+permissions: {  }
