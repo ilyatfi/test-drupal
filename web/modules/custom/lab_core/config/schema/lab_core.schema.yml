@@ -1,0 +1,36 @@
+# Schema for the configuration of the LabRes Core module.
+
+lab_core.settings:
+  type: config_object
+  label: 'LabRes settings'
+  mapping:
+    opening_hours:
+      type: sequence
+      label: 'Opening hours, Monday first'
+      sequence:
+        type: mapping
+        label: 'Day'
+        mapping:
+          open:
+            type: string
+            label: 'Opens (HH:MM, empty when closed)'
+          close:
+            type: string
+            label: 'Closes (HH:MM, empty when closed)'
+
+lab_core.equipment_type.*:
+  type: config_entity
+  label: 'Equipment type'
+  mapping:
+    id:
+      type: machine_name
+      label: 'ID'
+    label:
+      type: required_label
+      label: 'Name'
+    description:
+      type: text
+      label: 'Description'
+    requires_certification:
+      type: boolean
+      label: 'Requires certification'

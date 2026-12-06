@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a resource card in lists.
+ *
+ * Available variables:
+ * - url, name, lab: Link target, resource name and laboratory name.
+ * - kind, kind_label: The bundle and its label.
+ * - photo: Rendered photo, or empty.
+ * - facts: Short facts such as location or seats.
+ * - badges: Status badges, each with "type" and "label".
+ */
+#}
+<article class="lab-card lab-card--{{ kind }}">
+  <a class="lab-card__link" href="{{ url }}">
+    <div class="lab-card__media lab-card__media--{{ kind }}">{{ photo }}</div>
+    <div class="lab-card__body">
+      <p class="lab-card__meta">{{ kind_label }} · {{ lab }}</p>
+      <h3 class="lab-card__title">{{ name }}</h3>
+      {% if facts %}
+        <ul class="lab-card__facts">
+          {% for fact in facts %}
+            <li>{{ fact }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if badges %}
+        <p class="lab-badges">
+          {% for badge in badges %}
+            <span class="lab-badge lab-badge--{{ badge.type }}">{{ badge.label }}</span>
+          {% endfor %}
+        </p>
+      {% endif %}
+    </div>
+  </a>
+</article>

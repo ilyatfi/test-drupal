@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - lab_core
+name: 'Room features'
+vid: lab_room_feature
+description: 'Equipment and properties of rooms, for example a projector or a fume hood.'
+weight: 0
+new_revision: false

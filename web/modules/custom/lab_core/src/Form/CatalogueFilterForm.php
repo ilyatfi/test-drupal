@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\lab_core\Form;
+
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+
+/**
+ * Filters of the resource catalogue, submitted as GET query parameters.
+ */
+class CatalogueFilterForm extends FormBase {
+
+  public function __construct(
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+  ) {}
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getFormId(): string {
+    return 'lab_core_catalogue_filter';
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $query = $this->getRequest()->query;
+    $form['#method'] = 'get';
+    $form['#token'] = FALSE;
+    $form['#attributes']['class'][] = 'lab-filters';
+    $form['#after_build'][] = [static::class, 'removeFormIds'];
+
+    $form['q'] = [
+      '#type' => 'search',
+      '#title' => $this->t('Search'),
+      '#placeholder' => $this->t('e.g. spectrometer'),
+      '#default_value' => $query->get('q', ''),
+      '#size' => 24,
+    ];
+    $form['lab'] = $this->select($this->t('Laboratory'), $this->options('lab', ['status' => 1]), $this->t('All laboratories'), $query->get('lab'));
+    $form['kind'] = $this->select($this->t('Kind'), ['room' => $this->t('Room'), 'equipment' => $this->t('Equipment')], $this->t('Rooms and equipment'), $query->get('kind'));
+    $form['type'] = $this->select($this->t('Equipment type'), $this->options('lab_equipment_type'), $this->t('Any type'), $query->get('type'));
+    $form['feature'] = $this->select($this->t('Room feature'), $this->options('taxonomy_term', ['vid' => 'lab_room_feature']), $this->t('Any feature'), $query->get('feature'));
+    $form['seats'] = [
+      '#type' => 'number',
+      '#title' => $this->t('Seats at least'),
+      '#min' => 1,
+      '#default_value' => $query->get('seats', ''),
+    ];
+    $form['actions'] = ['#type' => 'actions'];
+    $form['actions']['submit'] = ['#type' => 'submit', '#value' => $this->t('Filter'), '#name' => ''];
+    $form['actions']['reset'] = [
+      '#type' => 'link',
+      '#title' => $this->t('Reset'),
+      '#url' => Url::fromRoute('<current>'),
+      '#attributes' => ['class' => ['button']],
+    ];
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    // the browser sends the values as a GET query, the controller reads them
+  }
+
+  /**
+   * Keeps internal form fields out of the shareable GET query string.
+   */
+  public static function removeFormIds(array $form): array {
+    unset($form['form_build_id'], $form['form_id']);
+    return $form;
+  }
+
+  /**
+   * Builds a select element with an "all" option.
+   */
+  protected function select(\Stringable $title, array $options, \Stringable $empty, ?string $default): array {
+    return [
+      '#type' => 'select',
+      '#title' => $title,
+      '#options' => $options,
+      '#empty_option' => $empty,
+      '#default_value' => $default,
+    ];
+  }
+
+  /**
+   * Returns entity labels keyed by ID, sorted by label.
+   */
+  protected function options(string $entity_type_id, array $conditions = []): array {
+    $entities = $this->entityTypeManager->getStorage($entity_type_id)->loadByProperties($conditions);
+    $options = array_map(fn($entity) => $entity->label(), $entities);
+    natcasesort($options);
+    return $options;
+  }
+
+}

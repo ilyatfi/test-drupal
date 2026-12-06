@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - lab_core
+name: lab_card
+label: 'LabRes card (640×400)'
+effects:
+  6f0d2a1e-3c1b-4b7e-9a51-2f0c8d4e7a10:
+    uuid: 6f0d2a1e-3c1b-4b7e-9a51-2f0c8d4e7a10
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 640
+      height: 400
+      anchor: center-center

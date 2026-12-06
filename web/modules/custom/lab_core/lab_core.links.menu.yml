@@ -1,0 +1,66 @@
+lab_core.admin:
+  title: 'LabRes'
+  description: 'Laboratories, resources, certifications and reservation settings.'
+  route_name: lab_core.admin
+  parent: system.admin
+  weight: -9
+
+lab_core.admin.labs:
+  title: 'Laboratories'
+  description: 'Laboratories, their managers and contacts.'
+  route_name: entity.lab.collection
+  parent: lab_core.admin
+  weight: 0
+
+lab_core.admin.resources:
+  title: 'Resources'
+  description: 'Bookable rooms and equipment.'
+  route_name: entity.lab_resource.collection
+  parent: lab_core.admin
+  weight: 1
+
+lab_core.admin.blackouts:
+  title: 'Blackout periods'
+  description: 'Periods when a laboratory or resource cannot be booked.'
+  route_name: entity.lab_blackout.collection
+  parent: lab_core.admin
+  weight: 2
+
+lab_core.admin.certifications:
+  title: 'Certifications'
+  description: 'Users allowed to book equipment that needs training.'
+  route_name: entity.lab_certification.collection
+  parent: lab_core.admin
+  weight: 3
+
+lab_core.admin.equipment_types:
+  title: 'Equipment types'
+  description: 'Categories of equipment and their certification rules.'
+  route_name: entity.lab_equipment_type.collection
+  parent: lab_core.admin
+  weight: 4
+
+lab_core.admin.settings:
+  title: 'Reservation settings'
+  description: 'Opening hours of the faculty.'
+  route_name: lab_core.settings
+  parent: lab_core.admin
+  weight: 10
+
+lab_core.catalogue:
+  title: 'Resources'
+  route_name: lab_core.catalogue
+  menu_name: main
+  weight: 0
+
+lab_core.labs:
+  title: 'Laboratories'
+  route_name: lab_core.labs
+  menu_name: main
+  weight: 1
+
+lab_core.manage:
+  title: 'Management'
+  route_name: lab_core.admin
+  menu_name: account
+  weight: -5

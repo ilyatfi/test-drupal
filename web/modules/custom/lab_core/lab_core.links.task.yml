@@ -1,0 +1,31 @@
+entity.lab.canonical:
+  title: 'View'
+  route_name: entity.lab.canonical
+  base_route: entity.lab.canonical
+
+entity.lab.edit_form:
+  title: 'Edit'
+  route_name: entity.lab.edit_form
+  base_route: entity.lab.canonical
+
+entity.lab.delete_form:
+  title: 'Delete'
+  route_name: entity.lab.delete_form
+  base_route: entity.lab.canonical
+  weight: 10
+
+entity.lab_resource.canonical:
+  title: 'View'
+  route_name: entity.lab_resource.canonical
+  base_route: entity.lab_resource.canonical
+
+entity.lab_resource.edit_form:
+  title: 'Edit'
+  route_name: entity.lab_resource.edit_form
+  base_route: entity.lab_resource.canonical
+
+entity.lab_resource.delete_form:
+  title: 'Delete'
+  route_name: entity.lab_resource.delete_form
+  base_route: entity.lab_resource.canonical
+  weight: 10

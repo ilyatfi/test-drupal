@@ -1,0 +1,16 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - lab_core
+  enforced:
+    module:
+      - lab_core
+id: lab_resource
+label: 'Resource'
+type: 'canonical_entities:lab_resource'
+pattern: 'resursi/[lab_resource:name]'
+selection_criteria: {  }
+selection_logic: and
+weight: -5
+relationships: {  }

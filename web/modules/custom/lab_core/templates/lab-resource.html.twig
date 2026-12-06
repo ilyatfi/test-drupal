@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a bookable resource.
+ *
+ * Available variables:
+ * - resource: The resource entity.
+ * - kind: The bundle, "room" or "equipment".
+ * - badges: Status badges, each with "type" and "label".
+ * - content: Rendered fields; other modules may add more (e.g. a booking
+ *   button or calendar).
+ * - view_mode: The view mode.
+ */
+#}
+<article{{ attributes.addClass('lab-resource', 'lab-resource--' ~ kind) }}>
+  <div class="lab-resource__header">
+    <div class="lab-resource__photo lab-resource__photo--{{ kind }}">{{ content.photo }}</div>
+    <div class="lab-resource__facts">
+      {% if badges %}
+        <p class="lab-badges">
+          {% for badge in badges %}
+            <span class="lab-badge lab-badge--{{ badge.type }}">{{ badge.label }}</span>
+          {% endfor %}
+        </p>
+      {% endif %}
+      {{ content|without('photo', 'description') }}
+    </div>
+  </div>
+  {{ content.description }}
+</article>

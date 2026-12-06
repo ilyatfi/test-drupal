@@ -1,0 +1,31 @@
+lab_core.admin:
+  path: '/admin/labres'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'LabRes'
+  requirements:
+    _permission: 'administer lab resources+manage own lab resources+manage certifications'
+
+lab_core.settings:
+  path: '/admin/labres/settings'
+  defaults:
+    _form: '\Drupal\lab_core\Form\SettingsForm'
+    _title: 'Reservation settings'
+  requirements:
+    _permission: 'administer lab resources'
+
+lab_core.catalogue:
+  path: '/resources'
+  defaults:
+    _controller: '\Drupal\lab_core\Controller\CatalogueController::resources'
+    _title: 'Resource catalogue'
+  requirements:
+    _permission: 'view lab resources'
+
+lab_core.labs:
+  path: '/labs'
+  defaults:
+    _controller: '\Drupal\lab_core\Controller\CatalogueController::labs'
+    _title: 'Laboratories'
+  requirements:
+    _permission: 'view lab resources'

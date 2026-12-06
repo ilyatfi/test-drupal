@@ -1,0 +1,16 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - lab_core
+  enforced:
+    module:
+      - lab_core
+id: lab
+label: 'Laboratory'
+type: 'canonical_entities:lab'
+pattern: 'laboratorijas/[lab:code]'
+selection_criteria: {  }
+selection_logic: and
+weight: -5
+relationships: {  }

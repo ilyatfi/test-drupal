@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+
+  Drupal\lab_core\ManagedLabs: ~
+
+  Drupal\lab_core\Routing\RouteSubscriber:
+    tags:
+      - { name: event_subscriber }

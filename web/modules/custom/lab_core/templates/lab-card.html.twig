@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a laboratory card in lists.
+ *
+ * Available variables:
+ * - url, name, code, building: Link target and laboratory facts.
+ * - photo: Rendered photo, or empty.
+ * - summary: Shortened plain-text description.
+ * - facts: Number of rooms and equipment items, as text.
+ */
+#}
+<article class="lab-card lab-card--lab">
+  <a class="lab-card__link" href="{{ url }}">
+    <div class="lab-card__media lab-card__media--lab">{{ photo }}</div>
+    <div class="lab-card__body">
+      <p class="lab-card__meta">{{ code }}{% if building %} · {{ building }}{% endif %}</p>
+      <h3 class="lab-card__title">{{ name }}</h3>
+      {% if summary %}
+        <p class="lab-card__summary">{{ summary }}</p>
+      {% endif %}
+      <ul class="lab-card__facts">
+        {% for fact in facts %}
+          <li>{{ fact }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </a>
+</article>

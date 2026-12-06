@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a laboratory.
+ *
+ * Available variables:
+ * - lab: The laboratory entity.
+ * - content: Rendered fields, plus "resources" in the full view mode.
+ * - view_mode: The view mode.
+ */
+#}
+<article{{ attributes.addClass('lab', 'lab--' ~ view_mode) }}>
+  <div class="lab__header">
+    <div class="lab__photo">{{ content.photo }}</div>
+    <div class="lab__facts">
+      {{ content|without('photo', 'description', 'resources') }}
+    </div>
+  </div>
+  {{ content.description }}
+  {% if content.resources|render|striptags|trim %}
+    <h2 class="lab__section-title">{{ 'Resources'|t }}</h2>
+    {{ content.resources }}
+  {% endif %}
+</article>

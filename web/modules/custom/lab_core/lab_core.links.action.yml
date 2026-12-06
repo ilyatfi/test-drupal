@@ -1,0 +1,29 @@
+lab_core.lab.add:
+  title: 'Add laboratory'
+  route_name: entity.lab.add_form
+  appears_on:
+    - entity.lab.collection
+
+lab_core.resource.add:
+  title: 'Add resource'
+  route_name: entity.lab_resource.add_page
+  appears_on:
+    - entity.lab_resource.collection
+
+lab_core.blackout.add:
+  title: 'Add blackout period'
+  route_name: entity.lab_blackout.add_form
+  appears_on:
+    - entity.lab_blackout.collection
+
+lab_core.certification.add:
+  title: 'Grant certification'
+  route_name: entity.lab_certification.add_form
+  appears_on:
+    - entity.lab_certification.collection
+
+lab_core.equipment_type.add:
+  title: 'Add equipment type'
+  route_name: entity.lab_equipment_type.add_form
+  appears_on:
+    - entity.lab_equipment_type.collection

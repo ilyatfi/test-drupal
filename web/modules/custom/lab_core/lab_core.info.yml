@@ -1,5 +1,16 @@
 name: 'LabRes Core'
 type: module
-description: 'Core of the laboratory equipment and room reservation system: resources, permissions and shared services.'
+description: 'Core of the laboratory equipment and room reservation system: laboratories, resources, access rules and the catalogue.'
 package: LabRes
 core_version_requirement: ^11
+configure: lab_core.settings
+dependencies:
+  - drupal:datetime
+  - drupal:image
+  - drupal:options
+  - drupal:path
+  - drupal:taxonomy
+  - drupal:text
+  - drupal:user
+'interface translation project': lab_core
+'interface translation server pattern': modules/custom/lab_core/translations/%language.po

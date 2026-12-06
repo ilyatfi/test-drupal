@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - lab_core
+name: lab_photo
+label: 'LabRes photo (960 wide)'
+effects:
+  0b7f6c52-8e2d-4f43-a3c9-5d1e9b2f4c61:
+    uuid: 0b7f6c52-8e2d-4f43-a3c9-5d1e9b2f4c61
+    id: image_scale
+    weight: 1
+    data:
+      width: 960
+      height: null
+      upscale: false

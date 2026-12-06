@@ -1,8 +1,16 @@
 administer lab resources:
   title: 'Administer lab resources'
-  description: 'Create, edit and delete labs, rooms and equipment.'
+  description: 'Manage all laboratories, resources, equipment types and the reservation settings.'
   restrict access: true
+
+manage own lab resources:
+  title: 'Manage own laboratories'
+  description: 'Edit the laboratories the user is a manager of, with their resources and blackout periods.'
+
+manage certifications:
+  title: 'Manage certifications'
+  description: 'Grant and revoke equipment certifications of users.'
 
 view lab resources:
   title: 'View lab resources'
-  description: 'Browse the catalogue of labs, rooms and equipment.'
+  description: 'Browse the catalogue of laboratories and resources.'
