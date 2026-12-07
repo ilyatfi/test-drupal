@@ -42,6 +42,19 @@ final readonly class OpeningHours {
   }
 
   /**
+   * Returns the earliest opening and the latest closing time of the week.
+   *
+   * @return array{0: string, 1: string}|null
+   *   Both as "HH:MM"; NULL when the faculty is closed every day.
+   */
+  public function span(): ?array {
+    $open = array_filter(array_column($this->week, 'open'));
+    $close = array_filter(array_column($this->week, 'close'));
+    // "HH:MM" strings sort like the times they stand for
+    return $open && $close ? [min($open), max($close)] : NULL;
+  }
+
+  /**
    * Converts a local "HH:MM" time on the given day into a timestamp.
    */
   private function at(\DateTimeImmutable $day, string $time): int {

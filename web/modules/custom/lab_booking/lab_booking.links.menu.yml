@@ -4,3 +4,23 @@ lab_booking.admin.policies:
   route_name: entity.lab_policy.collection
   parent: lab_core.admin
   weight: 5
+
+lab_booking.admin.approvals:
+  title: 'Approval queue'
+  description: 'Reservations waiting for a decision.'
+  route_name: lab_booking.approvals
+  parent: lab_core.admin
+  weight: -1
+
+lab_booking.admin.audit_log:
+  title: 'Audit log'
+  description: 'Every status change and edit of a reservation.'
+  route_name: lab_booking.audit_log
+  parent: lab_core.admin
+  weight: 11
+
+lab_booking.mine:
+  title: 'My reservations'
+  route_name: lab_booking.mine
+  menu_name: account
+  weight: -6

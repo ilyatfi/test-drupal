@@ -68,6 +68,19 @@ class OpeningHoursTest extends UnitTestCase {
   }
 
   /**
+   * The span runs from the earliest opening to the latest closing.
+   */
+  public function testSpan(): void {
+    $week = [
+      ['open' => '09:00', 'close' => '17:00'],
+      ['open' => '08:00', 'close' => '16:00'],
+      ...array_fill(0, 5, ['open' => '', 'close' => '']),
+    ];
+    $this->assertSame(['08:00', '17:00'], (new OpeningHours($week, new \DateTimeZone('Europe/Riga')))->span());
+    $this->assertNull(self::daily('', '')->span());
+  }
+
+  /**
    * Closing at "24:00" ends at the next midnight, giving 23 h and 25 h days.
    */
   public function testMidnightClosing(): void {

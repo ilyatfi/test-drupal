@@ -1,0 +1,61 @@
+lab_booking.book:
+  path: '/resource/{lab_resource}/book'
+  defaults:
+    _entity_form: 'lab_reservation.default'
+  requirements:
+    _entity_create_access: 'lab_reservation'
+    _entity_access: 'lab_resource.view'
+    lab_resource: \d+
+  options:
+    parameters:
+      lab_resource:
+        type: 'entity:lab_resource'
+
+# the access handler decides each action by role, status and time
+entity.lab_reservation.approve_form:
+  path: '/reservation/{lab_reservation}/approve'
+  defaults:
+    _entity_form: 'lab_reservation.approve'
+  requirements:
+    _entity_access: 'lab_reservation.approve'
+    lab_reservation: \d+
+
+entity.lab_reservation.reject_form:
+  path: '/reservation/{lab_reservation}/reject'
+  defaults:
+    _entity_form: 'lab_reservation.reject'
+  requirements:
+    _entity_access: 'lab_reservation.reject'
+    lab_reservation: \d+
+
+entity.lab_reservation.cancel_form:
+  path: '/reservation/{lab_reservation}/cancel'
+  defaults:
+    _entity_form: 'lab_reservation.cancel'
+  requirements:
+    _entity_access: 'lab_reservation.cancel'
+    lab_reservation: \d+
+
+lab_booking.mine:
+  path: '/reservations'
+  defaults:
+    _entity_list: 'lab_reservation'
+    _title: 'My reservations'
+  requirements:
+    _permission: 'book lab resources'
+
+lab_booking.approvals:
+  path: '/admin/labres/approvals'
+  defaults:
+    _form: '\Drupal\lab_booking\Form\ApprovalQueueForm'
+    _title: 'Approval queue'
+  requirements:
+    _permission: 'administer lab resources+manage own lab resources'
+
+lab_booking.audit_log:
+  path: '/admin/labres/audit-log'
+  defaults:
+    _controller: '\Drupal\lab_booking\Controller\AuditLogController::page'
+    _title: 'Audit log'
+  requirements:
+    _permission: 'administer lab resources'

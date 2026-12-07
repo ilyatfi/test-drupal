@@ -104,12 +104,21 @@ class ScheduleRepository {
 
   /**
    * Returns the periods in which the resource can still be booked.
+   *
+   * @param \Drupal\lab_core\Entity\LabResourceInterface $resource
+   *   The resource.
+   * @param \Drupal\lab_booking\Schedule\Interval $range
+   *   The time to search.
+   * @param int $needed
+   *   Units of the pool that must be free.
+   * @param int|null $exclude
+   *   A reservation to treat as free, such as the one being changed.
    */
-  public function free(LabResourceInterface $resource, Interval $range, int $needed = 1): IntervalSet {
+  public function free(LabResourceInterface $resource, Interval $range, int $needed = 1, ?int $exclude = NULL): IntervalSet {
     return Availability::free(
       $this->openingHours()->between($range),
       $this->blackouts($resource, $range),
-      $this->bookings($resource, $range),
+      $this->bookings($resource, $range, $exclude),
       $resource->getQuantity(),
       $resource->getBuffer() * 60,
       $resource->getMinDuration() * 60,

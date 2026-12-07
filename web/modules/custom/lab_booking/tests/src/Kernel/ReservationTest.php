@@ -11,7 +11,9 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Tests the reservation entity: storage, validation and access.
+ * Tests the reservation entity: storage and validation.
+ *
+ * Access is tested in ReservationAccessTest.
  */
 #[Group('lab_booking')]
 #[RunTestsInSeparateProcesses]
@@ -57,30 +59,6 @@ class ReservationTest extends BookingKernelTestBase {
     $violations = $reservation->validate();
     $this->assertCount(1, $violations);
     $this->assertSame('end', $violations[0]->getPropertyPath());
-  }
-
-  /**
-   * Requesters see their own reservations, managers those of their labs.
-   */
-  public function testAccess(): void {
-    $owner = $this->createUserWithRoles('student');
-    $other = $this->createUserWithRoles('student');
-    $manager = $this->createUserWithRoles('lab_manager');
-    $foreign_manager = $this->createUserWithRoles('lab_manager');
-    $admin = $this->createUser(['administer lab resources']);
-    $resource = $this->createResource($this->createLab(['managers' => [$manager->id()]]));
-    $reservation = $this->reserve($resource, $owner, '2026-12-08 10:00', '2026-12-08 12:00');
-
-    $this->assertTrue($reservation->access('view', $owner));
-    $this->assertFalse($reservation->access('update', $owner));
-    $this->assertFalse($reservation->access('view', $other));
-    $this->assertTrue($reservation->access('update', $manager));
-    $this->assertFalse($reservation->access('view', $foreign_manager));
-    $this->assertTrue($reservation->access('delete', $admin));
-
-    $handler = $this->container->get('entity_type.manager')->getAccessControlHandler('lab_reservation');
-    $this->assertTrue($handler->createAccess(NULL, $owner));
-    $this->assertFalse($handler->createAccess(NULL, $this->createUser(['view lab resources'])));
   }
 
 }

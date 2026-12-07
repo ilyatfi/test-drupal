@@ -6,6 +6,7 @@ namespace Drupal\lab_booking\Policy;
 
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\lab_booking\Entity\ReservationInterface;
 use Drupal\lab_core\Entity\LabResourceInterface;
 
 /**
@@ -44,6 +45,17 @@ class PolicyResolver {
    */
   public function applicableLimits(AccountInterface $account, LabResourceInterface $resource): ?BookingLimits {
     return $this->isExempt($account, $resource) ? NULL : $this->limits($account);
+  }
+
+  /**
+   * Returns the time until which the requester may change or cancel.
+   *
+   * It is the start minus the cancellation hours of the requester's policy;
+   * exempt users may change their reservations until the start.
+   */
+  public function changeDeadline(ReservationInterface $reservation): int {
+    $limits = $this->applicableLimits($reservation->getOwner(), $reservation->getResource());
+    return $reservation->getInterval()->start - ($limits->cancelHours ?? 0) * 3600;
   }
 
   /**
