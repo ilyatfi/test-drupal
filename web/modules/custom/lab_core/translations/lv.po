@@ -338,6 +338,10 @@ msgstr "Nepieciešams sertifikāts"
 msgid "Saved %label."
 msgstr "Saglabāts: %label."
 
+# core has no Latvian translation of its entity edit page title
+msgid "Edit %label"
+msgstr "Labot: %label"
+
 msgid "Booking rules"
 msgstr "Rezervēšanas noteikumi"
 

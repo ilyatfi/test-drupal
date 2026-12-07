@@ -1,0 +1,207 @@
+# Latvian translation of LabRes Booking.
+msgid ""
+msgstr ""
+"Project-Id-Version: lab_booking\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n%10==1 && n%100!=11) ? 0 : ((n != 0) ? 1 : 2));\n"
+
+# Module, menu, permissions
+msgid "Reservations, booking policies and the scheduling algorithms: conflicts, pool capacity, availability and weekly quotas."
+msgstr "Rezervācijas, rezervēšanas politikas un plānošanas algoritmi: konflikti, iekārtu kopas ietilpība, pieejamība un nedēļas kvotas."
+
+msgid "Book lab resources"
+msgstr "Rezervēt laboratoriju resursus"
+
+msgid "Create reservations within the booking policy of the user's role."
+msgstr "Veidot rezervācijas lietotāja lomas rezervēšanas politikas robežās."
+
+msgid "Booking limits of each role: how far ahead, how long and how many hours per week."
+msgstr "Katras lomas rezervēšanas ierobežojumi: cik iepriekš, cik ilgi un cik stundu nedēļā."
+
+# Reservation entity
+msgid "Reservation"
+msgstr "Rezervācija"
+
+msgid "Reservations"
+msgstr "Rezervācijas"
+
+msgid "reservation"
+msgstr "rezervācija"
+
+msgid "reservations"
+msgstr "rezervācijas"
+
+msgid "@count reservation"
+msgid_plural "@count reservations"
+msgstr[0] "@count rezervācija"
+msgstr[1] "@count rezervācijas"
+msgstr[2] "@count rezervāciju"
+
+msgid "Waiting for approval"
+msgstr "Gaida apstiprinājumu"
+
+msgid "Approved"
+msgstr "Apstiprināta"
+
+msgid "Rejected"
+msgstr "Noraidīta"
+
+msgid "Cancelled"
+msgstr "Atcelta"
+
+msgid "How many units of an equipment pool are needed."
+msgstr "Cik vienību no iekārtu kopas nepieciešams."
+
+msgid "Participants"
+msgstr "Dalībnieki"
+
+msgid "How many people will use the room."
+msgstr "Cik cilvēku izmantos telpu."
+
+msgid "Purpose"
+msgstr "Mērķis"
+
+msgid "For example: course, laboratory work or research project."
+msgstr "Piemēram: studiju kurss, laboratorijas darbs vai pētniecības projekts."
+
+msgid "Requested by"
+msgstr "Pieprasītājs"
+
+msgid "Decided by"
+msgstr "Lēmumu pieņēma"
+
+msgid "Decision note"
+msgstr "Lēmuma piezīme"
+
+# Booking policy entity, form and list
+msgid "Booking policy"
+msgstr "Rezervēšanas politika"
+
+msgid "Booking policies"
+msgstr "Rezervēšanas politikas"
+
+msgid "booking policy"
+msgstr "rezervēšanas politika"
+
+msgid "booking policies"
+msgstr "rezervēšanas politikas"
+
+msgid "@count booking policy"
+msgid_plural "@count booking policies"
+msgstr[0] "@count rezervēšanas politika"
+msgstr[1] "@count rezervēšanas politikas"
+msgstr[2] "@count rezervēšanas politiku"
+
+msgid "Add booking policy"
+msgstr "Pievienot rezervēšanas politiku"
+
+msgid "Book ahead at most"
+msgstr "Rezervēt iepriekš ne vairāk kā"
+
+msgid "days"
+msgstr "dienas"
+
+msgid "Book at least this long before the start"
+msgstr "Rezervēt vismaz tik ilgi pirms sākuma"
+
+msgid "A resource can set a shorter limit of its own."
+msgstr "Resursam var būt savs, īsāks ierobežojums."
+
+msgid "Hours per week"
+msgstr "Stundas nedēļā"
+
+msgid "Total length of the active reservations of one user in a calendar week (Monday to Sunday)."
+msgstr "Viena lietotāja aktīvo rezervāciju kopējais ilgums kalendārajā nedēļā (no pirmdienas līdz svētdienai)."
+
+msgid "Cancel at the latest"
+msgstr "Atcelt ne vēlāk kā"
+
+msgid "h before the start"
+msgstr "h pirms sākuma"
+
+msgid "Approve automatically"
+msgstr "Apstiprināt automātiski"
+
+msgid "Reservations of resources that require approval are confirmed without waiting for a lab manager."
+msgstr "Rezervācijas resursiem, kam nepieciešams apstiprinājums, tiek apstiprinātas, negaidot laboratorijas vadītāju."
+
+msgid "Minimum notice"
+msgstr "Vismaz pirms sākuma"
+
+msgid "Cancel until"
+msgstr "Atcelt līdz"
+
+msgid "@count h before"
+msgstr "@count h pirms"
+
+# Booking rules
+msgid "%resource cannot be booked at the moment."
+msgstr "Resursu %resource pašlaik nevar rezervēt."
+
+msgid "None of your roles has a booking policy, so you cannot book."
+msgstr "Nevienai no jūsu lomām nav rezervēšanas politikas, tāpēc jūs nevarat rezervēt."
+
+msgid "%resource can be booked for at least @count min."
+msgstr "Resursu %resource var rezervēt vismaz uz @count min."
+
+msgid "%resource can be booked for at most @count min."
+msgstr "Resursu %resource var rezervēt ne ilgāk kā uz @count min."
+
+msgid "You can book at most 1 hour at a time."
+msgid_plural "You can book at most @count hours at a time."
+msgstr[0] "Vienā reizē varat rezervēt ne vairāk kā @count stundu."
+msgstr[1] "Vienā reizē varat rezervēt ne vairāk kā @count stundas."
+msgstr[2] "Vienā reizē varat rezervēt ne vairāk kā @count stundu."
+
+msgid "%resource has only 1 unit."
+msgid_plural "%resource has only @count units."
+msgstr[0] "Resursam %resource ir tikai @count vienība."
+msgstr[1] "Resursam %resource ir tikai @count vienības."
+msgstr[2] "Resursam %resource ir tikai @count vienību."
+
+msgid "%resource holds only 1 person."
+msgid_plural "%resource holds only @count people."
+msgstr[0] "Telpā %resource ietilpst tikai @count cilvēks."
+msgstr[1] "Telpā %resource ietilpst tikai @count cilvēki."
+msgstr[2] "Telpā %resource ietilpst tikai @count cilvēku."
+
+msgid "The reservation cannot start in the past."
+msgstr "Rezervācija nevar sākties pagātnē."
+
+msgid "Book at least 1 hour before the start."
+msgid_plural "Book at least @count hours before the start."
+msgstr[0] "Rezervējiet vismaz @count stundu pirms sākuma."
+msgstr[1] "Rezervējiet vismaz @count stundas pirms sākuma."
+msgstr[2] "Rezervējiet vismaz @count stundu pirms sākuma."
+
+msgid "You can book at most 1 day ahead."
+msgid_plural "You can book at most @count days ahead."
+msgstr[0] "Varat rezervēt ne vairāk kā @count dienu iepriekš."
+msgstr[1] "Varat rezervēt ne vairāk kā @count dienas iepriekš."
+msgstr[2] "Varat rezervēt ne vairāk kā @count dienu iepriekš."
+
+msgid "The faculty is closed during this time or a part of it."
+msgstr "Šajā laikā vai tā daļā fakultāte ir slēgta."
+
+msgid "Booking %type requires a valid certification. Ask the lab manager about training."
+msgstr "Iekārtu tipa %type rezervēšanai nepieciešams derīgs sertifikāts. Jautājiet laboratorijas vadītājam par apmācību."
+
+msgid "%resource is closed at this time (blackout period)."
+msgstr "Resurss %resource šajā laikā nav pieejams (slēgšanas periods)."
+
+msgid "%resource is already booked at this time."
+msgstr "Resurss %resource šajā laikā jau ir rezervēts."
+
+msgid "Only 1 unit of %resource is free at this time."
+msgid_plural "Only @count units of %resource are free at this time."
+msgstr[0] "Šajā laikā brīva ir tikai @count resursa %resource vienība."
+msgstr[1] "Šajā laikā brīvas ir tikai @count resursa %resource vienības."
+msgstr[2] "Šajā laikā nav brīvu resursa %resource vienību."
+
+msgid "You can book at most 1 hour in the week starting @monday."
+msgid_plural "You can book at most @count hours in the week starting @monday."
+msgstr[0] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundu."
+msgstr[1] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundas."
+msgstr[2] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundu."
