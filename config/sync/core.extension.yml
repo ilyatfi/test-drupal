@@ -20,6 +20,7 @@ module:
   filter: 0
   help: 0
   image: 0
+  lab_booking: 0
   lab_core: 0
   language: 0
   layout_builder: 0

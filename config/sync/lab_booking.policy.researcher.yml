@@ -1,0 +1,14 @@
+uuid: 10dd4b47-37d8-433d-a2e6-5cd0fc4d766d
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.researcher
+id: researcher
+label: Pētnieks
+max_advance_days: 90
+min_notice_hours: 1
+max_duration_hours: 8
+weekly_hours: 30
+cancel_hours: 1
+auto_approve: true

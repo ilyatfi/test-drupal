@@ -1,0 +1,14 @@
+uuid: 366c28d6-323a-418d-b1fe-9428352a6530
+langcode: lv
+status: true
+dependencies:
+  config:
+    - user.role.lab_manager
+id: lab_manager
+label: 'Laboratorijas vadītājs'
+max_advance_days: 14
+min_notice_hours: 2
+max_duration_hours: 4
+weekly_hours: 10
+cancel_hours: 2
+auto_approve: false

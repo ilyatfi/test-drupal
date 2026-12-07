@@ -3,6 +3,7 @@ langcode: lv
 status: true
 dependencies:
   module:
+    - lab_booking
     - lab_core
     - navigation
     - system
@@ -12,6 +13,7 @@ weight: 5
 is_admin: false
 permissions:
   - 'access navigation'
+  - 'book lab resources'
   - 'manage certifications'
   - 'manage own lab resources'
   - 'view the administration theme'

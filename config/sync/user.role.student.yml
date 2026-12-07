@@ -1,9 +1,12 @@
 uuid: 118f36e8-1082-4299-a407-d5e9a27f4607
 langcode: lv
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - lab_booking
 id: student
 label: Students
 weight: 3
 is_admin: false
-permissions: {  }
+permissions:
+  - 'book lab resources'

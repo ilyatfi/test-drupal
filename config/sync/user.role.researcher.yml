@@ -1,9 +1,12 @@
 uuid: 9482bf44-5a8b-4fd5-a1b5-8475c7a940a8
 langcode: lv
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - lab_booking
 id: researcher
 label: Pētnieks
 weight: 4
 is_admin: false
-permissions: {  }
+permissions:
+  - 'book lab resources'
