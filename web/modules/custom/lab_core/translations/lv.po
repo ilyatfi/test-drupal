@@ -495,3 +495,10 @@ msgstr "Veidot URL aizstājvārdu automātiski"
 
 msgid "Uncheck this to create a custom alias below. <a href=\"@admin_link\">Configure URL alias patterns.</a>"
 msgstr "Noņemiet atzīmi, lai zemāk ievadītu savu aizstājvārdu. <a href=\"@admin_link\">Konfigurēt URL aizstājvārdu šablonus.</a>"
+
+# start and end of blackouts and reservations; core has no Latvian translation
+msgid "Start"
+msgstr "Sākums"
+
+msgid "End"
+msgstr "Beigas"

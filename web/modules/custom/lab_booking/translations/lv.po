@@ -205,3 +205,176 @@ msgid_plural "You can book at most @count hours in the week starting @monday."
 msgstr[0] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundu."
 msgstr[1] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundas."
 msgstr[2] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count stundu."
+
+# Booking form
+msgid "Reserve"
+msgstr "Rezervēt"
+
+msgid "Book @resource"
+msgstr "Rezervēt resursu @resource"
+
+msgid "Change the reservation of @resource"
+msgstr "Mainīt resursa @resource rezervāciju"
+
+msgid "Until"
+msgstr "Līdz"
+
+msgid "Save changes"
+msgstr "Saglabāt izmaiņas"
+
+msgid "Choose a date to see when the resource is free."
+msgstr "Izvēlieties datumu, lai redzētu, kad resurss ir brīvs."
+
+msgid "Free on @date"
+msgstr "Brīvais laiks @date"
+
+msgid "Nothing is free on this day."
+msgstr "Šajā dienā brīva laika nav."
+
+msgid "The chosen time cannot be booked"
+msgstr "Izvēlēto laiku nevar rezervēt"
+
+msgid "The chosen time is free. The reservation will wait for approval by the lab manager."
+msgstr "Izvēlētais laiks ir brīvs. Rezervācija gaidīs laboratorijas vadītāja apstiprinājumu."
+
+msgid "The chosen time is free."
+msgstr "Izvēlētais laiks ir brīvs."
+
+msgid "Your reservation of %resource is waiting for approval."
+msgstr "Jūsu resursa %resource rezervācija gaida apstiprinājumu."
+
+msgid "Your reservation of %resource is confirmed."
+msgstr "Jūsu resursa %resource rezervācija ir apstiprināta."
+
+msgid "The changes are saved; the reservation is waiting for approval again."
+msgstr "Izmaiņas saglabātas; rezervācija atkal gaida apstiprinājumu."
+
+msgid "The changes are saved."
+msgstr "Izmaiņas saglabātas."
+
+# Reservation page and its actions
+msgid "Approve the reservation of @resource?"
+msgstr "Apstiprināt resursa @resource rezervāciju?"
+
+msgid "Reject the reservation of @resource?"
+msgstr "Noraidīt resursa @resource rezervāciju?"
+
+msgid "Cancel the reservation of @resource?"
+msgstr "Atcelt resursa @resource rezervāciju?"
+
+msgid "Time: @time. Requested by: @name. Purpose: @purpose."
+msgstr "Laiks: @time. Pieprasītājs: @name. Mērķis: @purpose."
+
+msgid "Reject"
+msgstr "Noraidīt"
+
+msgid "Cancel reservation"
+msgstr "Atcelt rezervāciju"
+
+msgid "The requester sees it with the reservation."
+msgstr "Pieprasītājs to redzēs pie rezervācijas."
+
+msgid "The reservation is approved."
+msgstr "Rezervācija apstiprināta."
+
+msgid "The reservation is rejected."
+msgstr "Rezervācija noraidīta."
+
+msgid "The reservation is cancelled."
+msgstr "Rezervācija atcelta."
+
+# My reservations
+msgid "My reservations"
+msgstr "Manas rezervācijas"
+
+msgid "Upcoming"
+msgstr "Gaidāmās"
+
+msgid "You have no upcoming reservations."
+msgstr "Jums nav gaidāmu rezervāciju."
+
+msgid "Past"
+msgstr "Pagājušās"
+
+msgid "You have no past reservations."
+msgstr "Jums nav pagājušu rezervāciju."
+
+# Approval queue
+msgid "Approval queue"
+msgstr "Apstiprināšanas rinda"
+
+msgid "Reservations waiting for a decision."
+msgstr "Rezervācijas, kas gaida lēmumu."
+
+msgid "Units or people"
+msgstr "Vienības vai cilvēki"
+
+msgid "No reservations are waiting for approval."
+msgstr "Neviena rezervācija negaida apstiprinājumu."
+
+msgid "Note to the requesters"
+msgstr "Piezīme pieprasītājiem"
+
+msgid "Optional when approving, required when rejecting."
+msgstr "Apstiprinot nav obligāta, noraidot – obligāta."
+
+msgid "Approve selected"
+msgstr "Apstiprināt atzīmētās"
+
+msgid "Reject selected"
+msgstr "Noraidīt atzīmētās"
+
+msgid "Select at least one reservation."
+msgstr "Atzīmējiet vismaz vienu rezervāciju."
+
+msgid "Give a reason for the rejection."
+msgstr "Norādiet noraidīšanas iemeslu."
+
+msgid "The reservation of %resource on @time was skipped."
+msgstr "Resursa %resource rezervācija (@time) tika izlaista."
+
+msgid "Approved 1 reservation."
+msgid_plural "Approved @count reservations."
+msgstr[0] "Apstiprināta @count rezervācija."
+msgstr[1] "Apstiprinātas @count rezervācijas."
+msgstr[2] "Apstiprināts @count rezervāciju."
+
+msgid "Rejected 1 reservation."
+msgid_plural "Rejected @count reservations."
+msgstr[0] "Noraidīta @count rezervācija."
+msgstr[1] "Noraidītas @count rezervācijas."
+msgstr[2] "Noraidīts @count rezervāciju."
+
+# Audit log
+msgid "Audit log"
+msgstr "Audita žurnāls"
+
+msgid "Every status change and edit of a reservation."
+msgstr "Katra rezervācijas statusa maiņa un labojums."
+
+msgid "Submitted"
+msgstr "Iesniegta"
+
+msgid "Submitted and approved automatically"
+msgstr "Iesniegta un apstiprināta automātiski"
+
+msgid "Edited"
+msgstr "Labota"
+
+msgid "Edited, waiting for approval again"
+msgstr "Labota, atkal gaida apstiprinājumu"
+
+msgid "Rejected automatically"
+msgstr "Noraidīta automātiski"
+
+msgid "Not decided in time."
+msgstr "Lēmums netika pieņemts laikus."
+
+msgid "Done by"
+msgstr "Izpildītājs"
+
+msgid "Deleted user"
+msgstr "Dzēsts lietotājs"
+
+msgid "The log is empty."
+msgstr "Žurnāls ir tukšs."
