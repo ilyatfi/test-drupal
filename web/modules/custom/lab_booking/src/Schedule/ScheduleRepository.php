@@ -1,0 +1,155 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\lab_booking\Schedule;
+
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Entity\Query\QueryInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\lab_booking\Entity\ReservationInterface;
+use Drupal\lab_core\Entity\Blackout;
+use Drupal\lab_core\Entity\LabResourceInterface;
+
+/**
+ * Loads the schedule data the algorithms work on.
+ *
+ * The algorithms in this namespace only see timestamps; this class is the one
+ * place that turns configuration and entities into those timestamps.
+ */
+class ScheduleRepository {
+
+  public function __construct(
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly ConfigFactoryInterface $configFactory,
+  ) {}
+
+  /**
+   * Returns the site's time zone, in which days and weeks are counted.
+   */
+  public function timezone(): \DateTimeZone {
+    return new \DateTimeZone($this->configFactory->get('system.date')->get('timezone.default') ?: 'UTC');
+  }
+
+  /**
+   * Returns the faculty's opening hours.
+   */
+  public function openingHours(): OpeningHours {
+    return new OpeningHours($this->configFactory->get('lab_core.settings')->get('opening_hours') ?? [], $this->timezone());
+  }
+
+  /**
+   * Returns the blackouts of the resource and of its whole laboratory.
+   *
+   * Only the blackouts that overlap the window are returned.
+   */
+  public function blackouts(LabResourceInterface $resource, Interval $window): IntervalSet {
+    $query = $this->overlapping('lab_blackout', $window)
+      ->condition('lab', $resource->get('lab')->target_id);
+    $scope = $query->orConditionGroup()
+      ->notExists('resource')
+      ->condition('resource', $resource->id());
+    /** @var \Drupal\lab_core\Entity\Blackout[] $blackouts */
+    $blackouts = $this->entityTypeManager->getStorage('lab_blackout')->loadMultiple($query->condition($scope)->execute());
+    return new IntervalSet(...array_map(
+      fn(Blackout $blackout) => new Interval((int) $blackout->get('start')->value, (int) $blackout->get('end')->value),
+      array_values($blackouts),
+    ));
+  }
+
+  /**
+   * Returns the active bookings of the resource that can affect the window.
+   *
+   * A booking keeps the resource busy for one buffer after its end, and a new
+   * booking needs one buffer before the next one, so bookings up to a buffer
+   * away from the window are included.
+   *
+   * @param \Drupal\lab_core\Entity\LabResourceInterface $resource
+   *   The resource.
+   * @param \Drupal\lab_booking\Schedule\Interval $window
+   *   The time of interest.
+   * @param int|null $exclude
+   *   A reservation to leave out, such as the one being changed.
+   *
+   * @return \Drupal\lab_booking\Schedule\BookedInterval[]
+   *   The bookings.
+   */
+  public function bookings(LabResourceInterface $resource, Interval $window, ?int $exclude = NULL): array {
+    $query = $this->activeReservations($window->widen($resource->getBuffer() * 60, $resource->getBuffer() * 60), $exclude)
+      ->condition('resource', $resource->id());
+    return array_map(
+      fn(ReservationInterface $reservation) => new BookedInterval($reservation->getInterval(), $reservation->getQuantity()),
+      $this->load($query),
+    );
+  }
+
+  /**
+   * Returns the times of the user's active reservations in the window.
+   *
+   * @param \Drupal\Core\Session\AccountInterface $account
+   *   The user.
+   * @param \Drupal\lab_booking\Schedule\Interval $window
+   *   The time of interest.
+   * @param int|null $exclude
+   *   A reservation to leave out, such as the one being changed.
+   *
+   * @return \Drupal\lab_booking\Schedule\Interval[]
+   *   The reservation times.
+   */
+  public function userBookings(AccountInterface $account, Interval $window, ?int $exclude = NULL): array {
+    $query = $this->activeReservations($window, $exclude)->condition('uid', $account->id());
+    return array_map(fn(ReservationInterface $reservation) => $reservation->getInterval(), $this->load($query));
+  }
+
+  /**
+   * Returns the periods in which the resource can still be booked.
+   */
+  public function free(LabResourceInterface $resource, Interval $range, int $needed = 1): IntervalSet {
+    return Availability::free(
+      $this->openingHours()->between($range),
+      $this->blackouts($resource, $range),
+      $this->bookings($resource, $range),
+      $resource->getQuantity(),
+      $resource->getBuffer() * 60,
+      $resource->getMinDuration() * 60,
+      $needed,
+    );
+  }
+
+  /**
+   * Starts a query for entities whose start and end overlap the window.
+   */
+  protected function overlapping(string $entity_type_id, Interval $window): QueryInterface {
+    return $this->entityTypeManager->getStorage($entity_type_id)->getQuery()
+      // schedules are checked for everyone, not only for what the user may see
+      ->accessCheck(FALSE)
+      ->condition('start', $window->end, '<')
+      ->condition('end', $window->start, '>');
+  }
+
+  /**
+   * Starts a query for the pending and approved reservations in the window.
+   */
+  protected function activeReservations(Interval $window, ?int $exclude): QueryInterface {
+    $query = $this->overlapping('lab_reservation', $window)
+      ->condition('status', ReservationInterface::ACTIVE, 'IN');
+    if ($exclude) {
+      $query->condition('id', $exclude, '<>');
+    }
+    return $query;
+  }
+
+  /**
+   * Loads the reservations a query finds.
+   *
+   * @return \Drupal\lab_booking\Entity\ReservationInterface[]
+   *   The reservations, as a list.
+   */
+  protected function load(QueryInterface $query): array {
+    /** @var \Drupal\lab_booking\Entity\ReservationInterface[] $reservations */
+    $reservations = $this->entityTypeManager->getStorage('lab_reservation')->loadMultiple($query->execute());
+    return array_values($reservations);
+  }
+
+}

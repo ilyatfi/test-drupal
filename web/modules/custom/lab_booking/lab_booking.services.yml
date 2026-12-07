@@ -1,0 +1,48 @@
+services:
+  _defaults:
+    autowire: true
+
+  Drupal\lab_booking\Policy\PolicyResolver: ~
+  Drupal\lab_booking\Schedule\ScheduleRepository: ~
+
+  # collects the rules below, highest priority first
+  Drupal\lab_booking\Validation\ReservationValidator:
+    tags:
+      - { name: service_collector, tag: lab_booking.reservation_rule, call: addRule }
+
+  lab_booking.rule.bookable:
+    class: Drupal\lab_booking\Validation\Rule\BookableRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 90 }
+  lab_booking.rule.policy:
+    class: Drupal\lab_booking\Validation\Rule\PolicyRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 80 }
+  lab_booking.rule.duration:
+    class: Drupal\lab_booking\Validation\Rule\DurationRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 70 }
+  lab_booking.rule.capacity:
+    class: Drupal\lab_booking\Validation\Rule\CapacityRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 60 }
+  lab_booking.rule.lead_time:
+    class: Drupal\lab_booking\Validation\Rule\LeadTimeRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 50 }
+  lab_booking.rule.opening_hours:
+    class: Drupal\lab_booking\Validation\Rule\OpeningHoursRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 40 }
+  lab_booking.rule.certification:
+    class: Drupal\lab_booking\Validation\Rule\CertificationRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 30 }
+  lab_booking.rule.conflict:
+    class: Drupal\lab_booking\Validation\Rule\ConflictRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 20 }
+  lab_booking.rule.quota:
+    class: Drupal\lab_booking\Validation\Rule\QuotaRule
+    tags:
+      - { name: lab_booking.reservation_rule, priority: 10 }
