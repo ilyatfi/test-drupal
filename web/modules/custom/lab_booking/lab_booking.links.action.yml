@@ -1,0 +1,5 @@
+lab_booking.policy.add:
+  title: 'Add booking policy'
+  route_name: entity.lab_policy.add_form
+  appears_on:
+    - entity.lab_policy.collection

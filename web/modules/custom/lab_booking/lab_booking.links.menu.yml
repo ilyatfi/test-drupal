@@ -1,0 +1,6 @@
+lab_booking.admin.policies:
+  title: 'Booking policies'
+  description: 'Booking limits of each role: how far ahead, how long and how many hours per week.'
+  route_name: entity.lab_policy.collection
+  parent: lab_core.admin
+  weight: 5

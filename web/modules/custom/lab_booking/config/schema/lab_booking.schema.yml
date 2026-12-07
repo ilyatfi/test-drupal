@@ -1,0 +1,28 @@
+lab_booking.policy.*:
+  type: config_entity
+  label: 'Booking policy'
+  mapping:
+    id:
+      type: machine_name
+      label: 'Role ID'
+    label:
+      type: required_label
+      label: 'Role name'
+    max_advance_days:
+      type: integer
+      label: 'Book ahead at most (days)'
+    min_notice_hours:
+      type: integer
+      label: 'Minimum notice (hours)'
+    max_duration_hours:
+      type: integer
+      label: 'Longest reservation (hours)'
+    weekly_hours:
+      type: integer
+      label: 'Hours per week'
+    cancel_hours:
+      type: integer
+      label: 'Cancel until (hours before the start)'
+    auto_approve:
+      type: boolean
+      label: 'Approve automatically'
