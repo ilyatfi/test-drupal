@@ -1,0 +1,9 @@
+name: 'LabRes Booking'
+type: module
+description: 'Reservations, booking policies and the scheduling algorithms: conflicts, pool capacity, availability and weekly quotas.'
+package: LabRes
+core_version_requirement: ^11
+dependencies:
+  - lab_core:lab_core
+'interface translation project': lab_booking
+'interface translation server pattern': modules/custom/lab_booking/translations/%language.po
