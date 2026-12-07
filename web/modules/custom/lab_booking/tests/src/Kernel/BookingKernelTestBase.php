@@ -35,6 +35,7 @@ abstract class BookingKernelTestBase extends LabKernelTestBase {
     parent::setUp();
     $this->installEntitySchema('lab_reservation');
     $this->installEntitySchema('lab_certification');
+    $this->installSchema('lab_booking', ['lab_audit_log']);
     $this->config('system.date')->set('timezone.default', 'Europe/Riga')->save();
     // the rules read "now" from the request time
     $this->container->get('request_stack')->getCurrentRequest()->server->set('REQUEST_TIME', self::riga('2026-12-07 09:00'));

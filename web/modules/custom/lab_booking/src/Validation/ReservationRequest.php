@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\lab_booking\Validation;
 
 use Drupal\Core\Session\AccountInterface;
+use Drupal\lab_booking\Entity\ReservationInterface;
 use Drupal\lab_booking\Schedule\Interval;
 use Drupal\lab_core\Entity\LabResourceInterface;
 
@@ -38,5 +39,20 @@ final readonly class ReservationRequest {
     public ?int $participants = NULL,
     public ?int $reservationId = NULL,
   ) {}
+
+  /**
+   * Builds the request from a new or changed reservation.
+   */
+  public static function fromReservation(ReservationInterface $reservation): self {
+    $participants = $reservation->get('participants')->value;
+    return new self(
+      $reservation->getResource(),
+      $reservation->getOwner(),
+      $reservation->getInterval(),
+      $reservation->getQuantity(),
+      $participants === NULL || $participants === '' ? NULL : (int) $participants,
+      $reservation->isNew() ? NULL : (int) $reservation->id(),
+    );
+  }
 
 }

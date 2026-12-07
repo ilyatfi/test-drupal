@@ -46,3 +46,12 @@ services:
     class: Drupal\lab_booking\Validation\Rule\QuotaRule
     tags:
       - { name: lab_booking.reservation_rule, priority: 10 }
+
+  Drupal\lab_booking\Workflow\ReservationWorkflow: ~
+
+  # writes every ReservationEvent to the audit log table
+  Drupal\lab_booking\AuditLog:
+    tags:
+      - { name: event_subscriber }
+
+  Drupal\lab_booking\ReservationFormatter: ~

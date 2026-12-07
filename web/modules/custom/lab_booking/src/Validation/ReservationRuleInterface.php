@@ -14,8 +14,8 @@ interface ReservationRuleInterface {
   /**
    * Checks the request.
    *
-   * @return \Stringable[]
-   *   Messages for the user; empty when the rule is kept.
+   * @return \Drupal\Component\Render\MarkupInterface[]
+   *   Translated messages for the user; empty when the rule is kept.
    */
   public function check(ReservationRequest $request): array;
 

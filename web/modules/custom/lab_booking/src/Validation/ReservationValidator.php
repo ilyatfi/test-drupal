@@ -26,11 +26,17 @@ class ReservationValidator {
   /**
    * Returns the broken rules with their messages.
    *
-   * @return array<string, \Stringable[]>
+   * @param \Drupal\lab_booking\Validation\ReservationRequest $request
+   *   The request to check.
+   * @param string[]|null $only
+   *   Service IDs of the rules to check; NULL checks all of them.
+   *
+   * @return array<string, \Drupal\Component\Render\MarkupInterface[]>
    *   Messages keyed by rule service ID; empty when the request is valid.
    */
-  public function validate(ReservationRequest $request): array {
-    return array_filter(array_map(fn(ReservationRuleInterface $rule) => $rule->check($request), $this->rules));
+  public function validate(ReservationRequest $request, ?array $only = NULL): array {
+    $rules = $only === NULL ? $this->rules : array_intersect_key($this->rules, array_flip($only));
+    return array_filter(array_map(fn(ReservationRuleInterface $rule) => $rule->check($request), $rules));
   }
 
 }

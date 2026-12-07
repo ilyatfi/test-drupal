@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks of the LabRes Booking module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function lab_booking_schema(): array {
+  $schema['lab_audit_log'] = [
+    'description' => 'Every status change and edit of a reservation.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'reservation_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+      'action' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'from_status' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'to_status' => ['type' => 'varchar_ascii', 'length' => 32, 'not null' => TRUE],
+      'uid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'The user who acted; 0 means the system (cron).',
+      ],
+      'note' => ['type' => 'text'],
+      'changes' => ['type' => 'text', 'description' => 'Changed fields as JSON: {"field": [old, new]}.'],
+      'created' => ['type' => 'int', 'not null' => TRUE],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'reservation_id' => ['reservation_id'],
+      'created' => ['created'],
+    ],
+  ];
+  return $schema;
+}
+
+/**
+ * Creates the audit log table.
+ */
+function lab_booking_update_11001(): void {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('lab_audit_log')) {
+    $schema->createTable('lab_audit_log', lab_booking_schema()['lab_audit_log']);
+  }
+}
