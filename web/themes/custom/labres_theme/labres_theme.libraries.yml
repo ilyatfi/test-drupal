@@ -3,3 +3,4 @@ global:
     theme:
       css/base.css: {}
       css/catalogue.css: {}
+      css/booking.css: {}
