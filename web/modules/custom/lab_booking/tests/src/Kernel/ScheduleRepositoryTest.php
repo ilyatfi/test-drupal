@@ -49,14 +49,23 @@ class ScheduleRepositoryTest extends BookingKernelTestBase {
     $pending = $this->reserve($resource, $user, '2026-12-08 12:10', '2026-12-08 13:00', ['status' => ReservationInterface::PENDING]);
     $this->reserve($resource, $user, '2026-12-08 11:00', '2026-12-08 11:30', ['status' => ReservationInterface::CANCELLED]);
     $this->reserve($resource, $user, '2026-12-08 08:00', '2026-12-08 09:00');
-    $this->reserve($this->createResource($lab), $user, '2026-12-08 10:00', '2026-12-08 12:00');
+    $other = $this->createResource($lab);
+    $this->reserve($other, $user, '2026-12-08 10:00', '2026-12-08 12:00');
 
     // 09:50 and 12:10 are within the 15 minute buffer of 10:00–12:00
     $window = self::between('2026-12-08 10:00', '2026-12-08 12:00');
     $this->assertCount(2, $this->schedule->bookings($resource, $window));
     $this->assertCount(1, $this->schedule->bookings($resource, $window, (int) $pending->id()));
     // the user's active bookings of the day, on any resource
-    $this->assertCount(4, $this->schedule->userBookings($user, self::between('2026-12-08 00:00', '2026-12-09 00:00')));
+    $day = self::between('2026-12-08 00:00', '2026-12-09 00:00');
+    $this->assertCount(4, $this->schedule->userBookings($user, $day));
+    // the active reservations of both resources, sorted by start
+    $reservations = $this->schedule->loadReservations([(int) $resource->id(), (int) $other->id()], $day);
+    $this->assertSame(
+      array_map(self::riga(...), ['2026-12-08 08:00', '2026-12-08 08:00', '2026-12-08 10:00', '2026-12-08 12:10']),
+      array_map(fn(ReservationInterface $reservation) => $reservation->getInterval()->start, $reservations),
+    );
+    $this->assertSame([], $this->schedule->loadReservations([], $day));
   }
 
   /**
@@ -81,12 +90,17 @@ class ScheduleRepositoryTest extends BookingKernelTestBase {
       ])->save();
     }
 
-    $december = $this->schedule->blackouts($resource, self::between('2026-12-01 00:00', '2027-01-01 00:00'));
+    $month = self::between('2026-12-01 00:00', '2027-01-01 00:00');
     $this->assertSame([
       [self::riga('2026-12-09 08:00'), self::riga('2026-12-09 12:00')],
       [self::riga('2026-12-24 00:00'), self::riga('2026-12-27 00:00')],
-    ], self::pairs($december));
+    ], self::pairs($this->schedule->blackouts($resource, $month)));
     $this->assertCount(0, $this->schedule->blackouts($resource, self::between('2026-12-09 12:00', '2026-12-09 14:00')));
+    // without a resource: all the lab's blackouts, sorted by start
+    $this->assertSame(
+      array_map(self::riga(...), ['2026-12-09 08:00', '2026-12-10 08:00', '2026-12-24 00:00']),
+      array_map(fn(Blackout $blackout) => (int) $blackout->get('start')->value, $this->schedule->loadBlackouts((int) $lab->id(), $month)),
+    );
   }
 
   /**

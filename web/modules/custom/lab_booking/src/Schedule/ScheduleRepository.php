@@ -45,17 +45,54 @@ class ScheduleRepository {
    * Only the blackouts that overlap the window are returned.
    */
   public function blackouts(LabResourceInterface $resource, Interval $window): IntervalSet {
-    $query = $this->overlapping('lab_blackout', $window)
-      ->condition('lab', $resource->get('lab')->target_id);
-    $scope = $query->orConditionGroup()
-      ->notExists('resource')
-      ->condition('resource', $resource->id());
-    /** @var \Drupal\lab_core\Entity\Blackout[] $blackouts */
-    $blackouts = $this->entityTypeManager->getStorage('lab_blackout')->loadMultiple($query->condition($scope)->execute());
     return new IntervalSet(...array_map(
       fn(Blackout $blackout) => new Interval((int) $blackout->get('start')->value, (int) $blackout->get('end')->value),
-      array_values($blackouts),
+      $this->loadBlackouts((int) $resource->get('lab')->target_id, $window, (int) $resource->id()),
     ));
+  }
+
+  /**
+   * Loads the blackouts of a laboratory that overlap the window.
+   *
+   * @param int $lab_id
+   *   The laboratory.
+   * @param \Drupal\lab_booking\Schedule\Interval $window
+   *   The time of interest.
+   * @param int|null $resource_id
+   *   If given, only the blackouts of the whole laboratory and of this
+   *   resource; otherwise also those of every other resource.
+   *
+   * @return \Drupal\lab_core\Entity\Blackout[]
+   *   The blackouts, sorted by start.
+   */
+  public function loadBlackouts(int $lab_id, Interval $window, ?int $resource_id = NULL): array {
+    $query = $this->overlapping('lab_blackout', $window)
+      ->condition('lab', $lab_id)
+      ->sort('start');
+    if ($resource_id) {
+      $query->condition($query->orConditionGroup()->notExists('resource')->condition('resource', $resource_id));
+    }
+    /** @var \Drupal\lab_core\Entity\Blackout[] $blackouts */
+    $blackouts = $this->entityTypeManager->getStorage('lab_blackout')->loadMultiple($query->execute());
+    return array_values($blackouts);
+  }
+
+  /**
+   * Loads the active reservations of the resources that overlap the window.
+   *
+   * @param int[] $resource_ids
+   *   The resources.
+   * @param \Drupal\lab_booking\Schedule\Interval $window
+   *   The time of interest.
+   *
+   * @return \Drupal\lab_booking\Entity\ReservationInterface[]
+   *   The reservations, sorted by start.
+   */
+  public function loadReservations(array $resource_ids, Interval $window): array {
+    if (!$resource_ids) {
+      return [];
+    }
+    return $this->load($this->activeReservations($window, NULL)->condition('resource', $resource_ids, 'IN')->sort('start'));
   }
 
   /**

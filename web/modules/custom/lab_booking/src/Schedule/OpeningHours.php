@@ -30,15 +30,31 @@ final readonly class OpeningHours {
    */
   public function between(Interval $range): IntervalSet {
     $periods = [];
+    $open_days = $this->openDays();
     $day = (new \DateTimeImmutable('@' . $range->start))->setTimezone($this->timezone)->setTime(0, 0);
     while ($day->getTimestamp() < $range->end) {
-      $hours = $this->week[(int) $day->format('N') - 1] ?? [];
-      if (!empty($hours['open']) && !empty($hours['close'])) {
+      if ($hours = $open_days[(int) $day->format('N')] ?? NULL) {
         $periods[] = new Interval($this->at($day, $hours['open']), $this->at($day, $hours['close']));
       }
       $day = $day->modify('+1 day');
     }
     return (new IntervalSet(...$periods))->clip($range);
+  }
+
+  /**
+   * Returns the hours of the days on which the faculty is open.
+   *
+   * @return array<int, array{open: string, close: string}>
+   *   The hours keyed by ISO day number, 1 for Monday to 7 for Sunday.
+   */
+  public function openDays(): array {
+    $days = [];
+    foreach (array_values($this->week) as $index => $hours) {
+      if (!empty($hours['open']) && !empty($hours['close'])) {
+        $days[$index + 1] = $hours;
+      }
+    }
+    return $days;
   }
 
   /**
@@ -48,10 +64,9 @@ final readonly class OpeningHours {
    *   Both as "HH:MM"; NULL when the faculty is closed every day.
    */
   public function span(): ?array {
-    $open = array_filter(array_column($this->week, 'open'));
-    $close = array_filter(array_column($this->week, 'close'));
+    $days = $this->openDays();
     // "HH:MM" strings sort like the times they stand for
-    return $open && $close ? [min($open), max($close)] : NULL;
+    return $days ? [min(array_column($days, 'open')), max(array_column($days, 'close'))] : NULL;
   }
 
   /**

@@ -68,6 +68,22 @@ class OpeningHoursTest extends UnitTestCase {
   }
 
   /**
+   * Open days are keyed by ISO day number; a day without both times is closed.
+   */
+  public function testOpenDays(): void {
+    $week = [
+      ['open' => '09:00', 'close' => '17:00'],
+      ['open' => '09:00', 'close' => ''],
+      ...array_fill(0, 4, ['open' => '', 'close' => '']),
+      ['open' => '10:00', 'close' => '14:00'],
+    ];
+    $this->assertSame([
+      1 => ['open' => '09:00', 'close' => '17:00'],
+      7 => ['open' => '10:00', 'close' => '14:00'],
+    ], (new OpeningHours($week, new \DateTimeZone('Europe/Riga')))->openDays());
+  }
+
+  /**
    * The span runs from the earliest opening to the latest closing.
    */
   public function testSpan(): void {
