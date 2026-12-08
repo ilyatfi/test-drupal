@@ -1,0 +1,9 @@
+name: 'LabRes Notifications'
+type: module
+description: 'E-mails about reservations: requests for lab managers, decisions and reminders for requesters.'
+package: LabRes
+core_version_requirement: ^11
+dependencies:
+  - lab_booking:lab_booking
+'interface translation project': lab_notify
+'interface translation server pattern': modules/custom/lab_notify/translations/%language.po
