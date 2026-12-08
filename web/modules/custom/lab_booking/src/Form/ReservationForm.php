@@ -75,7 +75,9 @@ class ReservationForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    *
-   * A new reservation takes its resource from the booking route.
+   * A new reservation takes its resource from the booking route and the time
+   * selected in the availability calendar from the query string ("date",
+   * "start" and "end"), if that is a valid time.
    */
   public function getEntityFromRouteMatch(RouteMatchInterface $route_match, $entity_type_id): EntityInterface {
     /** @var \Drupal\lab_booking\Entity\ReservationInterface $entity */
@@ -83,6 +85,15 @@ class ReservationForm extends ContentEntityForm {
     $resource = $route_match->getParameter('lab_resource');
     if ($entity->isNew() && $resource instanceof LabResourceInterface) {
       $entity->set('resource', $resource);
+      $query = $this->getRequest()->query;
+      $interval = $this->interval([
+        'date' => (string) $query->get('date'),
+        'start' => (string) $query->get('start'),
+        'end' => (string) $query->get('end'),
+      ]);
+      if ($interval) {
+        $entity->set('start', $interval->start)->set('end', $interval->end);
+      }
     }
     return $entity;
   }
@@ -97,7 +108,7 @@ class ReservationForm extends ContentEntityForm {
     $args = ['@resource' => $resource->label()];
     $form['#title'] = $reservation->isNew() ? $this->t('Book @resource', $args) : $this->t('Change the reservation of @resource', $args);
 
-    $when = $this->savedWhen($reservation);
+    $when = $this->initialWhen($reservation);
     $times = $this->timeOptions();
     $refresh = [
       'callback' => '::refresh',
@@ -280,13 +291,13 @@ class ReservationForm extends ContentEntityForm {
   }
 
   /**
-   * Returns the date and times of a saved reservation for the form.
+   * Returns the date and times the form starts with.
    *
    * @return array<string, string>
-   *   The "when" values; empty for a new reservation.
+   *   The "when" values of the reservation; empty if it has no time yet.
    */
-  protected function savedWhen(ReservationInterface $reservation): array {
-    if ($reservation->isNew()) {
+  protected function initialWhen(ReservationInterface $reservation): array {
+    if ($reservation->get('start')->isEmpty()) {
       return [];
     }
     $interval = $reservation->getInterval();

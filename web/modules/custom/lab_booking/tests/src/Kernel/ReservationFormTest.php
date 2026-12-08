@@ -6,12 +6,14 @@ namespace Drupal\Tests\lab_booking\Kernel;
 
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Routing\RouteMatch;
 use Drupal\lab_booking\Entity\Reservation;
 use Drupal\lab_booking\Entity\ReservationInterface;
 use Drupal\lab_booking\Schedule\Interval;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\Routing\Route;
 
 /**
  * Tests submitting the booking form.
@@ -78,6 +80,29 @@ class ReservationFormTest extends BookingKernelTestBase {
     $errors = $this->submit(['date' => '2026-02-31', 'start' => '10:00', 'end' => '12:00'])->getErrors();
     $this->assertSame(['when][end'], array_keys($errors));
     $this->assertSame([], Reservation::loadMultiple());
+  }
+
+  /**
+   * A time selected in the calendar fills in the form; an invalid one does not.
+   */
+  public function testCalendarTime(): void {
+    $query = $this->container->get('request_stack')->getCurrentRequest()->query;
+    $route_match = new RouteMatch('lab_booking.book', new Route('/resource/{lab_resource}/book'), ['lab_resource' => $this->room]);
+    $form_object = $this->container->get('entity_type.manager')->getFormObject('lab_reservation', 'default');
+    $form = fn() => $this->container->get('entity.form_builder')->getForm($form_object->getEntityFromRouteMatch($route_match, 'lab_reservation'));
+
+    $query->replace(['date' => '2026-12-08', 'start' => '10:00', 'end' => '12:30']);
+    $built = $form();
+    $this->assertSame(['2026-12-08', '10:00', '12:30'], [
+      $built['when']['date']['#default_value'],
+      $built['when']['start']['#default_value'],
+      $built['when']['end']['#default_value'],
+    ]);
+    // the availability panel already checks the time
+    $this->assertArrayHasKey('check', $built['availability']);
+
+    $query->replace(['date' => '2026-12-08', 'start' => '12:30', 'end' => '10:00']);
+    $this->assertNull($form()['when']['date']['#default_value']);
   }
 
 }
