@@ -33,7 +33,7 @@ services:
 #      DB_PASSWORD: $DB_PASSWORD
 #      DB_NAME: $DB_NAME
 #      DB_DRIVER: $DB_DRIVER
-#      DRUSH_OPTIONS_URI: "http://${PROJECT_BASE_URL}:${PROJECT_PORT}"
+      DRUSH_OPTIONS_URI: "http://${PROJECT_BASE_URL}:${PROJECT_PORT}"
       PHP_FPM_USER: wodby
       PHP_FPM_GROUP: wodby
 #      COLUMNS: 80 # Set 80 columns for docker exec -it.
@@ -63,6 +63,8 @@ services:
     container_name: "${PROJECT_NAME}_crond"
     environment:
       CRONTAB: "0 * * * * drush -r /var/www/html/web cron"
+      # links in the e-mails cron sends need the site address
+      DRUSH_OPTIONS_URI: "http://${PROJECT_BASE_URL}:${PROJECT_PORT}"
     command: sudo -E crond -f -d 0
     volumes:
     - ./:/var/www/html:cached
