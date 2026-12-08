@@ -8,7 +8,7 @@
  * - kind: The bundle, "room" or "equipment".
  * - badges: Status badges, each with "type" and "label".
  * - content: Rendered fields; other modules may add more (e.g. a booking
- *   button or calendar).
+ *   button, or a "calendar", which goes below the description).
  * - view_mode: The view mode.
  */
 #}
@@ -23,8 +23,9 @@
           {% endfor %}
         </p>
       {% endif %}
-      {{ content|without('photo', 'description') }}
+      {{ content|without('photo', 'description', 'calendar') }}
     </div>
   </div>
   {{ content.description }}
+  {{ content.calendar }}
 </article>

@@ -5,7 +5,8 @@
  *
  * Available variables:
  * - lab: The laboratory entity.
- * - content: Rendered fields, plus "resources" in the full view mode.
+ * - content: Rendered fields, plus "resources" in the full view mode; other
+ *   modules may add a "calendar", which goes below the resources.
  * - view_mode: The view mode.
  */
 #}
@@ -13,7 +14,7 @@
   <div class="lab__header">
     <div class="lab__photo">{{ content.photo }}</div>
     <div class="lab__facts">
-      {{ content|without('photo', 'description', 'resources') }}
+      {{ content|without('photo', 'description', 'resources', 'calendar') }}
     </div>
   </div>
   {{ content.description }}
@@ -21,4 +22,5 @@
     <h2 class="lab__section-title">{{ 'Resources'|t }}</h2>
     {{ content.resources }}
   {% endif %}
+  {{ content.calendar }}
 </article>

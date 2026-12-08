@@ -1,0 +1,23 @@
+# third-party library, kept in web/libraries/fullcalendar
+fullcalendar:
+  remote: https://fullcalendar.io
+  version: 6.1.22
+  license:
+    name: MIT
+    url: https://github.com/fullcalendar/fullcalendar/blob/v6.1.22/LICENSE.md
+    gpl-compatible: true
+  js:
+    /libraries/fullcalendar/index.global.min.js: { minified: true }
+    /libraries/fullcalendar/locales/lv.global.min.js: { minified: true }
+
+calendar:
+  js:
+    js/lab-calendar.js: {}
+  css:
+    component:
+      css/lab-calendar.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - lab_calendar/fullcalendar
