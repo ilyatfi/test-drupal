@@ -1,0 +1,71 @@
+# Latvian translation of LabRes Notifications.
+msgid ""
+msgstr ""
+"Project-Id-Version: lab_notify\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n%10==1 && n%100!=11) ? 0 : ((n != 0) ? 1 : 2));\n"
+
+# Module and queue
+msgid "E-mails about reservations: requests for lab managers, decisions and reminders for requesters."
+msgstr "E-pasti par rezervācijām: pieprasījumi laboratoriju vadītājiem, lēmumi un atgādinājumi pieprasītājiem."
+
+msgid "Reservation e-mails"
+msgstr "Rezervāciju e-pasti"
+
+# Subjects
+msgid "New reservation request: @resource"
+msgstr "Jauns rezervācijas pieprasījums: @resource"
+
+msgid "Changed reservation request: @resource"
+msgstr "Mainīts rezervācijas pieprasījums: @resource"
+
+msgid "Reservation confirmed: @resource"
+msgstr "Rezervācija apstiprināta: @resource"
+
+msgid "Reservation approved: @resource"
+msgstr "Rezervācija apstiprināta: @resource"
+
+msgid "Reservation rejected: @resource"
+msgstr "Rezervācija noraidīta: @resource"
+
+msgid "Reservation cancelled: @resource"
+msgstr "Rezervācija atcelta: @resource"
+
+msgid "Reservation waits for approval again: @resource"
+msgstr "Rezervācija atkal gaida apstiprinājumu: @resource"
+
+msgid "Reminder: @resource, @time"
+msgstr "Atgādinājums: @resource, @time"
+
+# Body
+msgid "Hello @name,"
+msgstr "Labdien, @name!"
+
+msgid "@requester has requested a reservation that waits for your decision."
+msgstr "@requester pieprasa rezervāciju, kas gaida jūsu lēmumu."
+
+msgid "@requester has changed a reservation, so it waits for your decision again."
+msgstr "@requester mainīja rezervāciju, tāpēc tā atkal gaida jūsu lēmumu."
+
+msgid "Your reservation is confirmed without waiting for a lab manager."
+msgstr "Jūsu rezervācija ir apstiprināta, negaidot laboratorijas vadītāju."
+
+msgid "@actor has approved your reservation."
+msgstr "@actor apstiprināja jūsu rezervāciju."
+
+msgid "@actor has rejected your reservation."
+msgstr "@actor noraidīja jūsu rezervāciju."
+
+msgid "@actor has cancelled your reservation."
+msgstr "@actor atcēla jūsu rezervāciju."
+
+msgid "You changed your reservation, so a lab manager has to approve it again."
+msgstr "Jūs mainījāt rezervāciju, tāpēc laboratorijas vadītājam tā jāapstiprina vēlreiz."
+
+msgid "Your reservation starts within 24 hours."
+msgstr "Jūsu rezervācija sāksies 24 stundu laikā."
+
+msgid "Open the reservation: @url"
+msgstr "Atvērt rezervāciju: @url"
