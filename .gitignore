@@ -4,8 +4,11 @@
 /web/modules/contrib/
 /web/themes/contrib/
 /web/profiles/contrib/
-/web/libraries/
+/web/libraries/*
 /recipes/
+
+# Third-party JavaScript not managed by Composer, kept in the repository.
+!/web/libraries/fullcalendar/
 
 # Site-specific settings and generated/user files.
 /web/sites/*/settings*.php
