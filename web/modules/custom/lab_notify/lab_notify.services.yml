@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.lab_notify:
+    parent: logger.channel_base
+    arguments: ['lab_notify']
+
+  # queues the e-mails of reservation events and sends them after the response
+  Drupal\lab_notify\Notifier:
+    tags:
+      - { name: event_subscriber }
+      - { name: needs_destruction }
+
+  Drupal\lab_notify\ReservationMail: ~

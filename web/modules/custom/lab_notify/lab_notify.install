@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Install hooks of the LabRes Notifications module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\lab_notify\Notifier;
+
+/**
+ * Implements hook_uninstall().
+ */
+function lab_notify_uninstall(): void {
+  // unsent mails and the record of sent reminders go with the module
+  \Drupal::queue(Notifier::QUEUE)->deleteQueue();
+  \Drupal::keyValueExpirable(Notifier::REMINDED)->deleteAll();
+}

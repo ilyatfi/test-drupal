@@ -22,6 +22,7 @@ module:
   image: 0
   lab_booking: 0
   lab_core: 0
+  lab_notify: 0
   language: 0
   layout_builder: 0
   layout_discovery: 0
