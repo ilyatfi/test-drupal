@@ -1,0 +1,27 @@
+# Latvian translation of LabRes Calendar.
+msgid ""
+msgstr ""
+"Project-Id-Version: lab_calendar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n%10==1 && n%100!=11) ? 0 : ((n != 0) ? 1 : 2));\n"
+
+msgid "Availability calendars on the pages of resources and laboratories, fed by a JSON endpoint."
+msgstr "Pieejamības kalendāri resursu un laboratoriju lapās, kuru datus sniedz JSON galapunkts."
+
+# Calendar section and legend
+msgid "Availability"
+msgstr "Pieejamība"
+
+msgid "To book, select a free time in the calendar."
+msgstr "Lai rezervētu, iezīmējiet kalendārā brīvu laiku."
+
+msgid "Free"
+msgstr "Brīvs"
+
+msgid "Reserved"
+msgstr "Rezervēts"
+
+msgid "My reservation"
+msgstr "Mana rezervācija"
