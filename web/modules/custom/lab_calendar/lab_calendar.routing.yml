@@ -1,0 +1,21 @@
+# the events of the calendars as JSON; they depend on the user and on the
+# clock, so the page cache must not keep them
+lab_calendar.resource_events:
+  path: '/resource/{lab_resource}/events'
+  defaults:
+    _controller: '\Drupal\lab_calendar\Controller\CalendarController::resource'
+  requirements:
+    _entity_access: 'lab_resource.view'
+    lab_resource: \d+
+  options:
+    no_cache: TRUE
+
+lab_calendar.lab_events:
+  path: '/lab/{lab}/events'
+  defaults:
+    _controller: '\Drupal\lab_calendar\Controller\CalendarController::lab'
+  requirements:
+    _entity_access: 'lab.view'
+    lab: \d+
+  options:
+    no_cache: TRUE

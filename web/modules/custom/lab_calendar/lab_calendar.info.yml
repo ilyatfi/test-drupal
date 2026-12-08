@@ -1,0 +1,9 @@
+name: 'LabRes Calendar'
+type: module
+description: 'Availability calendars on the pages of resources and laboratories, fed by a JSON endpoint.'
+package: LabRes
+core_version_requirement: ^11
+dependencies:
+  - lab_booking:lab_booking
+'interface translation project': lab_calendar
+'interface translation server pattern': modules/custom/lab_calendar/translations/%language.po

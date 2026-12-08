@@ -21,6 +21,7 @@ module:
   help: 0
   image: 0
   lab_booking: 0
+  lab_calendar: 0
   lab_core: 0
   lab_notify: 0
   language: 0
