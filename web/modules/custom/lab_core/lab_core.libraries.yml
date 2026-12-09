@@ -1,0 +1,7 @@
+catalogue:
+  js:
+    js/lab-catalogue.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once

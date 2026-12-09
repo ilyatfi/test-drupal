@@ -37,6 +37,7 @@ class CatalogueFilterForm extends FormBase {
     $form['#token'] = FALSE;
     $form['#attributes']['class'][] = 'lab-filters';
     $form['#after_build'][] = [static::class, 'removeFormIds'];
+    $form['#attached']['library'][] = 'lab_core/catalogue';
 
     $form['q'] = [
       '#type' => 'search',
@@ -66,12 +67,18 @@ class CatalogueFilterForm extends FormBase {
       $form['kind'] = ['#type' => 'hidden', '#value' => $kind];
     }
     $form['actions'] = ['#type' => 'actions'];
-    $form['actions']['submit'] = ['#type' => 'submit', '#value' => $this->t('Filter'), '#name' => ''];
+    // with JavaScript the filters apply as they change, so the button is hidden
+    $form['actions']['submit'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Filter'),
+      '#name' => '',
+      '#attributes' => ['class' => ['js-hide']],
+    ];
     $form['actions']['reset'] = [
       '#type' => 'link',
       '#title' => $this->t('Reset'),
       '#url' => Url::fromRoute('<current>', [], ['query' => $kind ? ['kind' => $kind] : []]),
-      '#attributes' => ['class' => ['button']],
+      '#attributes' => ['class' => ['button', 'lab-filters__reset']],
     ];
     return $form;
   }

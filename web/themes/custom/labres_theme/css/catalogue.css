@@ -100,11 +100,17 @@
   margin: 0;
 }
 
-/* both buttons need two columns; a single-column phone grid must not get them */
+/* without JavaScript both buttons need two columns, but not on a phone grid */
 @media (min-width: 40rem) {
-  .lab-filters .form-actions {
+  html:not(.js) .lab-filters .form-actions {
     grid-column: span 2;
   }
+}
+
+/* results being replaced by the live filters; the delay hides quick swaps */
+.lab-catalogue-results[aria-busy="true"] {
+  opacity: 0.5;
+  transition: opacity 0.2s 0.15s;
 }
 
 .lab-result-count {
