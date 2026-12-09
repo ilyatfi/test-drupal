@@ -6,9 +6,10 @@ namespace Drupal\lab_core\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\Query\QueryInterface;
+use Drupal\Core\Url;
+use Drupal\lab_core\CatalogueFilters;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use Drupal\lab_core\Form\CatalogueFilterForm;
-use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -25,14 +26,38 @@ class CatalogueController extends ControllerBase {
    * Shows the filterable resource catalogue.
    */
   public function resources(Request $request): array {
-    $storage = $this->entityTypeManager()->getStorage('lab_resource');
-    $total = (int) $this->filteredQuery($request->query)->count()->execute();
-    $ids = $this->filteredQuery($request->query)
+    $query = $request->query->all();
+    $kind = CatalogueFilters::kind($query);
+    // what each tab would show with the filters it keeps
+    $counts = [];
+    foreach (array_keys(CatalogueFilters::NAMES) as $tab) {
+      $counts[$tab] = (int) $this->filteredQuery(CatalogueFilters::forKind($query, $tab))->count()->execute();
+    }
+    $ids = $this->filteredQuery(CatalogueFilters::forKind($query, $kind))
       ->sort('name')
       ->pager(self::PAGE_SIZE)
       ->execute();
 
-    $build = [
+    $results = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['lab-catalogue-results']],
+      'count' => [
+        '#type' => 'html_tag',
+        '#tag' => 'p',
+        '#value' => $this->formatPlural($counts[$kind], 'Found 1 resource.', 'Found @count resources.'),
+        '#attributes' => ['class' => ['lab-result-count']],
+      ],
+      'cards' => $this->cardGrid(array_map(
+        fn($resource) => ['#theme' => 'lab_resource_card', '#resource' => $resource],
+        $this->entityTypeManager()->getStorage('lab_resource')->loadMultiple($ids),
+      )),
+      'pager' => ['#type' => 'pager'],
+    ];
+    if (!$counts[$kind]) {
+      unset($results['count']);
+      $results['cards'] = ['#markup' => '<p class="lab-empty">' . $this->t('No resources match the filters.') . '</p>'];
+    }
+    return [
       '#cache' => [
         'contexts' => ['url.query_args', 'user.permissions'],
         'tags' => ['lab_resource_list', 'lab_list'],
@@ -43,24 +68,10 @@ class CatalogueController extends ControllerBase {
         '#value' => $this->t('Find a laboratory room or a piece of equipment, check when it is free and book it.'),
         '#attributes' => ['class' => ['lab-intro']],
       ],
+      'tabs' => $this->kindTabs($query, $kind, $counts),
       'filters' => $this->formBuilder()->getForm(CatalogueFilterForm::class),
-      'count' => [
-        '#type' => 'html_tag',
-        '#tag' => 'p',
-        '#value' => $this->formatPlural($total, 'Found 1 resource.', 'Found @count resources.'),
-        '#attributes' => ['class' => ['lab-result-count']],
-      ],
-      'results' => $this->cardGrid(array_map(
-        fn($resource) => ['#theme' => 'lab_resource_card', '#resource' => $resource],
-        $storage->loadMultiple($ids),
-      )),
-      'pager' => ['#type' => 'pager'],
+      'results' => $results,
     ];
-    if (!$total) {
-      unset($build['count']);
-      $build['results'] = ['#markup' => '<p class="lab-empty">' . $this->t('No resources match the filters.') . '</p>'];
-    }
-    return $build;
   }
 
   /**
@@ -85,27 +96,68 @@ class CatalogueController extends ControllerBase {
   }
 
   /**
-   * Builds the catalogue query from the GET filters.
+   * Builds the links that switch between all resources, rooms and equipment.
+   *
+   * @param array $query
+   *   The GET query of the catalogue.
+   * @param string $active
+   *   The kind shown now, or '' for all kinds.
+   * @param array<string, int> $counts
+   *   The number of results of each tab, keyed by kind.
    */
-  protected function filteredQuery(InputBag $filters): QueryInterface {
+  protected function kindTabs(array $query, string $active, array $counts): array {
+    $labels = [
+      '' => $this->t('All', [], ['context' => 'Resource kind']),
+      LabResourceInterface::ROOM => $this->t('Rooms', [], ['context' => 'Resource kind']),
+      LabResourceInterface::EQUIPMENT => $this->t('Equipment', [], ['context' => 'Resource kind']),
+    ];
+    $tabs = [
+      '#type' => 'html_tag',
+      '#tag' => 'nav',
+      '#attributes' => ['class' => ['lab-kind-tabs'], 'aria-label' => $this->t('Resource kind')],
+    ];
+    foreach ($labels as $kind => $label) {
+      $tabs[$kind ?: 'all'] = [
+        '#type' => 'link',
+        '#title' => [
+          'label' => ['#plain_text' => $label],
+          'count' => [
+            '#type' => 'html_tag',
+            '#tag' => 'span',
+            '#value' => $counts[$kind],
+            '#attributes' => ['class' => ['lab-kind-tab__count']],
+          ],
+        ],
+        '#url' => Url::fromRoute('<current>', [], ['query' => CatalogueFilters::forKind($query, $kind)]),
+        '#attributes' => ['class' => ['lab-kind-tab']] + ($kind === $active ? ['aria-current' => 'page'] : []),
+      ];
+    }
+    return $tabs;
+  }
+
+  /**
+   * Builds the catalogue query from the filters of one tab.
+   *
+   * @param array<string, string> $filters
+   *   Filled-in filters, as returned by CatalogueFilters::forKind().
+   */
+  protected function filteredQuery(array $filters): QueryInterface {
     $query = $this->entityTypeManager()->getStorage('lab_resource')->getQuery()
       ->accessCheck(TRUE)
       ->condition('lab.entity:lab.status', 1)
       ->condition('service_status', LabResourceInterface::RETIRED, '<>');
     // every filter is an entity query condition, so input is always a bound
     // placeholder and never part of the SQL text
-    $conditions = [
-      'name' => [$filters->get('q'), 'CONTAINS'],
-      'lab' => [$filters->get('lab'), '='],
-      'type' => [$filters->get('kind'), '='],
-      'equipment_type' => [$filters->get('type'), '='],
-      'features' => [$filters->get('feature'), '='],
-      'capacity' => [$filters->get('seats'), '>='],
+    $fields = [
+      'q' => ['name', 'CONTAINS'],
+      'lab' => ['lab', '='],
+      'kind' => ['type', '='],
+      'type' => ['equipment_type', '='],
+      'feature' => ['features', '='],
+      'seats' => ['capacity', '>='],
     ];
-    foreach ($conditions as $field => [$value, $operator]) {
-      if ($value !== NULL && $value !== '') {
-        $query->condition($field, $value, $operator);
-      }
+    foreach (array_intersect_key($filters, $fields) as $name => $value) {
+      $query->condition($fields[$name][0], $value, $fields[$name][1]);
     }
     return $query;
   }

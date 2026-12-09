@@ -388,8 +388,18 @@ msgstr "piem., spektrometrs"
 msgid "All laboratories"
 msgstr "Visas laboratorijas"
 
-msgid "Rooms and equipment"
-msgstr "Telpas un iekārtas"
+# catalogue tabs; Latvian needs the plural "Iekārtas" where English has one word
+msgctxt "Resource kind"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "Resource kind"
+msgid "Rooms"
+msgstr "Telpas"
+
+msgctxt "Resource kind"
+msgid "Equipment"
+msgstr "Iekārtas"
 
 msgid "Any type"
 msgstr "Jebkurš tips"

@@ -8,6 +8,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
+use Drupal\lab_core\CatalogueFilters;
 
 /**
  * Filters of the resource catalogue, submitted as GET query parameters.
@@ -29,7 +30,9 @@ class CatalogueFilterForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $query = $this->getRequest()->query;
+    $kind = CatalogueFilters::kind($this->getRequest()->query->all());
+    $values = CatalogueFilters::forKind($this->getRequest()->query->all(), $kind);
+    $offered = array_flip(CatalogueFilters::NAMES[$kind]);
     $form['#method'] = 'get';
     $form['#token'] = FALSE;
     $form['#attributes']['class'][] = 'lab-filters';
@@ -39,25 +42,35 @@ class CatalogueFilterForm extends FormBase {
       '#type' => 'search',
       '#title' => $this->t('Search'),
       '#placeholder' => $this->t('e.g. spectrometer'),
-      '#default_value' => $query->get('q', ''),
+      '#default_value' => $values['q'] ?? '',
       '#size' => 24,
     ];
-    $form['lab'] = $this->select($this->t('Laboratory'), $this->options('lab', ['status' => 1]), $this->t('All laboratories'), $query->get('lab'));
-    $form['kind'] = $this->select($this->t('Kind'), ['room' => $this->t('Room'), 'equipment' => $this->t('Equipment')], $this->t('Rooms and equipment'), $query->get('kind'));
-    $form['type'] = $this->select($this->t('Equipment type'), $this->options('lab_equipment_type'), $this->t('Any type'), $query->get('type'));
-    $form['feature'] = $this->select($this->t('Room feature'), $this->options('taxonomy_term', ['vid' => 'lab_room_feature']), $this->t('Any feature'), $query->get('feature'));
-    $form['seats'] = [
-      '#type' => 'number',
-      '#title' => $this->t('Seats at least'),
-      '#min' => 1,
-      '#default_value' => $query->get('seats', ''),
-    ];
+    $form['lab'] = $this->select($this->t('Laboratory'), $this->options('lab', ['status' => 1]), $this->t('All laboratories'), $values['lab'] ?? NULL);
+    // each tab offers only the filters of its kind
+    if (isset($offered['type'])) {
+      $form['type'] = $this->select($this->t('Equipment type'), $this->options('lab_equipment_type'), $this->t('Any type'), $values['type'] ?? NULL);
+    }
+    if (isset($offered['feature'])) {
+      $form['feature'] = $this->select($this->t('Room feature'), $this->options('taxonomy_term', ['vid' => 'lab_room_feature']), $this->t('Any feature'), $values['feature'] ?? NULL);
+    }
+    if (isset($offered['seats'])) {
+      $form['seats'] = [
+        '#type' => 'number',
+        '#title' => $this->t('Seats at least'),
+        '#min' => 1,
+        '#default_value' => $values['seats'] ?? '',
+      ];
+    }
+    if ($kind) {
+      // keeps the tab when the filters are submitted
+      $form['kind'] = ['#type' => 'hidden', '#value' => $kind];
+    }
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = ['#type' => 'submit', '#value' => $this->t('Filter'), '#name' => ''];
     $form['actions']['reset'] = [
       '#type' => 'link',
       '#title' => $this->t('Reset'),
-      '#url' => Url::fromRoute('<current>'),
+      '#url' => Url::fromRoute('<current>', [], ['query' => $kind ? ['kind' => $kind] : []]),
       '#attributes' => ['class' => ['button']],
     ];
     return $form;

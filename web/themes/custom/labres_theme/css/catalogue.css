@@ -1,6 +1,6 @@
 /**
  * @file
- * Catalogue: filters, card grid, badges and the lab/resource pages.
+ * Catalogue: kind tabs, filters, card grid, badges and the lab/resource pages.
  */
 
 .lab-intro {
@@ -9,7 +9,59 @@
   color: var(--color-text-neutral-medium);
 }
 
+/* resource kind tabs */
+.lab-kind-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.lab-kind-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color--gray-90);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text-neutral-strong);
+  background: #fff;
+}
+
+.lab-kind-tab:hover,
+.lab-kind-tab:focus-visible {
+  border-color: var(--color--primary-40);
+  color: var(--color--primary-40);
+}
+
+.lab-kind-tab[aria-current] {
+  border-color: var(--color--primary-40);
+  color: #fff;
+  background: var(--color--primary-40);
+}
+
+.lab-kind-tab__count {
+  min-width: 1.5rem;
+  padding-inline: 0.375rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-text-neutral-medium);
+  background: var(--color--gray-95);
+}
+
+.lab-kind-tab[aria-current] .lab-kind-tab__count {
+  color: #fff;
+  background: rgb(255 255 255 / 25%);
+}
+
 /* filters */
+.lab-kind-tabs + .lab-filters {
+  margin-top: 0;
+}
+
 .lab-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
