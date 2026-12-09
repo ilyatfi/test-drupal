@@ -1,0 +1,11 @@
+# Latvian translation of LabRes Demo.
+msgid ""
+msgstr ""
+"Project-Id-Version: lab_demo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n%10==1 && n%100!=11) ? 0 : ((n != 0) ? 1 : 2));\n"
+
+msgid "Demo data: laboratories, resources, users and reservations around the current day, created with \"drush lab:demo\"."
+msgstr "Demonstrācijas dati: laboratorijas, resursi, lietotāji un rezervācijas ap šodienu, ko izveido komanda „drush lab:demo”."
