@@ -1,0 +1,141 @@
+# Demo content of LabRes, read by "drush lab:demo".
+#
+# Users are found by name, labs by code and resources by lab and name; only
+# the missing ones are created, so the command can run again on the same
+# site. Equipment types, roles and booking policies are configuration and
+# must already exist. Texts are content, so they are in Latvian.
+
+# room features: terms of the lab_room_feature vocabulary
+features:
+  - Projektors
+  - Velkmes skapis
+  - Interaktīvā tāfele
+  - Datori
+  - Gāzes pievads
+
+# e-mail: <name>@labres.test; no passwords, log in with "drush uli --name=<name>"
+users:
+  janis.berzins: { full_name: Jānis Bērziņš, role: lab_manager }
+  anna.ozola: { full_name: Anna Ozola, role: lab_manager }
+  maris.liepins: { full_name: Māris Liepiņš, role: researcher }
+  ilze.ozolina: { full_name: Ilze Ozoliņa, role: researcher }
+  andris.kalnins: { full_name: Andris Kalniņš, role: researcher }
+  liga.students: { full_name: Līga Kalniņa, role: student }
+  karlis.vitols: { full_name: Kārlis Vītols, role: student }
+  elina.krumina: { full_name: Elīna Krūmiņa, role: student }
+  roberts.zarins: { full_name: Roberts Zariņš, role: student }
+  laura.liepa: { full_name: Laura Liepa, role: student }
+  edgars.purins: { full_name: Edgars Puriņš, role: student }
+  katrina.eglite: { full_name: Katrīna Eglīte, role: student }
+  davis.lacis: { full_name: Dāvis Lācis, role: student }
+  marta.sile: { full_name: Marta Sīle, role: student }
+
+labs:
+  KIM-1:
+    name: Ķīmijas laboratorija
+    building: Jelgavas iela 1, 2. stāvs
+    email: kimija@labres.test
+    managers: [janis.berzins]
+    description: Analītiskās un organiskās ķīmijas praktikumu laboratorija ar velkmes skapjiem un spektrometriem.
+    purposes:
+      room: [Analītiskās ķīmijas laboratorijas darbs, Titrēšanas praktikums, Paraugu sagatavošana]
+      equipment: [Kursa darba mērījumi, Bakalaura darba eksperiments, Paraugu spektru uzņemšana]
+    resources:
+      Ķīmijas praktikumu telpa 214:
+        { type: room, location: 214. telpa, capacity: 16, features: [Velkmes skapis, Gāzes pievads], requires_approval: true, min_duration: 60, max_duration: 240, buffer: 30,
+          description: Praktikumu telpa ar astoņām darba vietām pie velkmes skapjiem. }
+      Analītiskās ķīmijas telpa 218:
+        { type: room, location: 218. telpa, capacity: 10, features: [Velkmes skapis, Projektors], requires_approval: true, min_duration: 60, max_duration: 240, buffer: 15,
+          description: Neliela telpa analītiskās ķīmijas darbiem un konsultācijām. }
+      UV-VIS spektrometrs:
+        { type: equipment, equipment_type: spectrometer, location: 216. telpa, manufacturer: Shimadzu, model: UV-1900i, inventory_number: LU-KIM-0042,
+          requires_approval: true, min_duration: 30, max_duration: 180, buffer: 15, description: Absorbcijas spektru mērīšana 190–1100 nm diapazonā. }
+      FTIR spektrometrs:
+        { type: equipment, equipment_type: spectrometer, location: 217. telpa, manufacturer: Bruker, model: ALPHA II, inventory_number: LU-KIM-0057,
+          requires_approval: true, min_duration: 30, max_duration: 120, buffer: 15, description: Infrasarkanās spektroskopijas mērījumi cietiem un šķidriem paraugiem. }
+  FIZ-1:
+    name: Fizikas laboratorija
+    building: Jelgavas iela 3, 1. stāvs
+    email: fizika@labres.test
+    managers: [anna.ozola]
+    description: 'Elektronikas un optikas laboratorija: osciloskopi, signālu ģeneratori un lāzeru stends.'
+    purposes:
+      room: [Elektronikas praktikums, Optikas laboratorijas darbs, Gatavošanās fizikas olimpiādei]
+      equipment: [Signālu mērījumi kursa darbam, Spektru mērījumi bakalaura darbam, Shēmas pārbaude]
+    resources:
+      Digitālie osciloskopi:
+        { type: equipment, equipment_type: oscilloscope, quantity: 8, location: 112. telpa, manufacturer: Rigol, model: DS1054Z, inventory_number: LU-FIZ-0100,
+          min_duration: 45, max_duration: 240, description: 'Četru kanālu digitālie osciloskopi, 50 MHz.' }
+      Fizikas praktikumu telpa 110:
+        { type: room, location: 110. telpa, capacity: 20, features: [Projektors, Interaktīvā tāfele], min_duration: 45, max_duration: 180, buffer: 15,
+          description: Praktikumu telpa elektrības un mehānikas laboratorijas darbiem. }
+      Optikas laboratorija 114:
+        { type: room, location: 114. telpa, capacity: 6, features: [Projektors], requires_approval: true, min_duration: 60, max_duration: 240, buffer: 30,
+          description: Aptumšojama telpa ar optisko galdu un lāzeru stendu. }
+      Mācību spektrometri:
+        { type: equipment, equipment_type: spectrometer, quantity: 4, location: 113. telpa, manufacturer: Thorlabs, model: CCS100, inventory_number: LU-FIZ-0130,
+          min_duration: 30, max_duration: 120, description: Kompakti spektrometri gaismas avotu spektru mērīšanai. }
+      Atmiņas osciloskops Tektronix:
+        { type: equipment, equipment_type: oscilloscope, location: 112. telpa, manufacturer: Tektronix, model: MSO44, inventory_number: LU-FIZ-0142,
+          service_status: maintenance, requires_approval: true, min_duration: 30, max_duration: 180, description: 'Četru kanālu jauktu signālu osciloskops, 200 MHz.' }
+  IT-1:
+    name: IT laboratorija
+    building: Raiņa bulvāris 19, 3. stāvs
+    email: it@labres.test
+    managers: [janis.berzins, anna.ozola]
+    description: Datorklase, 3D printeri un VR komplekti studentu projektiem.
+    purposes:
+      room: [Programmēšanas seminārs, Komandas projekta tikšanās, Datortīklu praktikums]
+      equipment: [3D modeļa drukāšana, Prototipa izgatavošana, Korpusa detaļu drukāšana]
+    resources:
+      Datorklase 305:
+        { type: room, location: 305. telpa, capacity: 24, features: [Projektors, Interaktīvā tāfele, Datori], min_duration: 45, max_duration: 180, buffer: 15,
+          description: Datorklase ar 24 darbstacijām un projektoru. }
+      Datorklase 301:
+        { type: room, location: 301. telpa, capacity: 16, features: [Projektors, Datori], min_duration: 45, max_duration: 180, buffer: 15,
+          description: Datorklase ar 16 darbstacijām programmēšanas praktikumiem. }
+      Seminārtelpa 310:
+        { type: room, location: 310. telpa, capacity: 12, features: [Projektors, Interaktīvā tāfele], min_duration: 30, max_duration: 180,
+          description: Telpa komandu darbam un projektu prezentācijām. }
+      3D printeris Prusa:
+        { type: equipment, equipment_type: printer_3d, quantity: 2, location: 307. telpa, manufacturer: Prusa Research, model: MK4, inventory_number: LU-IT-0315,
+          requires_approval: true, min_duration: 60, max_duration: 480, buffer: 30, description: FDM 3D printeri PLA un PETG plastmasai. }
+      Sveķu 3D printeris Formlabs:
+        { type: equipment, equipment_type: printer_3d, location: 307. telpa, manufacturer: Formlabs, model: Form 4, inventory_number: LU-IT-0321,
+          requires_approval: true, min_duration: 60, max_duration: 480, buffer: 30, description: SLA printeris precīzām detaļām no fotopolimēru sveķiem. }
+
+# found by user and equipment type; valid for "days" after the day of the run
+# (a negative number gives an expired certification)
+certifications:
+  - { user: maris.liepins, equipment_type: spectrometer, days: 365, by: janis.berzins }
+  - { user: ilze.ozolina, equipment_type: spectrometer, days: 365, by: janis.berzins }
+  - { user: andris.kalnins, equipment_type: spectrometer, days: 365, by: anna.ozola }
+  - { user: elina.krumina, equipment_type: spectrometer, days: 180, by: janis.berzins }
+  - { user: laura.liepa, equipment_type: spectrometer, days: 180, by: anna.ozola }
+  - { user: liga.students, equipment_type: spectrometer, days: 180, by: janis.berzins }
+  - { user: katrina.eglite, equipment_type: spectrometer, days: 180, by: janis.berzins }
+  - { user: edgars.purins, equipment_type: printer_3d, days: 180, by: anna.ozola }
+  - { user: andris.kalnins, equipment_type: printer_3d, days: 365, by: janis.berzins }
+  - { user: roberts.zarins, equipment_type: printer_3d, days: 180, by: janis.berzins }
+  - { user: davis.lacis, equipment_type: printer_3d, days: 180, by: anna.ozola }
+  - { user: karlis.vitols, equipment_type: printer_3d, days: -20, by: anna.ozola }
+
+# created anew on every run, "day" days from the day of the run (a closed
+# day moves to the next open one); the times fit the shortest open day
+# (Saturday 10–16); without a resource the whole lab closes
+blackouts:
+  - { lab: KIM-1, reason: Darba drošības instruktāža, day: 2, start: '10:00', end: '12:00' }
+  - { lab: KIM-1, resource: UV-VIS spektrometrs, reason: Lampas nomaiņa un kalibrēšana, day: 3, start: '12:00', end: '16:00' }
+  - { lab: IT-1, resource: Datorklase 305, reason: Programmatūras atjaunināšana, day: -2, start: '10:00', end: '14:00' }
+
+# notes of the managers' decisions
+notes:
+  approve:
+    - Atslēgu var saņemt 210. kabinetā.
+    - Lūdzu, pēc darba sakārtojiet darba vietu.
+    - Laboranta palīdzība pieejama līdz 16:00.
+  reject:
+    - Šajā laikā telpā notiek nodarbības.
+    - Lūdzu, vispirms saskaņojiet darbu ar darba vadītāju.
+    - Iekārta šajā laikā nepieciešama citam pētījumam.
+    - Pieteikumā trūkst darba apraksta.

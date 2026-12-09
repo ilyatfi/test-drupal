@@ -1,0 +1,9 @@
+name: 'LabRes Demo'
+type: module
+description: 'Demo data: laboratories, resources, users and reservations around the current day, created with "drush lab:demo".'
+package: LabRes
+core_version_requirement: ^11
+dependencies:
+  - lab_booking:lab_booking
+'interface translation project': lab_demo
+'interface translation server pattern': modules/custom/lab_demo/translations/%language.po
