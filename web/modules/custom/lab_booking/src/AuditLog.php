@@ -67,6 +67,16 @@ class AuditLog implements EventSubscriberInterface {
    * Adds the event to the log.
    */
   public function record(ReservationEvent $event): void {
+    $this->write($event, $this->time->getRequestTime());
+  }
+
+  /**
+   * Adds an event to the log with the time it happened.
+   *
+   * The status after the event is read from the reservation, so a past
+   * history is written step by step while the reservation moves through it.
+   */
+  public function write(ReservationEvent $event, int $time): void {
     $this->database->insert('lab_audit_log')
       ->fields([
         'reservation_id' => $event->reservation->id(),
@@ -76,9 +86,21 @@ class AuditLog implements EventSubscriberInterface {
         'uid' => $event->actor->id(),
         'note' => $event->note,
         'changes' => $event->changes ? json_encode($event->changes) : NULL,
-        'created' => $this->time->getRequestTime(),
+        'created' => $time,
       ])
       ->execute();
+  }
+
+  /**
+   * Removes the entries of deleted reservations.
+   *
+   * @param int[] $reservation_ids
+   *   The IDs of the reservations.
+   */
+  public function forget(array $reservation_ids): void {
+    if ($reservation_ids) {
+      $this->database->delete('lab_audit_log')->condition('reservation_id', $reservation_ids, 'IN')->execute();
+    }
   }
 
   /**
