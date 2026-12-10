@@ -1,5 +1,5 @@
 uuid: 477b34c4-c7fb-44c2-80bd-26a062325e39
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -7,7 +7,7 @@ dependencies:
   module:
     - user
 id: user_remove_role_action.administrator
-label: 'Remove the Administrator role from the selected user(s)'
+label: 'Noņemt Administrators lomu atzīmētajam(-iem) lietotājam(-iem)'
 type: user
 plugin: user_remove_role_action
 configuration:

@@ -1,5 +1,5 @@
 uuid: 2d86fad3-0966-4569-9922-ef621189e4f6
-langcode: en
+langcode: lv
 status: true
 dependencies:
   config:
@@ -7,7 +7,7 @@ dependencies:
   module:
     - user
 id: user_add_role_action.administrator
-label: 'Add the Administrator role to the selected user(s)'
+label: 'Pievienot Administrators lomu atzīmētajam(-iem) lietotājam(-iem)'
 type: user
 plugin: user_add_role_action
 configuration:
