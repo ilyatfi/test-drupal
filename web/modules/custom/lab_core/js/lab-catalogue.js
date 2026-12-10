@@ -43,6 +43,10 @@
         document.querySelector(selector).replaceWith(page.querySelector(selector));
       });
       window.history.replaceState(null, '', url);
+      // the language switcher keeps the filters, as after a full page load
+      document.querySelectorAll('.language-switcher-language-url a').forEach((link) => {
+        link.search = new URL(url).search;
+      });
       // the parts are siblings, so their parent gets the behaviours
       Drupal.attachBehaviors(document.querySelector('.lab-catalogue-results').parentElement);
       Drupal.announce(document.querySelector('.lab-result-count, .lab-empty').textContent);

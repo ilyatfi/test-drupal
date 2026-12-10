@@ -25,3 +25,47 @@
   width: 3rem;
   height: auto;
 }
+
+/* a two-line slogan leaves room in the header for the menus of logged-in users */
+.site-branding__slogan {
+  max-width: 15rem;
+  text-wrap: balance;
+}
+
+/* language switcher: a compact LV | EN toggle, styled like the catalogue tabs */
+.region--secondary-menu {
+  align-items: center;
+}
+
+/* Olivero's desktop rule overrides this; the mobile menu has no spacing of its own */
+.language-switcher-language-url {
+  margin-inline-start: var(--sp1-5);
+}
+
+.language-switcher-language-url .links {
+  display: flex;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0.1875rem;
+  list-style: none;
+  border: 1px solid var(--color--gray-90);
+  border-radius: 999px;
+}
+
+.language-switcher-language-url .language-link {
+  display: block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--color-text-neutral-medium);
+}
+
+.language-switcher-language-url .language-link:hover,
+.language-switcher-language-url .language-link:focus-visible {
+  color: var(--color--primary-40);
+}
+
+.language-switcher-language-url .language-link.is-active {
+  color: #fff;
+  background: var(--color--primary-40);
+}
