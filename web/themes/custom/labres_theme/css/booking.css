@@ -149,6 +149,45 @@ ul.lab-check--error {
   white-space: nowrap;
 }
 
+/* on a phone each reservation is a small card: time and status on top */
+@media (max-width: 47.99rem) {
+  .lab-reservations,
+  .lab-reservations :is(caption, tbody) {
+    display: block;
+  }
+
+  .lab-reservations thead {
+    display: none;
+  }
+
+  .lab-reservations tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.125rem 1rem;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--color--gray-90);
+  }
+
+  .lab-reservations td {
+    grid-column: 1;
+    padding: 0;
+    border: 0;
+  }
+
+  .lab-reservations td:first-child {
+    font-weight: 600;
+  }
+
+  .lab-reservations td:nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .lab-reservations td:nth-child(5):not(:empty) {
+    margin-top: 0.5rem;
+  }
+}
+
 .lab-audit-log ul {
   margin: 0;
   padding-inline-start: 1rem;
