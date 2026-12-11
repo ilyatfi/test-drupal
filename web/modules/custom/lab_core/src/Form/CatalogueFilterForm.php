@@ -7,6 +7,7 @@ namespace Drupal\lab_core\Form;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Url;
 use Drupal\lab_core\CatalogueFilters;
 
@@ -17,6 +18,7 @@ class CatalogueFilterForm extends FormBase {
 
   public function __construct(
     protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly PathMatcherInterface $pathMatcher,
   ) {}
 
   /**
@@ -77,7 +79,10 @@ class CatalogueFilterForm extends FormBase {
     $form['actions']['reset'] = [
       '#type' => 'link',
       '#title' => $this->t('Reset'),
-      '#url' => Url::fromRoute('<current>', [], ['query' => $kind ? ['kind' => $kind] : []]),
+      // the front page keeps its own address
+      '#url' => Url::fromRoute($this->pathMatcher->isFrontPage() ? '<front>' : '<current>', [], [
+        'query' => $kind ? ['kind' => $kind] : [],
+      ]),
       '#attributes' => ['class' => ['button', 'lab-filters__reset']],
     ];
     return $form;

@@ -446,6 +446,10 @@ msgstr[0] "@count iekārta"
 msgstr[1] "@count iekārtas"
 msgstr[2] "@count iekārtu"
 
+# Access denied page
+msgid "This page is only for logged-in users."
+msgstr "Šī lapa ir pieejama tikai pieslēgtiem lietotājiem."
+
 # Shipped configuration
 msgid "Room features"
 msgstr "Telpu aprīkojums"
@@ -505,6 +509,33 @@ msgstr "Veidot URL aizstājvārdu automātiski"
 
 msgid "Uncheck this to create a custom alias below. <a href=\"@admin_link\">Configure URL alias patterns.</a>"
 msgstr "Noņemiet atzīmi, lai zemāk ievadītu savu aizstājvārdu. <a href=\"@admin_link\">Konfigurēt URL aizstājvārdu šablonus.</a>"
+
+# the pager's texts for screen readers
+msgid "Pagination"
+msgstr "Lapošana"
+
+msgid "First page"
+msgstr "Pirmā lapa"
+
+msgid "Previous page"
+msgstr "Iepriekšējā lapa"
+
+msgid "Last page"
+msgstr "Pēdējā lapa"
+
+msgid "Current page"
+msgstr "Pašreizējā lapa"
+
+msgid "Go to page @key"
+msgstr "Doties uz @key. lapu"
+
+# titles of the configuration translation forms: core lacks the edit title,
+# the add title is reworded to match it
+msgid "Add @language translation for %label"
+msgstr "Pievienot %label tulkojumu (@language)"
+
+msgid "Edit @language translation for %label"
+msgstr "Labot %label tulkojumu (@language)"
 
 # start and end of blackouts and reservations; core has no Latvian translation
 msgid "Start"

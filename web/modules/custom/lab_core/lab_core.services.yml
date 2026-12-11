@@ -4,6 +4,11 @@ services:
 
   Drupal\lab_core\ManagedLabs: ~
 
+  # runs before core's path-based breadcrumb (priority 0)
+  Drupal\lab_core\LabBreadcrumbBuilder:
+    tags:
+      - { name: breadcrumb_builder, priority: 100 }
+
   Drupal\lab_core\Routing\RouteSubscriber:
     tags:
       - { name: event_subscriber }

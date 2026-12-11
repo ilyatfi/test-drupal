@@ -6,14 +6,16 @@ namespace Drupal\lab_core\Routing;
 
 use Drupal\Core\Routing\RouteSubscriberBase;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\lab_core\Controller\AccessDeniedController;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use Symfony\Component\Routing\RouteCollection;
 
 /**
- * Gives the generated add-form routes grammatical page titles.
+ * Adjusts core and generated routes.
  *
- * Core builds titles like "Add @entity-type", which cannot be inflected
- * correctly in Latvian, so every add page gets its own full sentence.
+ * Core builds add-form titles like "Add @entity-type", which cannot be
+ * inflected correctly in Latvian, so every add page gets its own full
+ * sentence. The access denied page also offers visitors to log in.
  */
 class RouteSubscriber extends RouteSubscriberBase {
 
@@ -41,6 +43,8 @@ class RouteSubscriber extends RouteSubscriberBase {
     }
     $collection->get('entity.lab_resource.add_form')
       ?->setDefault('_title_callback', static::class . '::resourceAddTitle');
+    $collection->get('system.403')
+      ?->setDefault('_controller', AccessDeniedController::class . '::page');
   }
 
   /**

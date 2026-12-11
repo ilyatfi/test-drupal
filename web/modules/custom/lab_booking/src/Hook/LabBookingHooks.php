@@ -25,6 +25,7 @@ class LabBookingHooks {
   public function __construct(
     protected readonly ReservationWorkflow $workflow,
     protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly AccountInterface $currentUser,
   ) {}
 
   /**
@@ -38,7 +39,8 @@ class LabBookingHooks {
   /**
    * Implements hook_ENTITY_TYPE_view() for lab_resource.
    *
-   * Adds the booking button to the resource page.
+   * Adds the booking button to the resource page, or for visitors a login
+   * button that leads back to the page.
    */
   #[Hook('lab_resource_view')]
   public function labResourceView(array &$build, LabResourceInterface $resource, EntityViewDisplayInterface $display, string $view_mode): void {
@@ -46,14 +48,21 @@ class LabBookingHooks {
       return;
     }
     $url = Url::fromRoute('lab_booking.book', ['lab_resource' => $resource->id()]);
-    $build['book'] = [
-      '#type' => 'link',
+    $access = $url->access(NULL, TRUE);
+    $build['book'] = $access->isAllowed() ? [
       '#title' => $this->t('Reserve'),
       '#url' => $url,
       '#attributes' => ['class' => ['button', 'button--primary', 'lab-book-button']],
-      '#access' => $url->access(NULL, TRUE),
-      '#weight' => -100,
+      '#access' => $access,
+    ] : [
+      '#title' => $this->t('Log in to reserve'),
+      '#url' => Url::fromRoute('user.login', [], ['query' => ['destination' => $resource->toUrl()->toString()]]),
+      '#attributes' => ['class' => ['button', 'lab-book-button']],
+      '#access' => AccessResult::allowedIf($this->currentUser->isAnonymous())
+        ->addCacheContexts(['user.roles:anonymous'])
+        ->inheritCacheability($access),
     ];
+    $build['book'] += ['#type' => 'link', '#weight' => -100];
   }
 
   /**

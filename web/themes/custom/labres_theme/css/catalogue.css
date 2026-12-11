@@ -113,8 +113,14 @@
   transition: opacity 0.2s 0.15s;
 }
 
+/* a heading for screen readers, a small note to the eye */
 .lab-result-count {
+  margin-block: 1rem 0;
+  font-family: inherit;
   font-size: 0.9rem;
+  font-weight: normal;
+  line-height: inherit;
+  letter-spacing: normal;
   color: var(--color-text-neutral-soft);
 }
 
@@ -188,6 +194,23 @@
 
 .lab-card__body {
   padding: 1rem 1.25rem 1.25rem;
+}
+
+/* one card per row on a phone: a small picture at the side saves height */
+@media (max-width: 35.99rem) {
+  .lab-card__link {
+    flex-direction: row;
+  }
+
+  .lab-card__media {
+    flex: 0 0 5.5rem;
+    aspect-ratio: auto;
+    background-size: 60%;
+  }
+
+  .lab-card__meta {
+    line-height: 1.5;
+  }
 }
 
 .lab-card__meta {

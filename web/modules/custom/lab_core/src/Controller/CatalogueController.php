@@ -6,6 +6,7 @@ namespace Drupal\lab_core\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\Query\QueryInterface;
+use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Url;
 use Drupal\lab_core\CatalogueFilters;
 use Drupal\lab_core\Entity\LabResourceInterface;
@@ -21,6 +22,10 @@ class CatalogueController extends ControllerBase {
    * Number of resources per catalogue page.
    */
   protected const PAGE_SIZE = 12;
+
+  public function __construct(
+    protected readonly PathMatcherInterface $pathMatcher,
+  ) {}
 
   /**
    * Shows the filterable resource catalogue.
@@ -41,9 +46,10 @@ class CatalogueController extends ControllerBase {
     $results = [
       '#type' => 'container',
       '#attributes' => ['class' => ['lab-catalogue-results']],
+      // the count heads the cards, so the heading levels follow the page title
       'count' => [
         '#type' => 'html_tag',
-        '#tag' => 'p',
+        '#tag' => 'h2',
         '#value' => $this->formatPlural($counts[$kind], 'Found 1 resource.', 'Found @count resources.'),
         '#attributes' => ['class' => ['lab-result-count']],
       ],
@@ -59,7 +65,8 @@ class CatalogueController extends ControllerBase {
     }
     return [
       '#cache' => [
-        'contexts' => ['url.query_args', 'user.permissions'],
+        // the tabs link to "/" while the catalogue is the front page
+        'contexts' => ['url.query_args', 'url.path.is_front', 'user.permissions'],
         'tags' => ['lab_resource_list', 'lab_list'],
       ],
       'intro' => [
@@ -128,7 +135,9 @@ class CatalogueController extends ControllerBase {
             '#attributes' => ['class' => ['lab-kind-tab__count']],
           ],
         ],
-        '#url' => Url::fromRoute('<current>', [], ['query' => CatalogueFilters::forKind($query, $kind)]),
+        '#url' => Url::fromRoute($this->pathMatcher->isFrontPage() ? '<front>' : '<current>', [], [
+          'query' => CatalogueFilters::forKind($query, $kind),
+        ]),
         '#attributes' => ['class' => ['lab-kind-tab']] + ($kind === $active ? ['aria-current' => 'page'] : []),
       ];
     }

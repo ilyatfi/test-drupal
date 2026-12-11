@@ -210,6 +210,9 @@ msgstr[2] "Nedēļā, kas sākas @monday, varat rezervēt ne vairāk kā @count 
 msgid "Reserve"
 msgstr "Rezervēt"
 
+msgid "Log in to reserve"
+msgstr "Pieslēgties, lai rezervētu"
+
 msgid "Book @resource"
 msgstr "Rezervēt resursu @resource"
 

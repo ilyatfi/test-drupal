@@ -9,7 +9,8 @@
 :root {
   --labres-accent: #e8a33d;
   --labres-ok: #2f855a;
-  --labres-warn: #b7791f;
+  /* dark enough for white badge text (5.5:1, WCAG AA) */
+  --labres-warn: #975a16;
   --labres-danger: #c53030;
   --labres-radius: 0.5rem;
 }
