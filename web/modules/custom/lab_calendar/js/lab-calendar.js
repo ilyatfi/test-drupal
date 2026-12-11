@@ -41,6 +41,9 @@
 
   const hours = { hour: '2-digit', minute: '2-digit', hour12: false };
 
+  // a week's seven columns are too narrow to read on a phone
+  const narrow = window.matchMedia('(max-width: 47.99rem)');
+
   /**
    * Starts a calendar on each element with the class "lab-calendar".
    */
@@ -52,7 +55,7 @@
         const calendar = new FullCalendar.Calendar(element, {
           ...settings,
           now: () => now(settings.timeZone),
-          initialView: 'timeGridWeek',
+          initialView: narrow.matches ? 'timeGridDay' : 'timeGridWeek',
           headerToolbar: {
             start: 'prev,next today',
             center: 'title',

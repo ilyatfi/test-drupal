@@ -17,6 +17,28 @@
   font-size: 0.875rem;
 }
 
+/* on a phone the title gets its own row above the buttons */
+@media (max-width: 47.99rem) {
+  .lab-calendar .fc-header-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* narrower buttons keep both button groups in one row */
+  .lab-calendar .fc-button {
+    padding-inline: 0.5em;
+  }
+
+  .lab-calendar .fc-toolbar-chunk:nth-child(2) {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .lab-calendar .fc-toolbar-title {
+    font-size: 1.25rem;
+  }
+}
+
 /* the theme's tall lines would cut short events after a few words */
 .lab-calendar .fc-event {
   line-height: 1.3;
