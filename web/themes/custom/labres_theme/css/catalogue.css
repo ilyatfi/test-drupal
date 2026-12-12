@@ -289,35 +289,98 @@
   }
 }
 
-/* facts panel: compact label/value rows instead of Olivero's spacious fields */
+/* the description leads the page, in the type of the catalogue's intro */
+.lab-resource > .field--name-description,
+.lab > .field--name-description {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  color: var(--color-text-neutral-medium);
+}
+
+/* facts panel: a two-column grid of small labels above their values */
 .lab-resource__facts,
 .lab__facts {
   align-self: start;
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem;
   border-radius: var(--labres-radius);
   background: var(--color--gray-100);
 }
 
-.lab-resource__facts .field,
-.lab__facts .field {
+.lab-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+/* the booking button spans both columns */
+.lab-facts > :not(.field) {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0 0 0.25rem;
+}
+
+.lab-facts .field {
   margin: 0;
-  padding-block: 0.375rem;
-  border-bottom: 1px solid var(--color--gray-95);
-  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
-.lab-resource__facts .field:last-child,
-.lab__facts .field:last-child {
-  border-bottom: 0;
+/* Olivero floats inline labels; here they sit above the value */
+.lab-facts .field__label,
+.lab-facts .field__items,
+.lab-facts .field__item {
+  float: none;
+  padding: 0;
 }
 
-.lab-resource__facts .field__label,
-.lab__facts .field__label {
+.lab-facts .field__label {
+  margin-bottom: 0.125rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-neutral-medium);
+}
+
+.lab-facts .field__label::after {
+  content: none;
+}
+
+/* the booking rules under a line, as rows with the value on the right */
+.lab-facts--rules {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color--gray-90);
+}
+
+.lab-facts--rules .field {
+  display: contents;
+}
+
+/* the clearfix would take a cell of the grid */
+.lab-facts--rules .field::after {
+  display: none;
+}
+
+.lab-facts--rules .field__label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.lab-facts--rules .field__item {
+  font-weight: 600;
+  text-align: end;
 }
 
 .lab-resource__facts .lab-badges {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
 }
 
 .lab__section-title {

@@ -11,13 +11,15 @@
  */
 #}
 <article{{ attributes.addClass('lab', 'lab--' ~ view_mode) }}>
+  {{ content.description }}
   <div class="lab__header">
     <div class="lab__photo">{{ content.photo }}</div>
     <div class="lab__facts">
-      {{ content|without('photo', 'description', 'resources', 'calendar') }}
+      <div class="lab-facts">
+        {{ content|without('photo', 'description', 'resources', 'calendar') }}
+      </div>
     </div>
   </div>
-  {{ content.description }}
   {% if content.resources|render|striptags|trim %}
     <h2 class="lab__section-title">{{ 'Resources'|t }}</h2>
     {{ content.resources }}

@@ -267,37 +267,31 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
         'settings' => ['image_style' => 'lab_photo'],
       ]);
 
+    // the status and the approval are shown as badges, not as fields
     $fields['service_status'] = BaseFieldDefinition::create('list_string')
       ->setLabel(new TranslatableMarkup('Service status'))
       ->setRequired(TRUE)
       ->setSetting('allowed_values_function', [static::class, 'serviceStatusOptions'])
       ->setDefaultValue(self::AVAILABLE)
-      ->setDisplayOptions('form', ['type' => 'options_select', 'weight' => 11])
-      ->setDisplayOptions('view', ['label' => 'inline', 'weight' => 10]);
+      ->setDisplayOptions('form', ['type' => 'options_select', 'weight' => 11]);
 
     $fields['requires_approval'] = BaseFieldDefinition::create('boolean')
       ->setLabel(new TranslatableMarkup('Requires approval'))
       ->setDescription(new TranslatableMarkup('Reservations wait for a lab manager to approve them.'))
       ->setDefaultValue(FALSE)
-      ->setDisplayOptions('form', ['type' => 'boolean_checkbox', 'weight' => 12])
-      ->setDisplayOptions('view', [
-        'type' => 'boolean',
-        'label' => 'inline',
-        'weight' => 11,
-        'settings' => ['format' => 'yes-no'],
-      ]);
+      ->setDisplayOptions('form', ['type' => 'boolean_checkbox', 'weight' => 12]);
 
-    $fields['min_duration'] = static::integerField(new TranslatableMarkup('Shortest reservation'), 13, ' min')
+    $fields['min_duration'] = static::durationField(new TranslatableMarkup('Shortest reservation'), 13)
       ->setRequired(TRUE)
       ->setSetting('min', 5)
       ->setDefaultValue(30);
 
-    $fields['max_duration'] = static::integerField(new TranslatableMarkup('Longest reservation'), 14, ' min')
+    $fields['max_duration'] = static::durationField(new TranslatableMarkup('Longest reservation'), 14)
       ->setRequired(TRUE)
       ->setSetting('min', 5)
       ->setDefaultValue(240);
 
-    $fields['buffer'] = static::integerField(new TranslatableMarkup('Buffer after a reservation'), 15, ' min')
+    $fields['buffer'] = static::durationField(new TranslatableMarkup('Buffer after a reservation'), 15)
       ->setDescription(new TranslatableMarkup('Time kept free after each reservation for cleaning or setup.'))
       ->setSetting('min', 0)
       ->setDefaultValue(0);
@@ -326,6 +320,14 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
       ->setSetting('suffix', $suffix)
       ->setDisplayOptions('form', ['type' => 'number', 'weight' => $weight])
       ->setDisplayOptions('view', ['label' => 'inline', 'weight' => $weight]);
+  }
+
+  /**
+   * Builds a field of minutes, shown as hours and minutes.
+   */
+  protected static function durationField(TranslatableMarkup $label, int $weight): BaseFieldDefinition {
+    return static::integerField($label, $weight, ' min')
+      ->setDisplayOptions('view', ['type' => 'lab_duration', 'label' => 'inline', 'weight' => $weight]);
   }
 
   /**

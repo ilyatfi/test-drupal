@@ -8,11 +8,14 @@
  * - kind: The bundle, "room" or "equipment".
  * - badges: Status badges, each with "type" and "label".
  * - content: Rendered fields; other modules may add more (e.g. a booking
- *   button, or a "calendar", which goes below the description).
+ *   button, or a "calendar", which goes below the photo and facts).
  * - view_mode: The view mode.
+ *
+ * The facts come in two groups: what the resource is, then its booking rules.
  */
 #}
 <article{{ attributes.addClass('lab-resource', 'lab-resource--' ~ kind) }}>
+  {{ content.description }}
   <div class="lab-resource__header">
     <div class="lab-resource__photo lab-resource__photo--{{ kind }}">{{ content.photo }}</div>
     <div class="lab-resource__facts">
@@ -23,9 +26,15 @@
           {% endfor %}
         </p>
       {% endif %}
-      {{ content|without('photo', 'description', 'calendar') }}
+      <div class="lab-facts">
+        {{ content|without('photo', 'description', 'calendar', 'min_duration', 'max_duration', 'buffer') }}
+      </div>
+      <div class="lab-facts lab-facts--rules">
+        {{ content.min_duration }}
+        {{ content.max_duration }}
+        {{ content.buffer }}
+      </div>
     </div>
   </div>
-  {{ content.description }}
   {{ content.calendar }}
 </article>
