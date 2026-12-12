@@ -22,6 +22,33 @@
   }
 }
 
+/* even lines in headings, no single word on the last line of a paragraph */
+:is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Olivero's page title is very large and far from the content */
+.main-content__container {
+  padding-block-start: var(--sp2);
+}
+
+.page-title {
+  margin-block: var(--sp1) 0;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.block-page-title-block {
+  margin-block-end: var(--sp2);
+}
+
+.region--breadcrumb .block {
+  margin-block-end: 0;
+}
+
 .site-branding__logo img {
   width: 3rem;
   height: auto;
@@ -29,8 +56,24 @@
 
 /* a two-line slogan leaves room in the header for the menus of logged-in users */
 .site-branding__slogan {
-  max-width: 15rem;
+  max-width: 11rem;
   text-wrap: balance;
+}
+
+/* tighter menus keep a manager's longer header on one line at 1280 px,
+   with room to spare while the fonts load: one wrap would collapse it */
+@media (min-width: 75rem) {
+  body:not(.is-always-mobile-nav) .primary-nav__menu--level-1 {
+    margin-inline-end: 0;
+  }
+
+  body:not(.is-always-mobile-nav) .secondary-nav {
+    padding-inline-start: var(--sp);
+  }
+
+  body:not(.is-always-mobile-nav) .secondary-nav__menu-item:not(:last-child) {
+    margin-inline-end: var(--sp);
+  }
 }
 
 /* language switcher: a compact LV | EN toggle, styled like the catalogue tabs */

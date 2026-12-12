@@ -7,6 +7,7 @@ namespace Drupal\lab_core\Hook;
 use Drupal\Component\Utility\Unicode;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Render\Element;
+use Drupal\Core\Routing\AdminContext;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\lab_core\Entity\LabInterface;
 use Drupal\lab_core\Entity\LabResource;
@@ -18,6 +19,24 @@ use Drupal\lab_core\Entity\LabResourceInterface;
 class LabCoreThemeHooks {
 
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly AdminContext $adminContext,
+  ) {}
+
+  /**
+   * Implements hook_preprocess_html().
+   *
+   * Keeps the admin sidebar on the admin pages: on the public site it would
+   * squeeze the header, and managers reach the admin pages from its menu.
+   */
+  #[Hook('preprocess_html')]
+  public function preprocessHtml(array &$variables): void {
+    // the page is cached per route, so the decision needs no cache context
+    if (!$this->adminContext->isAdminRoute()) {
+      unset($variables['page_top']['navigation']);
+    }
+  }
 
   /**
    * Implements hook_theme().
