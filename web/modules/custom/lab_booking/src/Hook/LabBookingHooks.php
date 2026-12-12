@@ -4,19 +4,23 @@ declare(strict_types=1);
 
 namespace Drupal\lab_booking\Hook;
 
+use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
+use Drupal\lab_booking\Workflow\ReservationStateMachine as Action;
 use Drupal\lab_booking\Workflow\ReservationWorkflow;
 use Drupal\lab_core\Entity\LabResourceInterface;
+use Drupal\user\UserInterface;
 
 /**
- * Cron, resource page and resource access hooks of lab_booking.
+ * Cron, resource page, resource access and user deletion hooks of lab_booking.
  */
 class LabBookingHooks {
 
@@ -26,6 +30,7 @@ class LabBookingHooks {
     protected readonly ReservationWorkflow $workflow,
     protected readonly EntityTypeManagerInterface $entityTypeManager,
     protected readonly AccountInterface $currentUser,
+    protected readonly TimeInterface $time,
   ) {}
 
   /**
@@ -82,6 +87,30 @@ class LabBookingHooks {
       ->count()
       ->execute();
     return AccessResult::forbiddenIf($booked, 'The resource has reservations.')->addCacheTags(['lab_reservation_list']);
+  }
+
+  /**
+   * Implements hook_ENTITY_TYPE_predelete() for user.
+   *
+   * The deleted user's reservations that have not ended are cancelled, so
+   * their time is free again. All of them stay in the history and pass to
+   * the anonymous user, as core does with comments.
+   */
+  #[Hook('user_predelete')]
+  public function userPredelete(UserInterface $account): void {
+    $storage = $this->entityTypeManager->getStorage('lab_reservation');
+    $ids = $storage->getQuery()->accessCheck(FALSE)->condition('uid', $account->id())->execute();
+    $system = new AnonymousUserSession();
+    /** @var \Drupal\lab_booking\Entity\ReservationInterface $reservation */
+    foreach ($storage->loadMultiple($ids) as $reservation) {
+      $reservation->set('uid', 0);
+      if ($reservation->isActive() && $reservation->getInterval()->end > $this->time->getRequestTime()) {
+        $this->workflow->apply($reservation, Action::CANCEL, $system, (string) $this->t('The account was deleted.'));
+      }
+      else {
+        $reservation->save();
+      }
+    }
   }
 
 }

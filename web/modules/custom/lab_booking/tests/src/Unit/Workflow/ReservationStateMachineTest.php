@@ -51,15 +51,4 @@ class ReservationStateMachineTest extends UnitTestCase {
     ];
   }
 
-  /**
-   * Active statuses list their actions; rejected and cancelled are final.
-   */
-  public function testActions(): void {
-    $this->assertSame([Machine::SUBMIT, Machine::AUTO_APPROVE], Machine::actions(Machine::NEW));
-    $this->assertSame([Machine::CHANGE, Machine::APPROVE, Machine::REJECT, Machine::EXPIRE, Machine::CANCEL], Machine::actions(Status::PENDING));
-    $this->assertSame([Machine::CHANGE, Machine::RESUBMIT, Machine::CANCEL], Machine::actions(Status::APPROVED));
-    $this->assertSame([], Machine::actions(Status::REJECTED));
-    $this->assertSame([], Machine::actions(Status::CANCELLED));
-  }
-
 }

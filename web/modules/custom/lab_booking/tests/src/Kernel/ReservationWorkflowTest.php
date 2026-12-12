@@ -11,6 +11,7 @@ use Drupal\lab_booking\Workflow\ReservationStateMachine as Action;
 use Drupal\lab_booking\Workflow\ReservationWorkflow;
 use Drupal\lab_core\Entity\Blackout;
 use Drupal\lab_core\Entity\LabResourceInterface;
+use Drupal\user\Entity\User;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -195,6 +196,31 @@ class ReservationWorkflowTest extends BookingKernelTestBase {
     $this->assertSame([Action::EXPIRE, '0'], [$entry->action, (string) $entry->uid]);
     $this->assertSame(ReservationInterface::PENDING, Reservation::load($future->id())->getStatus());
     $this->assertSame(0, $this->workflow->expireOverdue());
+  }
+
+  /**
+   * A deleted user's upcoming reservations are cancelled, the history kept.
+   */
+  public function testDeletedUser(): void {
+    $this->installSchema('user', ['users_data']);
+    // a real site has the anonymous user from its installation
+    User::create(['uid' => 0, 'status' => 0, 'name' => ''])->save();
+    $student = $this->users['student'];
+    $past = $this->reserve($this->room, $student, '2026-12-04 10:00', '2026-12-04 12:00');
+    $pending = $this->reserve($this->room, $student, '2026-12-08 10:00', '2026-12-08 12:00', [
+      'status' => ReservationInterface::PENDING,
+    ]);
+    User::load($student->id())->delete();
+
+    $past = Reservation::load($past->id());
+    $pending = Reservation::load($pending->id());
+    $this->assertSame([ReservationInterface::APPROVED, 0], [$past->getStatus(), (int) $past->getOwnerId()]);
+    $this->assertSame([ReservationInterface::CANCELLED, 0], [$pending->getStatus(), (int) $pending->getOwnerId()]);
+    $this->assertSame('The account was deleted.', $pending->get('decision_note')->value);
+    // the pages of the reservation still work, and visitors do not own it
+    $this->assertTrue($pending->access('view', $this->users['manager']));
+    $this->assertFalse($pending->access('update', $this->users['manager']));
+    $this->assertFalse($past->access('view', User::getAnonymousUser()));
   }
 
   /**

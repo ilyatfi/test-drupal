@@ -8,6 +8,7 @@ use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\ContentEntityForm;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Lock\LockBackendInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\lab_booking\Entity\ReservationInterface;
@@ -60,6 +61,11 @@ class ReservationForm extends ContentEntityForm {
   protected DateFormatterInterface $dateFormatter;
 
   /**
+   * The lock backend.
+   */
+  protected LockBackendInterface $lock;
+
+  /**
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): static {
@@ -69,6 +75,7 @@ class ReservationForm extends ContentEntityForm {
     $form->schedule = $container->get(ScheduleRepository::class);
     $form->policies = $container->get(PolicyResolver::class);
     $form->dateFormatter = $container->get('date.formatter');
+    $form->lock = $container->get('lock');
     return $form;
   }
 
@@ -193,6 +200,17 @@ class ReservationForm extends ContentEntityForm {
       return $reservation;
     }
     $resource = $reservation->getResource();
+    // another request could take the same time between the rules and the
+    // save, so bookings of a resource are checked one at a time; save()
+    // releases the lock, the end of the request at the latest
+    $lock = $this->lockName();
+    if (!$this->lock->acquire($lock)) {
+      $this->lock->wait($lock, 5);
+      if (!$this->lock->acquire($lock)) {
+        $form_state->setErrorByName('when', $this->t('Someone else is booking %resource right now. Try again.', ['%resource' => $resource->label()]));
+        return $reservation;
+      }
+    }
     $messages = [];
     foreach ($this->validator->validate(ReservationRequest::fromReservation($reservation)) as $rule => $errors) {
       // capacity is about the numbers, every other rule about the time
@@ -220,6 +238,7 @@ class ReservationForm extends ContentEntityForm {
     else {
       $this->workflow->change($reservation, $this->currentUser());
     }
+    $this->lock->release($this->lockName());
     $pending = $reservation->getStatus() === ReservationInterface::PENDING;
     $args = ['%resource' => $reservation->getResource()->label()];
     $this->messenger()->addStatus(match (TRUE) {
@@ -368,6 +387,13 @@ class ReservationForm extends ContentEntityForm {
    */
   protected function paragraph(\Stringable $text, array $classes = []): array {
     return ['#type' => 'html_tag', '#tag' => 'p', '#value' => $text, '#attributes' => ['class' => $classes]];
+  }
+
+  /**
+   * Returns the name of the lock for bookings of the form's resource.
+   */
+  protected function lockName(): string {
+    return 'lab_booking.resource.' . $this->reservation()->getResource()->id();
   }
 
   /**

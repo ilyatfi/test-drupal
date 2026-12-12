@@ -243,6 +243,9 @@ msgstr "Izvēlētais laiks ir brīvs. Rezervācija gaidīs laboratorijas vadīt�
 msgid "The chosen time is free."
 msgstr "Izvēlētais laiks ir brīvs."
 
+msgid "Someone else is booking %resource right now. Try again."
+msgstr "Kāds cits šobrīd rezervē %resource. Mēģiniet vēlreiz."
+
 msgid "Your reservation of %resource is waiting for approval."
 msgstr "Jūsu resursa %resource rezervācija gaida apstiprinājumu."
 
@@ -375,6 +378,9 @@ msgstr "Noraidīta automātiski"
 
 msgid "Not decided in time."
 msgstr "Lēmums netika pieņemts laikus."
+
+msgid "The account was deleted."
+msgstr "Konts tika dzēsts."
 
 msgid "Done by"
 msgstr "Izpildītājs"

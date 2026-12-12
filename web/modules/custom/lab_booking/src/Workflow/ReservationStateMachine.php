@@ -56,14 +56,4 @@ final class ReservationStateMachine {
     return self::target($action, $from) !== NULL;
   }
 
-  /**
-   * Returns the actions possible in the status.
-   *
-   * @return string[]
-   *   The action names.
-   */
-  public static function actions(string $from): array {
-    return array_keys(array_filter(self::TRANSITIONS, fn(array $moves) => isset($moves[$from])));
-  }
-
 }

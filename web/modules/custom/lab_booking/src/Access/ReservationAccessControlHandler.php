@@ -48,7 +48,9 @@ final class ReservationAccessControlHandler extends LabOwnedAccessControlHandler
   protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account): AccessResultInterface {
     /** @var \Drupal\lab_booking\Entity\ReservationInterface $entity */
     $manage = parent::checkAccess($entity, $operation, $account);
-    $own = AccessResult::allowedIf((int) $entity->getOwnerId() === (int) $account->id())
+    // reservations of deleted users belong to the anonymous user, who is
+    // nobody's own
+    $own = AccessResult::allowedIf($account->isAuthenticated() && (int) $entity->getOwnerId() === (int) $account->id())
       ->cachePerUser()
       ->addCacheableDependency($entity);
     $now = $this->time->getRequestTime();

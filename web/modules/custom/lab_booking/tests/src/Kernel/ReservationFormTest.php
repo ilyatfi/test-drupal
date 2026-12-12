@@ -6,6 +6,7 @@ namespace Drupal\Tests\lab_booking\Kernel;
 
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Lock\DatabaseLockBackend;
 use Drupal\Core\Routing\RouteMatch;
 use Drupal\lab_booking\Entity\Reservation;
 use Drupal\lab_booking\Entity\ReservationInterface;
@@ -80,6 +81,26 @@ class ReservationFormTest extends BookingKernelTestBase {
     $errors = $this->submit(['date' => '2026-02-31', 'start' => '10:00', 'end' => '12:00'])->getErrors();
     $this->assertSame(['when][end'], array_keys($errors));
     $this->assertSame([], Reservation::loadMultiple());
+  }
+
+  /**
+   * While another request books the room, the form does not check the rules.
+   */
+  public function testBusyResource(): void {
+    $lock = 'lab_booking.resource.' . $this->room->id();
+    // kernel tests get a lock that never blocks, so the real one comes back
+    $this->container->set('lock', new DatabaseLockBackend($this->container->get('database')));
+    $other_request = new DatabaseLockBackend($this->container->get('database'));
+    $other_request->acquire($lock);
+    $when = ['date' => '2026-12-08', 'start' => '10:00', 'end' => '12:30'];
+    // the form waits 5 seconds for the other booking, then gives up
+    $this->assertSame(['when'], array_keys($this->submit($when)->getErrors()));
+    $this->assertSame([], Reservation::loadMultiple());
+
+    $other_request->release($lock);
+    $this->assertSame([], $this->submit($when)->getErrors());
+    // the saved booking frees the resource for the next one
+    $this->assertTrue($other_request->lockMayBeAvailable($lock));
   }
 
   /**
