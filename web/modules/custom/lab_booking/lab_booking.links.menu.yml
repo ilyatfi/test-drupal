@@ -9,6 +9,8 @@ lab_booking.admin.approvals:
   title: 'Approval queue'
   description: 'Reservations waiting for a decision.'
   route_name: lab_booking.approvals
+  # the title shows how many are waiting
+  class: Drupal\lab_booking\Plugin\Menu\ApprovalQueueMenuLink
   parent: lab_core.admin
   weight: -1
 

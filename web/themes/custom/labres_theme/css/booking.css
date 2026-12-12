@@ -149,6 +149,25 @@ ul.lab-check--error {
   white-space: nowrap;
 }
 
+/* both tables get the same column widths, so their columns line up */
+@media (min-width: 48rem) {
+  .lab-reservations {
+    table-layout: fixed;
+  }
+
+  .lab-reservations th:nth-child(1) {
+    width: 13rem;
+  }
+
+  .lab-reservations th:nth-child(4) {
+    width: 11rem;
+  }
+
+  .lab-reservations th:nth-child(5) {
+    width: 10.5rem;
+  }
+}
+
 /* on a phone each reservation is a small card: time and status on top */
 @media (max-width: 47.99rem) {
   .lab-reservations,

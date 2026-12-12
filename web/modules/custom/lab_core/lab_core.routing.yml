@@ -2,9 +2,12 @@ lab_core.admin:
   path: '/admin/labres'
   defaults:
     _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
-    _title: 'LabRes'
+    _title: 'Management'
   requirements:
     _permission: 'administer lab resources+manage own lab resources+manage certifications'
+  # link titles may change with the data, e.g. the number of pending reservations
+  options:
+    no_cache: TRUE
 
 lab_core.settings:
   path: '/admin/labres/settings'

@@ -55,3 +55,5 @@ services:
       - { name: event_subscriber }
 
   Drupal\lab_booking\ReservationFormatter: ~
+
+  Drupal\lab_booking\ApprovalQueue: ~

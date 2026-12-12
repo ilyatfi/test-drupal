@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace Drupal\lab_booking\Form;
 
-use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\lab_booking\Entity\ReservationInterface;
+use Drupal\lab_booking\ApprovalQueue;
 use Drupal\lab_booking\ReservationFormatter;
 use Drupal\lab_booking\Workflow\ReservationStateMachine as Action;
 use Drupal\lab_booking\Workflow\ReservationWorkflow;
-use Drupal\lab_core\ManagedLabs;
 
 /**
  * Lists the pending reservations of the user's labs for bulk decisions.
@@ -27,10 +25,9 @@ class ApprovalQueueForm extends FormBase {
 
   public function __construct(
     protected readonly EntityTypeManagerInterface $entityTypeManager,
-    protected readonly ManagedLabs $managedLabs,
+    protected readonly ApprovalQueue $approvalQueue,
     protected readonly ReservationWorkflow $workflow,
     protected readonly ReservationFormatter $formatter,
-    protected readonly TimeInterface $time,
   ) {}
 
   /**
@@ -44,18 +41,14 @@ class ApprovalQueueForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    // requests whose start has passed wait for cron to reject them
-    $query = $this->storage()->getQuery()
-      ->accessCheck(FALSE)
-      ->condition('status', ReservationInterface::PENDING)
-      ->condition('start', $this->time->getRequestTime(), '>')
+    $ids = $this->approvalQueue->query($this->currentUser())
       ->sort('start')
-      ->pager(self::PAGE_SIZE);
-    $this->managedLabs->restrictQuery($query, 'resource.entity:lab_resource.lab', $this->currentUser());
+      ->pager(self::PAGE_SIZE)
+      ->execute();
 
     $options = [];
     /** @var \Drupal\lab_booking\Entity\ReservationInterface $reservation */
-    foreach ($this->storage()->loadMultiple($query->execute()) as $id => $reservation) {
+    foreach ($this->storage()->loadMultiple($ids) as $id => $reservation) {
       $resource = $reservation->getResource();
       $options[$id] = [
         'time' => $this->formatter->period($reservation),

@@ -10,6 +10,8 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityListBuilder;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Url;
+use Drupal\lab_booking\Entity\ReservationInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -59,16 +61,30 @@ class ReservationListBuilder extends EntityListBuilder {
     $query = fn() => $this->getStorage()->getQuery()
       ->accessCheck(TRUE)
       ->condition('uid', $this->currentUser->id());
+    $upcoming = $query()
+      ->condition('end', $now, '>')
+      ->condition('status', ReservationInterface::ACTIVE, 'IN');
+    // cancelled and rejected requests go to the history before their time
+    $past = $query();
+    $past->condition($past->orConditionGroup()
+      ->condition('end', $now, '<=')
+      ->condition('status', ReservationInterface::ACTIVE, 'NOT IN'));
     return [
+      'book' => [
+        '#type' => 'link',
+        '#title' => $this->t('Book a resource'),
+        '#url' => Url::fromRoute('lab_core.catalogue'),
+        '#attributes' => ['class' => ['button', 'button--primary']],
+      ],
       'upcoming' => $this->table(
         $this->t('Upcoming'),
-        $query()->condition('end', $now, '>')->sort('start')->execute(),
+        $upcoming->sort('start')->execute(),
         $this->t('You have no upcoming reservations.'),
       ),
       'past' => $this->table(
-        $this->t('Past'),
-        $query()->condition('end', $now, '<=')->sort('start', 'DESC')->pager(self::PAST_PAGE_SIZE)->execute(),
-        $this->t('You have no past reservations.'),
+        $this->t('Past and cancelled'),
+        $past->sort('start', 'DESC')->pager(self::PAST_PAGE_SIZE)->execute(),
+        $this->t('You have no past or cancelled reservations.'),
       ),
       'pager' => ['#type' => 'pager'],
       // what is upcoming and what may still be cancelled changes with the clock

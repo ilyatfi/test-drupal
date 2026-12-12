@@ -296,11 +296,14 @@ msgstr "Gaidāmās"
 msgid "You have no upcoming reservations."
 msgstr "Jums nav gaidāmu rezervāciju."
 
-msgid "Past"
-msgstr "Pagājušās"
+msgid "Past and cancelled"
+msgstr "Pagājušās un atceltās"
 
-msgid "You have no past reservations."
-msgstr "Jums nav pagājušu rezervāciju."
+msgid "You have no past or cancelled reservations."
+msgstr "Jums nav pagājušu vai atceltu rezervāciju."
+
+msgid "Book a resource"
+msgstr "Rezervēt resursu"
 
 # Approval queue
 msgid "Approval queue"
