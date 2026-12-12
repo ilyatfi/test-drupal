@@ -450,6 +450,16 @@ msgstr[2] "@count iekārtu"
 msgid "This page is only for logged-in users."
 msgstr "Šī lapa ir pieejama tikai pieslēgtiem lietotājiem."
 
+# Footer
+msgid "LabRes footer"
+msgstr "LabRes kājene"
+
+msgid "LabRes, University of Latvia, Faculty of Science and Technology"
+msgstr "LabRes, Latvijas Universitātes Eksakto zinātņu un tehnoloģiju fakultāte"
+
+msgid "Laboratory contacts"
+msgstr "Laboratoriju kontakti"
+
 # Shipped configuration
 msgid "Room features"
 msgstr "Telpu aprīkojums"

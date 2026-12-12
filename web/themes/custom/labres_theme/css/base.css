@@ -70,3 +70,24 @@
   color: #fff;
   background: var(--color--primary-40);
 }
+
+/* footer: one short line instead of Olivero's tall band */
+.site-footer__inner {
+  padding-block: var(--sp2);
+}
+
+.site-footer .block {
+  margin-block-end: 0;
+}
+
+.lab-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-size: 0.875rem;
+}
+
+.lab-footer p {
+  margin: 0;
+}

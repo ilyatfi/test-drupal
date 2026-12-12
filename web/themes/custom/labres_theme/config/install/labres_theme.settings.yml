@@ -1,5 +1,7 @@
 favicon:
-  use_default: true
+  mimetype: image/svg+xml
+  path: themes/custom/labres_theme/favicon.svg
+  use_default: false
 features:
   comment_user_picture: true
   comment_user_verification: true

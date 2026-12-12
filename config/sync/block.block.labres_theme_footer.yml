@@ -1,0 +1,20 @@
+uuid: 1836aaab-9c05-40ff-b50a-2bcc35324dab
+langcode: lv
+status: true
+dependencies:
+  module:
+    - lab_core
+  theme:
+    - labres_theme
+id: labres_theme_footer
+theme: labres_theme
+region: footer_bottom
+weight: 0
+provider: null
+plugin: lab_core_footer
+settings:
+  id: lab_core_footer
+  label: 'LabRes kājene'
+  label_display: '0'
+  provider: lab_core
+visibility: {  }
