@@ -4,7 +4,7 @@
  */
 
 .lab-badge--muted {
-  background: var(--color--gray-45);
+  --labres-badge: var(--color--gray-45);
 }
 
 /* date and times side by side once there is room */
@@ -12,20 +12,17 @@
   .lab-when .fieldset__wrapper {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
+    gap: 0.75rem 1.5rem;
   }
 
   .lab-when .form-item {
-    margin-block: 0.5rem;
+    margin-block: 0;
   }
 }
 
 /* live availability panel */
 .lab-availability {
   margin-block: 1.5rem;
-  padding: 1rem 1.5rem;
-  border-radius: var(--labres-radius);
-  background: var(--color--gray-100);
 }
 
 .lab-availability > :first-child {
@@ -40,6 +37,7 @@
 .lab-availability h3 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
+  line-height: 1.5;
 }
 
 /* the item list puts its classes on the ul itself */
@@ -52,12 +50,14 @@
   list-style: none;
 }
 
+/* free times as white pills in the calendar's green, clear on the grey panel */
 .lab-free-periods li {
   margin: 0;
   padding: 0.125rem 0.75rem;
   border-radius: 999px;
-  background: #fff;
   font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--labres-ok) 85%, #000);
+  background: #fff;
 }
 
 .lab-availability .item-list + .item-list,
@@ -78,29 +78,40 @@ ul.lab-check--error {
   color: var(--labres-danger);
 }
 
-/* reservation page: fields and facts read as one list */
-.lab-reservation > .field,
-.lab-reservation > .lab-fact {
-  margin-block: 0 0.75rem;
-}
-
-.lab-fact {
-  display: flex;
-  flex-wrap: wrap;
+/* reservation page: fields and facts read as one sheet of rows, a grey
+   label on the left and its value on the right */
+.lab-reservation > :is(.field, .lab-fact) {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
   align-items: baseline;
-  gap: 0 0.5rem;
-}
-
-/* same look as the field labels next to it */
-.lab-fact .form-item__label {
+  gap: 0 1rem;
+  max-width: 40rem;
   margin: 0;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: inherit;
+  padding-block: 0.625rem;
+  border-block-end: 1px solid var(--color--gray-95);
 }
 
-.lab-fact .form-item__label::after {
-  content: ":";
+/* the clearfix would take a cell of the grid */
+.lab-reservation > .field::after {
+  display: none;
+}
+
+.lab-reservation > :is(.field, .lab-fact) > :is(.field__label, .form-item__label) {
+  float: none;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: normal;
+  line-height: inherit;
+  color: var(--color-text-neutral-soft);
+}
+
+.lab-reservation > :is(.field, .lab-fact) > :is(.field__label, .form-item__label)::after {
+  content: none;
+}
+
+.lab-fact > .lab-badge {
+  justify-self: start;
 }
 
 .lab-actions {
@@ -123,25 +134,39 @@ ul.lab-check--error {
 }
 
 .lab-reservations caption {
-  padding-block: 1rem 0.5rem;
+  padding-block: 1.5rem 0.5rem;
   text-align: start;
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-neutral-loud);
 }
 
 :is(.lab-reservations, .lab-audit-log) :is(th, td) {
-  padding: 0.5rem 1rem 0.5rem 0;
+  padding: 0.75rem 1rem 0.75rem 0;
   text-align: start;
   vertical-align: top;
 }
 
+/* column names as small labels, like those of the facts panel */
 :is(.lab-reservations, .lab-audit-log) th {
-  font-size: 0.875rem;
-  border-block-end: 2px solid var(--color--primary-50);
+  padding-block: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-neutral-medium);
+  border-block-end: 1px solid var(--color--gray-90);
+}
+
+/* a column of links needs no underlines to look clickable */
+:is(.lab-reservations, .lab-audit-log) a:not(:hover) {
+  text-decoration: none;
 }
 
 :is(.lab-reservations, .lab-audit-log) td {
   font-variant-numeric: tabular-nums;
-  border-block-end: 1px solid var(--color--gray-90);
+  border-block-end: 1px solid var(--color--gray-95);
 }
 
 /* the time column */
@@ -184,7 +209,7 @@ ul.lab-check--error {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.125rem 1rem;
     padding-block: 0.75rem;
-    border-block-end: 1px solid var(--color--gray-90);
+    border-block-end: 1px solid var(--color--gray-95);
   }
 
   .lab-reservations td {
@@ -210,4 +235,12 @@ ul.lab-check--error {
 .lab-audit-log ul {
   margin: 0;
   padding-inline-start: 1rem;
+}
+
+/* on a phone the history table scrolls sideways in its box, not the page */
+@media (max-width: 47.99rem) {
+  .lab-audit-log {
+    display: block;
+    overflow-x: auto;
+  }
 }

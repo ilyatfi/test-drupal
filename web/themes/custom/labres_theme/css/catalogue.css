@@ -1,6 +1,7 @@
 /**
  * @file
- * Catalogue: kind tabs, filters, card grid, badges and the lab/resource pages.
+ * Catalogue: kind tabs, filters, card grid, badges, the lab/resource pages
+ * and their calendars.
  */
 
 .lab-intro {
@@ -9,12 +10,18 @@
   color: var(--color-text-neutral-medium);
 }
 
-/* resource kind tabs */
+/* resource kind tabs: a segmented control, the chosen kind raised as a
+   white piece on a grey track */
 .lab-kind-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
   margin-block: 1.5rem 1rem;
+  padding: 0.25rem;
+  border-radius: 1.5rem;
+  background: var(--color--gray-95);
 }
 
 .lab-kind-tab {
@@ -22,24 +29,26 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--color--gray-90);
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
-  color: var(--color-text-neutral-strong);
-  background: #fff;
+  color: var(--color-text-neutral-medium);
+  transition: color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.1s var(--labres-ease);
 }
 
 .lab-kind-tab:hover,
-.lab-kind-tab:focus-visible {
-  border-color: var(--color--primary-40);
+.lab-kind-tab:focus-visible,
+.lab-kind-tab[aria-current] {
   color: var(--color--primary-40);
 }
 
+.lab-kind-tab:active {
+  transform: scale(var(--labres-press));
+}
+
 .lab-kind-tab[aria-current] {
-  border-color: var(--color--primary-40);
-  color: #fff;
-  background: var(--color--primary-40);
+  background: #fff;
+  box-shadow: var(--labres-shadow);
 }
 
 .lab-kind-tab__count {
@@ -47,14 +56,30 @@
   padding-inline: 0.375rem;
   border-radius: 999px;
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  color: var(--color-text-neutral-medium);
-  background: var(--color--gray-95);
+  color: var(--color-text-neutral-soft);
+  background: rgb(16 24 40 / 6%);
 }
 
 .lab-kind-tab[aria-current] .lab-kind-tab__count {
-  color: #fff;
-  background: rgb(255 255 255 / 25%);
+  color: var(--color--primary-40);
+  background: color-mix(in srgb, var(--color--primary-50) 12%, #fff);
+}
+
+/* on a phone the control spans the screen, its segments narrow enough to
+   stay in one row */
+@media (max-width: 35.99rem) {
+  .lab-kind-tabs {
+    width: auto;
+  }
+
+  .lab-kind-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
+  }
 }
 
 /* filters */
@@ -68,9 +93,6 @@
   align-items: end;
   gap: 0.75rem 1rem;
   margin-block: 1.5rem 0.5rem;
-  padding: 1.25rem;
-  border-radius: var(--labres-radius);
-  background: var(--color--gray-100);
 }
 
 .lab-filters .form-item {
@@ -134,16 +156,22 @@
 
 .lab-card {
   overflow: hidden;
-  border: 1px solid var(--color--gray-90);
+  border: 1px solid rgb(16 24 40 / 8%);
   border-radius: var(--labres-radius);
   background: #fff;
-  transition: box-shadow 0.15s, transform 0.15s;
+  box-shadow: var(--labres-shadow);
+  transition: box-shadow 0.2s var(--labres-ease), transform 0.2s var(--labres-ease);
 }
 
 .lab-card:hover,
 .lab-card:focus-within {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+  transform: translateY(var(--labres-lift));
+  box-shadow: var(--labres-shadow-raised);
+}
+
+.lab-card:active {
+  transform: scale(var(--labres-press));
+  transition-duration: 0.1s;
 }
 
 .lab-card__link {
@@ -159,10 +187,13 @@
 .lab__photo {
   aspect-ratio: 16 / 10;
   border-radius: var(--labres-radius);
-  background: var(--color--primary-80) center / 35% no-repeat;
+  /* a pale wash of the brand colour keeps a page of placeholders calm */
+  background: color-mix(in srgb, var(--color--primary-80) 50%, #fff) center / 30% no-repeat;
 }
 
+/* a lower picture leaves the eye on the name and the facts */
 .lab-card__media {
+  aspect-ratio: 2 / 1;
   border-radius: 0;
 }
 
@@ -225,6 +256,7 @@
   margin: 0.25rem 0 0.5rem;
   font-size: 1.25rem;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .lab-card__summary {
@@ -251,26 +283,40 @@
   margin: 0.75rem 0 0;
 }
 
+/* a tinted label: the status colour as text on a pale wash of itself */
 .lab-badge {
-  padding: 0.125rem 0.625rem;
+  --labres-badge: var(--color--primary-40);
+  padding: 0.1875rem 0.625rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
-  color: #fff;
-  background: var(--color--primary-40);
+  color: color-mix(in srgb, var(--labres-badge) 85%, #000);
+  background: color-mix(in srgb, var(--labres-badge) 12%, #fff);
 }
 
 .lab-badge--warn {
-  background: var(--labres-warn);
+  --labres-badge: var(--labres-warn);
 }
 
 .lab-badge--danger {
-  background: var(--labres-danger);
+  --labres-badge: var(--labres-danger);
 }
 
 .lab-badge--ok {
-  background: var(--labres-ok);
+  --labres-badge: var(--labres-ok);
+}
+
+/* pager: round page buttons in the size of the other controls */
+.pager__item {
+  width: var(--labres-control-height);
+  height: var(--labres-control-height);
+  border-radius: 999px;
+}
+
+.pager__link {
+  border-radius: inherit;
+  transition: background-color 0.15s;
 }
 
 /* laboratory and resource pages */
@@ -303,9 +349,6 @@
 .lab-resource__facts,
 .lab__facts {
   align-self: start;
-  padding: 1.5rem;
-  border-radius: var(--labres-radius);
-  background: var(--color--gray-100);
 }
 
 .lab-facts {
@@ -388,8 +431,125 @@
 }
 
 .lab-empty {
-  padding: 2rem;
   text-align: center;
+}
+
+/* availability calendar: FullCalendar's dark toolbar in the theme's light
+   controls; its own rules are matched in weight, as its styles come first */
+.lab-calendar {
+  --fc-border-color: var(--color--gray-95);
+  --fc-button-text-color: var(--color-text-neutral-medium);
+  --fc-button-bg-color: var(--color--white);
+  --fc-button-border-color: var(--color--gray-90);
+  --fc-button-hover-bg-color: var(--color--gray-95);
+  --fc-button-hover-border-color: var(--color--gray-90);
+  --fc-button-active-bg-color: var(--color--white);
+  --fc-button-active-border-color: var(--color--gray-90);
+}
+
+.lab-calendar .fc-toolbar-chunk .fc-button {
+  border-radius: 999px;
+  font-weight: 600;
+  transition: color 0.15s, background-color 0.15s, transform 0.1s var(--labres-ease);
+}
+
+/* grouped buttons stand apart, each one round */
+.lab-calendar .fc-toolbar-chunk .fc-button-group {
+  gap: 0.25rem;
+}
+
+.lab-calendar .fc-toolbar-chunk .fc-button-group > .fc-button {
+  margin: 0;
+  border-radius: 999px;
+}
+
+.lab-calendar .fc-toolbar-chunk .fc-button:not(:disabled):active {
+  transform: scale(var(--labres-press));
+}
+
+/* the theme's ring shows for the keyboard only, not after every click */
+.lab-calendar .fc-toolbar-chunk .fc-button:focus {
+  box-shadow: none;
+}
+
+.lab-calendar .fc-toolbar-chunk .fc-button:focus-visible {
+  outline: 2px solid var(--color--primary-60);
+  outline-offset: 2px;
+}
+
+/* the day, week and month switch: a segmented control, as the kind tabs */
+.lab-calendar .fc-toolbar-chunk:last-child .fc-button-group {
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--color--gray-95);
+}
+
+.lab-calendar .fc-toolbar-chunk:last-child .fc-button {
+  border-color: transparent;
+  background: none;
+}
+
+.lab-calendar .fc-toolbar-chunk:last-child .fc-button:hover {
+  color: var(--color--primary-40);
+}
+
+.lab-calendar .fc-toolbar-chunk:last-child .fc-button-group > .fc-button.fc-button-active {
+  color: var(--color--primary-40);
+  background: var(--color--white);
+  box-shadow: var(--labres-shadow);
+}
+
+/* on a phone tighter spacing keeps both button groups in one row */
+@media (max-width: 47.99rem) {
+  .lab-calendar .fc-toolbar-chunk .fc-button-group {
+    gap: 0.125rem;
+  }
+
+  .lab-calendar .fc-toolbar-chunk:first-child > .fc-button {
+    margin-inline-start: 0.25rem;
+  }
+
+  .lab-calendar .fc-toolbar-chunk:last-child .fc-button-group {
+    gap: 0;
+    padding: 0.125rem;
+  }
+}
+
+.lab-calendar .fc-toolbar-title {
+  letter-spacing: -0.015em;
+}
+
+/* a rounded grid; clip, unlike hidden, keeps the day names sticky */
+.lab-calendar .fc-scrollgrid {
+  overflow: clip;
   border-radius: var(--labres-radius);
-  background: var(--color--gray-100);
+}
+
+.lab-calendar .fc-col-header-cell-cushion {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text-neutral-medium);
+}
+
+.lab-calendar .fc-day-today .fc-col-header-cell-cushion,
+.lab-calendar a.fc-col-header-cell-cushion:hover {
+  color: var(--color--primary-40);
+}
+
+.lab-calendar .fc-timegrid-slot-label-cushion {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-neutral-soft);
+}
+
+.lab-calendar :is(.fc-v-event, .fc-daygrid-event) {
+  border-radius: 0.375rem;
+}
+
+.lab-calendar .fc-v-event .fc-event-main {
+  padding: 0.125rem 0.25rem;
+}
+
+.lab-calendar .fc-event-time {
+  font-weight: 600;
 }
