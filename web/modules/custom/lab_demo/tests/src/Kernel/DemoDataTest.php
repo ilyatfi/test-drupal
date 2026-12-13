@@ -16,6 +16,7 @@ use Drupal\lab_core\Entity\EquipmentType;
 use Drupal\lab_core\Entity\Lab;
 use Drupal\lab_demo\DemoBookings;
 use Drupal\lab_demo\DemoCatalogue;
+use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\Tests\lab_booking\Kernel\BookingKernelTestBase;
 use Drupal\user\Entity\User;
 use PHPUnit\Framework\Attributes\Group;
@@ -70,13 +71,15 @@ class DemoDataTest extends BookingKernelTestBase {
       ['Users', 14, 0, ''],
       ['Laboratories', 2, 1, ''],
       ['Resources', 14, 0, ''],
+      // the test site does not translate content
+      ['English translations', 0, 0, ''],
       ['Certifications', 12, 0, ''],
     ], $this->catalogue->build());
     $this->assertSame('Chemistry', Lab::load($chemistry->id())->label());
     $this->assertCount(4, $this->catalogue->resources()['KIM-1']);
 
     // a second run finds everything
-    $this->assertSame([5, 14, 3, 14, 12], array_column($this->catalogue->build(), 2));
+    $this->assertSame([5, 14, 3, 14, 0, 12], array_column($this->catalogue->build(), 2));
 
     $users = $this->catalogue->users();
     $this->assertSame('Līga Kalniņa', $users['liga.students']->getDisplayName());
@@ -147,6 +150,40 @@ class DemoDataTest extends BookingKernelTestBase {
     $this->assertCount(3, Blackout::loadMultiple());
     // the same seed on the same day gives the same reservations
     $this->assertSame($first, $this->generated());
+  }
+
+  /**
+   * Tests that a Latvian site with English gets the English texts once.
+   */
+  public function testTranslations(): void {
+    $this->enableModules(['language', 'content_translation']);
+    $this->installConfig(['language']);
+    ConfigurableLanguage::createFromLangcode('lv')->save();
+    $this->container->get('language.default')->set(ConfigurableLanguage::load('lv'));
+    $this->container->get('language_manager')->reset();
+    $bundles = [
+      ['taxonomy_term', 'lab_room_feature'],
+      ['lab', 'lab'],
+      ['lab_resource', 'room'],
+      ['lab_resource', 'equipment'],
+      ['lab_blackout', 'lab_blackout'],
+    ];
+    foreach ($bundles as [$entity_type_id, $bundle]) {
+      $this->container->get('content_translation.manager')->setEnabled($entity_type_id, $bundle, TRUE);
+    }
+
+    // 5 features, 3 laboratories and 14 resources
+    $this->assertContains(['English translations', 22, 0, ''], $this->catalogue->build());
+    $this->assertContains(['English translations', 0, 22, ''], $this->catalogue->build());
+    $this->bookings->build(1);
+
+    $lab = $this->catalogue->lab('KIM-1');
+    $this->assertSame('Ķīmijas laboratorija', $lab->label());
+    $this->assertSame('Chemistry laboratory', $lab->getTranslation('en')->label());
+    $blackout = Blackout::load(1);
+    $this->assertSame('Safety briefing', $blackout->getTranslation('en')->get('reason')->value);
+    // the manager who closed the laboratory is the author of both texts
+    $this->assertSame($blackout->getOwnerId(), $blackout->getTranslation('en')->getOwnerId());
   }
 
   /**

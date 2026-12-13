@@ -24,13 +24,14 @@ use Drupal\lab_core\Entity\LabResourceInterface;
 class DemoCatalogue {
 
   /**
-   * Labels of the counted entity types, in the order they are built.
+   * Labels of the counted records, in the order they are built.
    */
   protected const LABELS = [
     'taxonomy_term' => 'Room features',
     'user' => 'Users',
     'lab' => 'Laboratories',
     'lab_resource' => 'Resources',
+    'translation' => 'English translations',
     'lab_certification' => 'Certifications',
   ];
 
@@ -101,8 +102,9 @@ class DemoCatalogue {
     $data = $this->data();
     $this->counts = array_fill_keys(array_keys(self::LABELS), [0, 0]);
     $features = [];
-    foreach ($data['features'] as $name) {
+    foreach ($data['features'] as $name => $english) {
       $features[$name] = $this->ensure('taxonomy_term', ['vid' => 'lab_room_feature', 'name' => $name], []);
+      $this->translate($features[$name], ['name' => $english]);
     }
     foreach ($data['users'] as $name => $user) {
       $this->requireConfig('user_role', $user['role']);
@@ -126,16 +128,20 @@ class DemoCatalogue {
         'description' => $this->html($values['description']),
         'status' => TRUE,
       ]);
+      $this->translate($lab, ['description' => $this->html($values['en']['description'])] + $values['en']);
       $this->labs[$code] = $lab;
       foreach ($values['resources'] as $name => $resource) {
         if (isset($resource['equipment_type'])) {
           $this->requireConfig('lab_equipment_type', $resource['equipment_type']);
         }
+        $english = $resource['en'];
+        unset($resource['en']);
         /** @var \Drupal\lab_core\Entity\LabResourceInterface $entity */
         $entity = $this->ensure('lab_resource', ['lab' => $lab->id(), 'name' => $name], [
           'features' => array_map(fn(string $feature) => $features[$feature]->id(), $resource['features'] ?? []),
           'description' => $this->html($resource['description']),
         ] + $resource);
+        $this->translate($entity, ['description' => $this->html($english['description'])] + $english);
         $this->resources[$code][$name] = $entity;
       }
     }
@@ -187,6 +193,26 @@ class DemoCatalogue {
    */
   public function resource(string $code, string $name): LabResourceInterface {
     return $this->resources[$code][$name];
+  }
+
+  /**
+   * Adds the English translation of a record, unless it already has one.
+   *
+   * @param \Drupal\Core\Entity\ContentEntityInterface $entity
+   *   The record, in Latvian.
+   * @param array $values
+   *   English values of its translatable fields.
+   */
+  public function translate(ContentEntityInterface $entity, array $values): void {
+    // only a site that translates this content into English gets the texts
+    if (!$entity->isTranslatable() || !$this->languageManager->getLanguage('en')) {
+      return;
+    }
+    $exists = $entity->hasTranslation('en');
+    if (!$exists) {
+      $entity->addTranslation('en', $values)->save();
+    }
+    $this->counts['translation'][$exists ? 1 : 0]++;
   }
 
   /**

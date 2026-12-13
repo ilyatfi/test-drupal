@@ -137,6 +137,8 @@ class DemoBookings {
         'uid' => $lab->getManagerIds()[0] ?? NULL,
       ]);
       $blackout->save();
+      // the manager who closed it also wrote the English reason
+      $this->catalogue->translate($blackout, $item['en'] + ['uid' => $blackout->getOwnerId()]);
       $blackouts[] = $blackout;
     }
     return $blackouts;
