@@ -42,7 +42,7 @@ class LabCalendarHooks {
     if ($view_mode === 'full') {
       $parameters = ['lab_resource' => $resource->id()];
       $book = $resource->isBookable() ? Url::fromRoute('lab_booking.book', $parameters) : NULL;
-      $build['calendar'] = $this->calendar(Url::fromRoute('lab_calendar.resource_events', $parameters), $book);
+      $build['calendar'] = $this->calendar(Url::fromRoute('lab_calendar.resource_events', $parameters), $book, $resource->getMinDuration());
     }
   }
 
@@ -63,8 +63,10 @@ class LabCalendarHooks {
    *   The JSON feed of the events.
    * @param \Drupal\Core\Url|null $book
    *   The booking form of a bookable resource, whose feed has free periods.
+   * @param int $min_duration
+   *   The resource's minimum booking time in minutes, which a click selects.
    */
-  protected function calendar(Url $events, ?Url $book = NULL): array {
+  protected function calendar(Url $events, ?Url $book = NULL, int $min_duration = 0): array {
     $access = $book ? $book->access(NULL, TRUE) : AccessResult::neutral();
     $bookable = $access->isAllowed();
     $hours = $this->schedule->openingHours();
@@ -97,6 +99,7 @@ class LabCalendarHooks {
           'class' => ['lab-calendar'],
           'data-events' => $events->toString(),
           'data-book' => $bookable ? $book->toString() : NULL,
+          'data-min-duration' => $bookable ? $min_duration : NULL,
         ],
       ],
       'legend' => $this->legend($book !== NULL),
