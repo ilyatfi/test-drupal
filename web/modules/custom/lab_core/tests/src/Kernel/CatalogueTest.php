@@ -10,7 +10,6 @@ use Drupal\taxonomy\Entity\Term;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Tests the kind tabs and the filters of the resource catalogue.
@@ -95,27 +94,6 @@ class CatalogueTest extends LabKernelTestBase {
     $build = $this->catalogue(['kind' => 'room', 'seats' => '50']);
     $this->assertArrayNotHasKey('count', $build['results']);
     $this->assertStringContainsString('lab-empty', (string) $build['results']['cards']['#markup']);
-  }
-
-  /**
-   * Builds the catalogue page for a GET query.
-   */
-  protected function catalogue(array $query): array {
-    $request = Request::create('/', 'GET', $query);
-    // the form builder needs the session of the test's request
-    $request->setSession($this->container->get('request_stack')->getCurrentRequest()->getSession());
-    $this->container->get('request_stack')->push($request);
-    return CatalogueController::create($this->container)->resources($request);
-  }
-
-  /**
-   * Returns the IDs of the resource cards on a catalogue page.
-   *
-   * @return int[]
-   *   The resource IDs in page order.
-   */
-  protected function cards(array $build): array {
-    return array_values(array_filter(array_keys($build['results']['cards']), 'is_int'));
   }
 
 }

@@ -3,6 +3,7 @@ langcode: lv
 status: true
 dependencies:
   module:
+    - content_translation
     - lab_booking
     - lab_core
     - navigation
@@ -16,4 +17,5 @@ permissions:
   - 'book lab resources'
   - 'manage certifications'
   - 'manage own lab resources'
+  - 'translate editable entities'
   - 'view the administration theme'

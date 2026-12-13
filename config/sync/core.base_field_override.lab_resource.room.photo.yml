@@ -1,0 +1,43 @@
+uuid: f43e9b9f-dbff-4ada-abf1-368c67e7f232
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - image
+    - lab_core
+third_party_settings:
+  content_translation:
+    translation_sync:
+      alt: alt
+      title: title
+      file: '0'
+id: lab_resource.room.photo
+field_name: photo
+entity_type: lab_resource
+bundle: room
+label: Fotoattēls
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+  file_directory: labres/resources
+  file_extensions: 'png jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

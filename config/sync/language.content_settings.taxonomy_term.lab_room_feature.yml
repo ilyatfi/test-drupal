@@ -1,0 +1,18 @@
+uuid: 41adbd5f-181e-42d8-a15c-3fdd3671b349
+langcode: lv
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.lab_room_feature
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: taxonomy_term.lab_room_feature
+target_entity_type_id: taxonomy_term
+target_bundle: lab_room_feature
+default_langcode: site_default
+language_alterable: false

@@ -6,6 +6,7 @@ namespace Drupal\lab_notify;
 
 use Drupal\Component\Render\PlainTextOutput;
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Render\Markup;
@@ -23,6 +24,7 @@ class ReservationMail {
     protected readonly ReservationFormatter $formatter,
     protected readonly EntityTypeManagerInterface $entityTypeManager,
     protected readonly LanguageManagerInterface $languageManager,
+    protected readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -40,8 +42,13 @@ class ReservationMail {
     /** @var \Drupal\lab_booking\Entity\ReservationInterface $reservation */
     $reservation = $params['reservation'];
     $options = ['langcode' => $message['langcode']];
+    // the names of the resource and its lab, as translated for the recipient
+    [$resource, $lab] = array_map(
+      fn($entity) => $entity ? $this->entityRepository->getTranslationFromContext($entity, $message['langcode']) : NULL,
+      [$reservation->getResource(), $reservation->getLab()],
+    );
     $args = [
-      '@resource' => $reservation->getResource()?->label(),
+      '@resource' => $resource?->label(),
       '@time' => $this->formatter->period($reservation),
       '@requester' => $reservation->getOwner()->getDisplayName(),
       '@actor' => $this->actorName((int) $params['actor'], $options),
@@ -85,7 +92,7 @@ class ReservationMail {
     $note_label = $key === 'approved' ? $this->t('Note', [], $options) : $this->t('Reason', [], $options);
     $facts = array_filter([
       (string) $this->t('Resource', [], $options) => $args['@resource'],
-      (string) $this->t('Laboratory', [], $options) => $reservation->getLab()?->label(),
+      (string) $this->t('Laboratory', [], $options) => $lab?->label(),
       (string) $this->t('Time', [], $options) => $args['@time'],
       (string) $this->t('Units', [], $options) => $reservation->getQuantity() > 1 ? $reservation->getQuantity() : NULL,
       (string) $this->t('Participants', [], $options) => $reservation->get('participants')->value,

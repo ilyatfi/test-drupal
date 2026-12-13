@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Drupal\lab_core\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\Query\QueryInterface;
+use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Url;
 use Drupal\lab_core\CatalogueFilters;
@@ -25,6 +27,7 @@ class CatalogueController extends ControllerBase {
 
   public function __construct(
     protected readonly PathMatcherInterface $pathMatcher,
+    protected readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -39,6 +42,9 @@ class CatalogueController extends ControllerBase {
       $counts[$tab] = (int) $this->filteredQuery(CatalogueFilters::forKind($query, $tab))->count()->execute();
     }
     $ids = $this->filteredQuery(CatalogueFilters::forKind($query, $kind))
+      // by the names the page shows; untranslated resources come first,
+      // sorted by their original names
+      ->sort('name', 'ASC', $this->languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId())
       ->sort('name')
       ->pager(self::PAGE_SIZE)
       ->execute();
@@ -85,7 +91,10 @@ class CatalogueController extends ControllerBase {
    * Shows all active laboratories.
    */
   public function labs(): array {
-    $labs = $this->entityTypeManager()->getStorage('lab')->loadByProperties(['status' => 1]);
+    $labs = array_map(
+      $this->entityRepository->getTranslationFromContext(...),
+      $this->entityTypeManager()->getStorage('lab')->loadByProperties(['status' => 1]),
+    );
     uasort($labs, fn($a, $b) => strnatcasecmp($a->label(), $b->label()));
     $counts = $this->resourceCounts();
     $cards = [];

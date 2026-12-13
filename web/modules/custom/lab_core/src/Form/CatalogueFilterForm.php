@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\lab_core\Form;
 
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -19,6 +20,7 @@ class CatalogueFilterForm extends FormBase {
   public function __construct(
     protected readonly EntityTypeManagerInterface $entityTypeManager,
     protected readonly PathMatcherInterface $pathMatcher,
+    protected readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -121,7 +123,7 @@ class CatalogueFilterForm extends FormBase {
    */
   protected function options(string $entity_type_id, array $conditions = []): array {
     $entities = $this->entityTypeManager->getStorage($entity_type_id)->loadByProperties($conditions);
-    $options = array_map(fn($entity) => $entity->label(), $entities);
+    $options = array_map(fn($entity) => $this->entityRepository->getTranslationFromContext($entity)->label(), $entities);
     natcasesort($options);
     return $options;
   }

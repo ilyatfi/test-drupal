@@ -1,0 +1,103 @@
+<?php
+
+/**
+ * @file
+ * Update functions of lab_core.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Language\LanguageInterface;
+
+/**
+ * Gives laboratories, resources and blackout periods a language.
+ *
+ * Core makes an entity type translatable only if its records already have a
+ * language, so they get the site's default one (Latvian) first.
+ */
+function lab_core_update_11001(): void {
+  $langcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  foreach (['lab', 'lab_resource', 'lab_blackout'] as $entity_type_id) {
+    /** @var \Drupal\Core\Field\BaseFieldDefinition[] $definitions */
+    $definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions($entity_type_id);
+    \Drupal::entityDefinitionUpdateManager()->installFieldStorageDefinition('langcode', $entity_type_id, 'lab_core', $definitions['langcode']->setInitialValue($langcode));
+    // the values of multi-value fields are stored with the record's language
+    /** @var \Drupal\Core\Entity\Sql\SqlEntityStorageInterface $storage */
+    $storage = \Drupal::entityTypeManager()->getStorage($entity_type_id);
+    /** @var \Drupal\Core\Entity\Sql\DefaultTableMapping $table_mapping */
+    $table_mapping = $storage->getTableMapping();
+    foreach ($definitions as $definition) {
+      if ($table_mapping->requiresDedicatedTableStorage($definition)) {
+        \Drupal::database()->update($table_mapping->getDedicatedDataTableName($definition))->fields(['langcode' => $langcode])->execute();
+      }
+    }
+  }
+}
+
+/**
+ * Marks every laboratory, resource and blackout period as an original.
+ *
+ * Core's conversion already reads this flag of the existing records when it
+ * loads their multi-value fields, so the flag must exist before it.
+ */
+function lab_core_update_11002(): void {
+  foreach (['lab', 'lab_resource', 'lab_blackout'] as $entity_type_id) {
+    /** @var \Drupal\Core\Field\BaseFieldDefinition[] $definitions */
+    $definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions($entity_type_id);
+    \Drupal::entityDefinitionUpdateManager()->installFieldStorageDefinition('default_langcode', $entity_type_id, 'lab_core', $definitions['default_langcode']->setInitialValue(TRUE));
+  }
+}
+
+/**
+ * Makes laboratories translatable.
+ */
+function lab_core_update_11003(&$sandbox): void {
+  _lab_core_make_translatable('lab', $sandbox);
+}
+
+/**
+ * Makes resources translatable.
+ */
+function lab_core_update_11004(&$sandbox): void {
+  _lab_core_make_translatable('lab_resource', $sandbox);
+}
+
+/**
+ * Makes blackout periods translatable.
+ */
+function lab_core_update_11005(&$sandbox): void {
+  _lab_core_make_translatable('lab_blackout', $sandbox);
+}
+
+/**
+ * Gives the URL aliases of laboratories and resources the Latvian language.
+ *
+ * They were made when the records had no language. Pathauto would take such
+ * a language-neutral alias for the alias of a new English translation and
+ * overwrite it with the English address.
+ */
+function lab_core_update_11006(): void {
+  $langcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  $storage = \Drupal::entityTypeManager()->getStorage('path_alias');
+  $query = $storage->getQuery()->accessCheck(FALSE)->condition('langcode', LanguageInterface::LANGCODE_NOT_SPECIFIED);
+  $query->condition($query->orConditionGroup()
+    ->condition('path', '/lab/', 'STARTS_WITH')
+    ->condition('path', '/resource/', 'STARTS_WITH'));
+  foreach ($storage->loadMultiple($query->execute()) as $alias) {
+    $alias->set('langcode', $langcode)->save();
+  }
+}
+
+/**
+ * Moves the records of an entity type into the tables of its new definition.
+ *
+ * Core copies them in batches; each one becomes the original translation in
+ * the language it got in lab_core_update_11001().
+ */
+function _lab_core_make_translatable(string $entity_type_id, &$sandbox): void {
+  \Drupal::entityDefinitionUpdateManager()->updateFieldableEntityType(
+    \Drupal::entityTypeManager()->getDefinition($entity_type_id),
+    \Drupal::service('entity_field.manager')->getFieldStorageDefinitions($entity_type_id),
+    $sandbox,
+  );
+}

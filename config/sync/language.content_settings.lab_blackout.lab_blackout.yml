@@ -1,0 +1,17 @@
+uuid: 443a3338-e029-45bb-964b-6200f7badbd1
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - lab_core
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: lab_blackout.lab_blackout
+target_entity_type_id: lab_blackout
+target_bundle: lab_blackout
+default_langcode: site_default
+language_alterable: false

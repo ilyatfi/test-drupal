@@ -10,9 +10,11 @@ use Drupal\lab_booking\Entity\Reservation;
 use Drupal\lab_booking\Entity\ReservationInterface;
 use Drupal\lab_booking\Workflow\ReservationStateMachine as Action;
 use Drupal\lab_booking\Workflow\ReservationWorkflow;
+use Drupal\lab_core\Entity\LabResource;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use Drupal\lab_notify\Notifier;
 use Drupal\lab_notify\ReservationMail;
+use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\Tests\lab_booking\Kernel\BookingKernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -163,6 +165,35 @@ class NotifierTest extends BookingKernelTestBase {
     );
     $this->assertSame($php_mail, $symfony_mailer);
     $this->assertStringContainsString("Purpose: R&D <draft>\nNote: Bring \"goggles\" & gloves.\n\nOpen the reservation:", $php_mail);
+  }
+
+  /**
+   * The resource and its lab are named in the recipient's language.
+   */
+  public function testTranslatedNames(): void {
+    $this->enableModules(['language']);
+    $this->installConfig(['language']);
+    ConfigurableLanguage::createFromLangcode('lv')->save();
+    // the container was rebuilt, so the room is loaded again
+    $room = LabResource::load($this->room->id());
+    $room->addTranslation('lv', ['name' => 'Telpa 214'])->save();
+    $room->getLab()->addTranslation('lv', ['name' => 'Ķīmijas laboratorija'])->save();
+    $reservation = $this->reserve($room, $this->users['student'], '2026-12-08 12:00', '2026-12-08 13:00');
+    $names = [
+      'en' => ['Room 214', $room->getLab()->label()],
+      'lv' => ['Telpa 214', 'Ķīmijas laboratorija'],
+    ];
+    foreach ($names as $langcode => [$resource, $laboratory]) {
+      $message = ['langcode' => $langcode];
+      $this->container->get(ReservationMail::class)->build('approved', $message, [
+        'reservation' => $reservation,
+        'account' => $this->users['student'],
+        'actor' => $this->users['manager']->id(),
+        'note' => '',
+      ]);
+      $this->assertStringEndsWith(": $resource", $message['subject']);
+      $this->assertStringContainsString("Laboratory: $laboratory\n", (string) $message['body'][0]);
+    }
   }
 
   /**

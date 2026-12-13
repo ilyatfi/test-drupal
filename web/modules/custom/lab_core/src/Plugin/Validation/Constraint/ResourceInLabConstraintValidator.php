@@ -17,12 +17,13 @@ class ResourceInLabConstraintValidator extends ConstraintValidator {
    */
   public function validate(mixed $entity, Constraint $constraint): void {
     assert($constraint instanceof ResourceInLabConstraint);
-    $resource = $entity->get('resource')->entity;
+    /** @var \Drupal\lab_core\Entity\Blackout $entity */
+    $resource = $entity->getResource();
     $lab_id = $entity->get('lab')->target_id;
     if ($resource && $lab_id && (int) $resource->get('lab')->target_id !== (int) $lab_id) {
       $this->context->buildViolation($constraint->message)
         ->setParameter('%resource', $resource->label())
-        ->setParameter('%lab', (string) $entity->get('lab')->entity?->label())
+        ->setParameter('%lab', (string) $entity->getLab()?->label())
         ->atPath('resource')
         ->addViolation();
     }

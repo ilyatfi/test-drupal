@@ -1,0 +1,17 @@
+uuid: c5c37998-b61a-453b-a4ac-92defd0ee320
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - lab_core
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: lab.lab
+target_entity_type_id: lab
+target_bundle: lab
+default_langcode: site_default
+language_alterable: false

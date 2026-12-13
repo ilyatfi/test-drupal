@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\EntityViewBuilder;
+use Drupal\Core\Language\LanguageInterface;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -44,6 +45,8 @@ class LabViewBuilder extends EntityViewBuilder {
       ->condition('lab', $entity->id())
       ->condition('service_status', LabResourceInterface::RETIRED, '<>')
       ->sort('type', 'DESC')
+      // by the names the cards show, as in the catalogue
+      ->sort('name', 'ASC', $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId())
       ->sort('name')
       ->execute();
     $build['resources'] = [

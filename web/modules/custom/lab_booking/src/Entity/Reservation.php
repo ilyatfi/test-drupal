@@ -20,6 +20,7 @@ use Drupal\lab_booking\ReservationViewBuilder;
 use Drupal\lab_booking\Schedule\Interval;
 use Drupal\lab_core\Entity\LabInterface;
 use Drupal\lab_core\Entity\LabResourceInterface;
+use Drupal\lab_core\Entity\TranslatedReferenceTrait;
 use Drupal\user\EntityOwnerTrait;
 
 /**
@@ -71,6 +72,7 @@ class Reservation extends ContentEntityBase implements ReservationInterface {
 
   use EntityChangedTrait;
   use EntityOwnerTrait;
+  use TranslatedReferenceTrait;
 
   /**
    * Returns the status labels keyed by status.
@@ -92,7 +94,7 @@ class Reservation extends ContentEntityBase implements ReservationInterface {
    */
   public function getResource(): ?LabResourceInterface {
     /** @var \Drupal\lab_core\Entity\LabResourceInterface|null */
-    return $this->get('resource')->entity;
+    return $this->translatedReference('resource');
   }
 
   /**

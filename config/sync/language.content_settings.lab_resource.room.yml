@@ -1,0 +1,17 @@
+uuid: e952bdc6-e97e-440a-89f6-28bea6a74134
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - lab_core
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: lab_resource.room
+target_entity_type_id: lab_resource
+target_bundle: room
+default_langcode: site_default
+language_alterable: false

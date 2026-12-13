@@ -31,6 +31,7 @@ use Drupal\lab_core\LabViewBuilder;
   entity_keys: [
     'id' => 'id',
     'uuid' => 'uuid',
+    'langcode' => 'langcode',
     'label' => 'name',
     'published' => 'status',
   ],
@@ -54,6 +55,8 @@ use Drupal\lab_core\LabViewBuilder;
   admin_permission: 'administer lab resources',
   collection_permission: 'manage own lab resources',
   base_table: 'lab',
+  data_table: 'lab_field_data',
+  translatable: TRUE,
   label_count: [
     'singular' => '@count laboratory',
     'plural' => '@count laboratories',
@@ -95,6 +98,7 @@ class Lab extends ContentEntityBase implements LabInterface {
     $fields['name'] = BaseFieldDefinition::create('string')
       ->setLabel(new TranslatableMarkup('Name'))
       ->setRequired(TRUE)
+      ->setTranslatable(TRUE)
       ->setSetting('max_length', 128)
       ->setDisplayOptions('form', ['type' => 'string_textfield', 'weight' => 0]);
 
@@ -109,6 +113,7 @@ class Lab extends ContentEntityBase implements LabInterface {
 
     $fields['building'] = BaseFieldDefinition::create('string')
       ->setLabel(new TranslatableMarkup('Building and floor'))
+      ->setTranslatable(TRUE)
       ->setSetting('max_length', 255)
       ->setDisplayOptions('form', ['type' => 'string_textfield', 'weight' => 2])
       ->setDisplayOptions('view', ['label' => 'inline', 'weight' => 2]);
@@ -138,11 +143,13 @@ class Lab extends ContentEntityBase implements LabInterface {
 
     $fields['description'] = BaseFieldDefinition::create('text_long')
       ->setLabel(new TranslatableMarkup('Description'))
+      ->setTranslatable(TRUE)
       ->setDisplayOptions('form', ['type' => 'text_textarea', 'weight' => 5])
       ->setDisplayOptions('view', ['label' => 'hidden', 'weight' => 5]);
 
     $fields['photo'] = BaseFieldDefinition::create('image')
       ->setLabel(new TranslatableMarkup('Photo'))
+      ->setTranslatable(TRUE)
       ->setSetting('file_directory', 'labres/labs')
       ->setSetting('file_extensions', 'png jpg jpeg webp')
       ->setSetting('alt_field_required', FALSE)
@@ -157,9 +164,12 @@ class Lab extends ContentEntityBase implements LabInterface {
     $fields['path'] = BaseFieldDefinition::create('path')
       ->setLabel(new TranslatableMarkup('URL alias'))
       ->setComputed(TRUE)
+      ->setTranslatable(TRUE)
       ->setDisplayOptions('form', ['type' => 'path', 'weight' => 20]);
 
+    // a laboratory works in every language or in none
     $fields['status']
+      ->setTranslatable(FALSE)
       ->setLabel(new TranslatableMarkup('Active', [], ['context' => 'Laboratory']))
       ->setDescription(new TranslatableMarkup('Inactive laboratories are hidden from the catalogue.'))
       ->setDisplayOptions('form', ['type' => 'boolean_checkbox', 'weight' => 10]);

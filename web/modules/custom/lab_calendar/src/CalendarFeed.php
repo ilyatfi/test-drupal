@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\lab_calendar;
 
 use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -33,6 +34,7 @@ class CalendarFeed {
     protected readonly ScheduleRepository $schedule,
     protected readonly EntityTypeManagerInterface $entityTypeManager,
     protected readonly TimeInterface $time,
+    protected readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -51,7 +53,7 @@ class CalendarFeed {
         $events[] = $this->background($period, 'free') + ['groupId' => 'free'];
       }
     }
-    foreach ($this->schedule->loadBlackouts((int) $resource->get('lab')->target_id, $range, (int) $resource->id()) as $blackout) {
+    foreach ($this->blackouts((int) $resource->get('lab')->target_id, $range, (int) $resource->id()) as $blackout) {
       $events[] = $this->background($this->period($blackout), 'closed') + ['title' => $blackout->label()];
     }
     foreach ($this->schedule->loadReservations([(int) $resource->id()], $range) as $reservation) {
@@ -68,7 +70,7 @@ class CalendarFeed {
    */
   public function labEvents(LabInterface $lab, Interval $range, AccountInterface $account): array {
     $events = [];
-    foreach ($this->schedule->loadBlackouts((int) $lab->id(), $range) as $blackout) {
+    foreach ($this->blackouts((int) $lab->id(), $range) as $blackout) {
       $resource = $blackout->getResource();
       // a closed lab shades the whole calendar, a closed resource is a block
       $events[] = $resource
@@ -149,6 +151,16 @@ class CalendarFeed {
       'display' => 'background',
       'classNames' => ['lab-cal-' . $kind],
     ];
+  }
+
+  /**
+   * Loads the blackouts in the language of the page.
+   *
+   * @return \Drupal\lab_core\Entity\Blackout[]
+   *   The blackouts, as ScheduleRepository::loadBlackouts() returns them.
+   */
+  protected function blackouts(int $lab_id, Interval $range, ?int $resource_id = NULL): array {
+    return array_map($this->entityRepository->getTranslationFromContext(...), $this->schedule->loadBlackouts($lab_id, $range, $resource_id));
   }
 
   /**

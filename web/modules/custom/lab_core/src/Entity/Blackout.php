@@ -29,6 +29,7 @@ use Drupal\user\EntityOwnerTrait;
   entity_keys: [
     'id' => 'id',
     'uuid' => 'uuid',
+    'langcode' => 'langcode',
     'label' => 'reason',
     'owner' => 'uid',
   ],
@@ -50,6 +51,8 @@ use Drupal\user\EntityOwnerTrait;
   admin_permission: 'administer lab resources',
   collection_permission: 'manage own lab resources',
   base_table: 'lab_blackout',
+  data_table: 'lab_blackout_field_data',
+  translatable: TRUE,
   label_count: [
     'singular' => '@count blackout period',
     'plural' => '@count blackout periods',
@@ -62,13 +65,14 @@ use Drupal\user\EntityOwnerTrait;
 class Blackout extends ContentEntityBase implements LabOwnedInterface, EntityOwnerInterface {
 
   use EntityOwnerTrait;
+  use TranslatedReferenceTrait;
 
   /**
    * {@inheritdoc}
    */
   public function getLab(): ?LabInterface {
     /** @var \Drupal\lab_core\Entity\LabInterface|null */
-    return $this->get('lab')->entity;
+    return $this->translatedReference('lab');
   }
 
   /**
@@ -76,7 +80,7 @@ class Blackout extends ContentEntityBase implements LabOwnedInterface, EntityOwn
    */
   public function getResource(): ?LabResourceInterface {
     /** @var \Drupal\lab_core\Entity\LabResourceInterface|null */
-    return $this->get('resource')->entity;
+    return $this->translatedReference('resource');
   }
 
   /**
@@ -90,6 +94,7 @@ class Blackout extends ContentEntityBase implements LabOwnedInterface, EntityOwn
       ->setLabel(new TranslatableMarkup('Reason'))
       ->setDescription(new TranslatableMarkup('For example: holidays, renovation, open day.'))
       ->setRequired(TRUE)
+      ->setTranslatable(TRUE)
       ->setSetting('max_length', 128)
       ->setDisplayOptions('form', ['type' => 'string_textfield', 'weight' => 0]);
 

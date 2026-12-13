@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\lab_core\Hook;
 
 use Drupal\Component\Utility\Unicode;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Routing\AdminContext;
@@ -22,6 +23,7 @@ class LabCoreThemeHooks {
 
   public function __construct(
     protected readonly AdminContext $adminContext,
+    protected readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -96,7 +98,7 @@ class LabCoreThemeHooks {
    */
   public function preprocessLabResourceCard(array &$variables): void {
     /** @var \Drupal\lab_core\Entity\LabResourceInterface $resource */
-    $resource = $variables['resource'];
+    $resource = $this->entityRepository->getTranslationFromContext($variables['resource']);
     $facts = [$resource->get('location')->value];
     if ($resource->isRoom()) {
       $seats = (int) $resource->get('capacity')->value;
@@ -124,7 +126,7 @@ class LabCoreThemeHooks {
    */
   public function preprocessLabCard(array &$variables): void {
     /** @var \Drupal\lab_core\Entity\LabInterface $lab */
-    $lab = $variables['lab'];
+    $lab = $this->entityRepository->getTranslationFromContext($variables['lab']);
     $variables += [
       'url' => $lab->toUrl()->toString(),
       'name' => $lab->label(),

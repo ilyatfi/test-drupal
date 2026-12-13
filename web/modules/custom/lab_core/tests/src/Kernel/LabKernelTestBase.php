@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Drupal\Tests\lab_core\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\lab_core\Controller\CatalogueController;
 use Drupal\lab_core\Entity\EquipmentType;
 use Drupal\lab_core\Entity\Lab;
 use Drupal\lab_core\Entity\LabInterface;
 use Drupal\lab_core\Entity\LabResource;
 use Drupal\lab_core\Entity\LabResourceInterface;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Base class for kernel tests that need laboratories and resources.
@@ -82,6 +84,27 @@ abstract class LabKernelTestBase extends KernelTestBase {
     ]);
     $resource->save();
     return $resource;
+  }
+
+  /**
+   * Builds the catalogue page for a GET query.
+   */
+  protected function catalogue(array $query): array {
+    $request = Request::create('/', 'GET', $query);
+    // the form builder needs the session of the test's request
+    $request->setSession($this->container->get('request_stack')->getCurrentRequest()->getSession());
+    $this->container->get('request_stack')->push($request);
+    return CatalogueController::create($this->container)->resources($request);
+  }
+
+  /**
+   * Returns the IDs of the resource cards on a catalogue page.
+   *
+   * @return int[]
+   *   The resource IDs in page order.
+   */
+  protected function cards(array $build): array {
+    return array_values(array_filter(array_keys($build['results']['cards']), 'is_int'));
   }
 
   /**

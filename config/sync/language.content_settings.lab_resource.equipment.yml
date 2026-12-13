@@ -1,0 +1,17 @@
+uuid: 578ea51d-51fa-4cda-9acf-5838c0004a3a
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - lab_core
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: lab_resource.equipment
+target_entity_type_id: lab_resource
+target_bundle: equipment
+default_langcode: site_default
+language_alterable: false

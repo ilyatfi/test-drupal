@@ -33,6 +33,23 @@ class LabCoreHooks {
   }
 
   /**
+   * Implements hook_entity_type_alter().
+   *
+   * Content translation adds its pages only under an entity's own page, which
+   * blackout periods do not have, so theirs go under the list of blackouts.
+   */
+  #[Hook('entity_type_alter')]
+  public function entityTypeAlter(array &$entity_types): void {
+    $path = '/admin/labres/blackouts/{lab_blackout}/translations';
+    $entity_types['lab_blackout']
+      ->setLinkTemplate('drupal:content-translation-overview', $path)
+      ->setLinkTemplate('drupal:content-translation-add', "$path/add/{source}/{target}")
+      ->setLinkTemplate('drupal:content-translation-edit', "$path/edit/{language}")
+      ->setLinkTemplate('drupal:content-translation-delete', "$path/delete/{language}")
+      ->set('translation', ['content_translation' => ['access_callback' => 'content_translation.manager:access']]);
+  }
+
+  /**
    * Implements hook_entity_base_field_info().
    *
    * Adds the person's full name to user accounts, because lab staff and

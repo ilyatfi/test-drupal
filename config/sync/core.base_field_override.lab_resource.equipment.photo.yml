@@ -1,0 +1,43 @@
+uuid: 095316e4-ac80-496d-b73f-411e46e52649
+langcode: lv
+status: true
+dependencies:
+  module:
+    - content_translation
+    - image
+    - lab_core
+third_party_settings:
+  content_translation:
+    translation_sync:
+      alt: alt
+      title: title
+      file: '0'
+id: lab_resource.equipment.photo
+field_name: photo
+entity_type: lab_resource
+bundle: equipment
+label: Fotoattēls
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+  file_directory: labres/resources
+  file_extensions: 'png jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

@@ -31,6 +31,7 @@ use Drupal\lab_core\LabResourceViewBuilder;
     'id' => 'id',
     'uuid' => 'uuid',
     'bundle' => 'type',
+    'langcode' => 'langcode',
     'label' => 'name',
   ],
   handlers: [
@@ -55,6 +56,8 @@ use Drupal\lab_core\LabResourceViewBuilder;
   collection_permission: 'manage own lab resources',
   bundle_label: new TranslatableMarkup('Resource kind'),
   base_table: 'lab_resource',
+  data_table: 'lab_resource_field_data',
+  translatable: TRUE,
   label_count: [
     'singular' => '@count resource',
     'plural' => '@count resources',
@@ -64,6 +67,7 @@ use Drupal\lab_core\LabResourceViewBuilder;
 class LabResource extends ContentEntityBase implements LabResourceInterface {
 
   use EntityChangedTrait;
+  use TranslatedReferenceTrait;
 
   /**
    * Fields that only make sense for one bundle, keyed by bundle.
@@ -117,7 +121,7 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
    */
   public function getLab(): ?LabInterface {
     /** @var \Drupal\lab_core\Entity\LabInterface|null */
-    return $this->get('lab')->entity;
+    return $this->translatedReference('lab');
   }
 
   /**
@@ -195,6 +199,7 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
     $fields['name'] = BaseFieldDefinition::create('string')
       ->setLabel(new TranslatableMarkup('Name'))
       ->setRequired(TRUE)
+      ->setTranslatable(TRUE)
       ->setSetting('max_length', 128)
       ->setDisplayOptions('form', ['type' => 'string_textfield', 'weight' => 0]);
 
@@ -209,6 +214,7 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
     $fields['location'] = BaseFieldDefinition::create('string')
       ->setLabel(new TranslatableMarkup('Location'))
       ->setDescription(new TranslatableMarkup('Room number or place where the equipment is kept.'))
+      ->setTranslatable(TRUE)
       ->setSetting('max_length', 128)
       ->setDisplayOptions('form', ['type' => 'string_textfield', 'weight' => 2])
       ->setDisplayOptions('view', ['label' => 'inline', 'weight' => 2]);
@@ -251,11 +257,13 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
 
     $fields['description'] = BaseFieldDefinition::create('text_long')
       ->setLabel(new TranslatableMarkup('Description'))
+      ->setTranslatable(TRUE)
       ->setDisplayOptions('form', ['type' => 'text_textarea', 'weight' => 9])
       ->setDisplayOptions('view', ['label' => 'hidden', 'weight' => 20]);
 
     $fields['photo'] = BaseFieldDefinition::create('image')
       ->setLabel(new TranslatableMarkup('Photo'))
+      ->setTranslatable(TRUE)
       ->setSetting('file_directory', 'labres/resources')
       ->setSetting('file_extensions', 'png jpg jpeg webp')
       ->setSetting('alt_field_required', FALSE)
@@ -299,6 +307,7 @@ class LabResource extends ContentEntityBase implements LabResourceInterface {
     $fields['path'] = BaseFieldDefinition::create('path')
       ->setLabel(new TranslatableMarkup('URL alias'))
       ->setComputed(TRUE)
+      ->setTranslatable(TRUE)
       ->setDisplayOptions('form', ['type' => 'path', 'weight' => 30]);
 
     $fields['created'] = BaseFieldDefinition::create('created')
