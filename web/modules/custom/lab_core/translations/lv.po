@@ -454,11 +454,8 @@ msgstr "Šī lapa ir pieejama tikai pieslēgtiem lietotājiem."
 msgid "LabRes footer"
 msgstr "LabRes kājene"
 
-msgid "LabRes, University of Latvia, Faculty of Science and Technology"
-msgstr "LabRes, Latvijas Universitātes Eksakto zinātņu un tehnoloģiju fakultāte"
-
-msgid "Laboratory contacts"
-msgstr "Laboratoriju kontakti"
+msgid "Laboratory equipment and room reservation, 2026"
+msgstr "Laboratoriju iekārtu un telpu rezervēšana, 2026"
 
 # Shipped configuration
 msgid "Room features"

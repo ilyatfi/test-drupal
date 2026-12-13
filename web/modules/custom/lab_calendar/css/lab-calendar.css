@@ -39,6 +39,11 @@
   }
 }
 
+/* the day names stick below a pinned theme header instead of under it */
+.lab-calendar .fc-scrollgrid-section-header.fc-scrollgrid-section-sticky > * {
+  top: var(--labres-header-offset, 0px);
+}
+
 /* the theme's tall lines would cut short events after a few words */
 .lab-calendar .fc-event {
   line-height: 1.3;

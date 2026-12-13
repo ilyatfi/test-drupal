@@ -15,6 +15,35 @@
   --labres-radius: 0.5rem;
 }
 
+/* Olivero keeps the page at the left edge of a wider screen; the width stops
+   the auto margins from shrinking it in the flex column below */
+.page-wrapper {
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* a short page keeps the footer at the bottom of the window: each wrapper
+   fills what an admin toolbar above it leaves, the main area grows, and
+   Olivero's grey side strip with it */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.dialog-off-canvas-main-canvas,
+.page-wrapper,
+#page {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.layout-main-wrapper {
+  display: grid;
+  flex-grow: 1;
+}
+
 /* lists and cards need more room than Olivero's reading width */
 @media (min-width: 62.5rem) {
   .layout--pass--content-medium > * {
@@ -58,6 +87,38 @@ p {
 .site-branding__slogan {
   max-width: 11rem;
   text-wrap: balance;
+}
+
+/* tablets and phones keep the header with the menu button in view, as
+   Olivero does on desktops; --labres-header-offset is where the page shows
+   below it, for focused links and the calendar's sticky day names */
+@media (max-width: 74.99rem) {
+  html {
+    /* Olivero's header with the two-line slogan */
+    --labres-header-offset: calc(var(--labres-toolbar-offset, 0px) + 5.0625rem);
+    scroll-padding-block-start: var(--labres-header-offset);
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: var(--labres-toolbar-offset, 0px);
+    background-color: var(--color--white);
+  }
+}
+
+@media (min-width: 43.75rem) and (max-width: 74.99rem) {
+  html {
+    --labres-header-offset: calc(var(--labres-toolbar-offset, 0px) + var(--sp6));
+  }
+}
+
+/* from 64rem the admin top bar (Navigation module) is fixed above the page
+   whenever it has content (the module's own test), yet Drupal.displace()
+   reports its height as 0 */
+@media (min-width: 64rem) {
+  html:has(.top-bar :is(.top-bar__tools, .top-bar__context, .top-bar__actions):not(:empty)) {
+    --labres-toolbar-offset: var(--admin-toolbar-top-bar-height);
+  }
 }
 
 /* tighter menus keep a manager's longer header on one line at 1280 px,
@@ -114,6 +175,25 @@ p {
   background: var(--color--primary-40);
 }
 
+/* in the mobile menu the account links wrap and the language switcher gets
+   a line of its own, instead of running off a narrow screen */
+@media (max-width: 74.99rem) {
+  .region--secondary-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp1-5);
+  }
+
+  .secondary-nav__menu {
+    flex-wrap: wrap;
+    row-gap: var(--sp);
+  }
+
+  .language-switcher-language-url {
+    margin-inline-start: 0;
+  }
+}
+
 /* footer: one short line instead of Olivero's tall band */
 .site-footer__inner {
   padding-block: var(--sp2);
@@ -124,13 +204,6 @@ p {
 }
 
 .lab-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  font-size: 0.875rem;
-}
-
-.lab-footer p {
   margin: 0;
+  font-size: 0.875rem;
 }

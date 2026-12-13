@@ -7,10 +7,9 @@ namespace Drupal\lab_core\Plugin\Block;
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\Core\Url;
 
 /**
- * The site footer: whose system it is and where to find the contacts.
+ * The site footer: what the system is and the year.
  */
 #[Block(
   id: 'lab_core_footer',
@@ -23,19 +22,10 @@ class FooterBlock extends BlockBase {
    */
   public function build(): array {
     return [
-      '#type' => 'container',
+      '#type' => 'html_tag',
+      '#tag' => 'p',
       '#attributes' => ['class' => ['lab-footer']],
-      'owner' => [
-        '#type' => 'html_tag',
-        '#tag' => 'p',
-        '#value' => $this->t('LabRes, University of Latvia, Faculty of Science and Technology'),
-      ],
-      // each laboratory page lists its e-mail and managers
-      'contacts' => [
-        '#type' => 'link',
-        '#title' => $this->t('Laboratory contacts'),
-        '#url' => Url::fromRoute('lab_core.labs'),
-      ],
+      '#value' => $this->t('Laboratory equipment and room reservation, 2026'),
     ];
   }
 
