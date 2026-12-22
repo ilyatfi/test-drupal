@@ -24,16 +24,6 @@ class ReservationValidator {
   }
 
   /**
-   * Returns the service IDs of the rules, in priority order.
-   *
-   * @return string[]
-   *   The IDs.
-   */
-  public function ruleIds(): array {
-    return array_keys($this->rules);
-  }
-
-  /**
    * Returns the broken rules with their messages.
    *
    * @param \Drupal\lab_booking\Validation\ReservationRequest $request

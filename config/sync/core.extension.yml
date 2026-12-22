@@ -24,7 +24,6 @@ module:
   lab_booking: 0
   lab_calendar: 0
   lab_core: 0
-  lab_demo: 0
   lab_notify: 0
   language: 0
   layout_builder: 0
