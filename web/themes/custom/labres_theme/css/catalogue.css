@@ -466,6 +466,12 @@
   transform: scale(var(--labres-press));
 }
 
+/* FullCalendar fades a switched-off button below 4.5:1; a softer grey keeps it readable */
+.lab-calendar .fc-toolbar-chunk .fc-button:disabled {
+  opacity: 1;
+  color: var(--color-text-neutral-soft);
+}
+
 /* the theme's ring shows for the keyboard only, not after every click */
 .lab-calendar .fc-toolbar-chunk .fc-button:focus {
   box-shadow: none;
